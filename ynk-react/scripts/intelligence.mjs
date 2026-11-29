@@ -1,11 +1,9 @@
 // Validates approved Intelligence content (articles, datasets, Scenario Lab models) in public/intelligence and generates
 // src/content/intelligence.generated.json for the React app.
-// Usage: node scripts/intelligence.mjs [--check] [--strict] [--self-test] [--verify-live [--write]]
+// Usage: node scripts/intelligence.mjs [--check] [--strict] [--self-test]
 //   --check      validate only, write nothing
 //   --strict     treat editorial warnings (leaked notes, test slugs, missing sources) as errors
 //   --self-test  run the built-in validator tests against temporary fixtures, then exit
-//   --verify-live  check shipped release items against GitHub (merged PR, successful Pages deploy) and the live site;
-//                  with --write, record the proof in public/intelligence/releases/*.json. Needs gh and network.
 import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -57,13 +55,6 @@ const VAR_RE = /^[a-z][a-z0-9_]{0,39}$/
 const MAX_INPUTS = 12
 const MAX_OUTPUTS = 8
 const MAX_PRESETS = 6
-
-// Release feed (Engineering Lab): public/intelligence/releases/<YYYY-Www>.json.
-const RELEASE_STATUSES = ['shipped', 'fix', 'in-progress', 'upcoming', 'blocked']
-const RELEASE_TARGETS = ['site', 'apps-script', 'none']
-const WEEK_RE = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/
-const RUN_URL_RE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/\d+$/
-const SITE_ORIGIN = 'https://ynk-techusa.com'
 
 // Editorial safety: text a reader should never see. Warnings by default, errors with --strict.
 const EDITORIAL_NOTE_RE = /\b(requires? (an? )?(editorial|legal|source|fact)[\w ,]{0,30}review|before publication|do not publish|not for publication|editor'?s note|internal note|note to (the )?editor|placeholder|lorem ipsum|\[insert[^\]]*\])/i
@@ -400,197 +391,13 @@ export function validateContent(contentRoot) {
 
   const slugs = new Set(articles.map((a) => a.slug))
   const models = validateModels(contentRoot, { fail, readJson, checkStrings, datasets, datasetParams, slugs })
-  const releases = validateReleases(contentRoot, { fail, readJson, checkStrings })
   blockRefs.forEach(([where, id]) => { if (!datasets[id]) fail(where, `dataset ${id} has no datasets/${id}/dataset.json`) })
   datasetPubs.forEach(([where, pubs]) => pubs.forEach((s) => { if (!slugs.has(s)) fail(where, `publication ${s} is not a published article`) }))
 
   articles.sort((a, b) => b.date.localeCompare(a.date))
   // A paragraph's text and its runs carry the same words: report each block once.
   const uniqueWarnings = [...new Set(warnings.map((w) => w.replace(/\.runs\[\d+\]\.text:/, '.text:')))]
-  return { errors, warnings: uniqueWarnings, articles, assets, datasets, models, releases }
-}
-
-// ISO 8601 week ("2026-W48") of a YYYY-MM-DD date.
-export function isoWeek(date) {
-  const d = new Date(`${date}T12:00:00Z`)
-  const day = (d.getUTCDay() + 6) % 7
-  d.setUTCDate(d.getUTCDate() - day + 3)
-  const year = d.getUTCFullYear()
-  const week = Math.ceil(((d - Date.UTC(year, 0, 1)) / 86400000 + 1) / 7)
-  return `${year}-W${String(week).padStart(2, '0')}`
-}
-
-const addDays = (date, n) => new Date(Date.parse(`${date}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10)
-const isSiteUrl = (url) => typeof url === 'string' && url.startsWith(`${SITE_ORIGIN}/`) && isHttps(url)
-const isPath = (href) => typeof href === 'string' && /^\/(?!\/)[A-Za-z0-9/_?=&.#-]*$/.test(href)
-
-// Release feed: public/intelligence/releases/<YYYY-Www>.json. "Live" must be proven, never asserted.
-function validateReleases(contentRoot, { fail, readJson, checkStrings }) {
-  const releases = []
-  for (const name of listJson(join(contentRoot, 'releases'))) {
-    const where = `releases/${name}`
-    const r = readJson(join(contentRoot, 'releases', name), where)
-    if (!r) continue
-    checkStrings(r, where)
-    if (!WEEK_RE.test(r.week || '') || `${r.week}.json` !== name) fail(where, 'week must be YYYY-Www and match the file name')
-    const validStart = DATE_RE.test(r.start || '') && !Number.isNaN(Date.parse(r.start))
-    if (!validStart || new Date(`${r.start}T12:00:00Z`).getUTCDay() !== 1 || isoWeek(r.start) !== r.week) fail(where, 'start must be the Monday of that ISO week')
-    else if (r.end !== addDays(r.start, 6)) fail(where, `end must be ${addDays(r.start, 6)} (the Sunday of that week)`)
-    if (!DATE_RE.test(r.published || '') || Number.isNaN(Date.parse(r.published))) fail(where, 'published must be YYYY-MM-DD')
-    if (!trilingual(r.title, 160)) fail(where, 'title needs en, fr, es (max 160 chars)')
-    if (!trilingual(r.summary, 600)) fail(where, 'summary needs en, fr, es (max 600 chars)')
-
-    const items = Array.isArray(r.items) ? r.items : []
-    if (!items.length || items.length > 40) fail(where, 'items must be 1-40 entries')
-    const ids = new Set()
-    items.forEach((it, i) => {
-      const w = `${where}.items[${i}]`
-      if (!SLUG_RE.test(it?.id || '') || ids.has(it.id)) fail(w, 'id must be a unique lowercase-hyphen id')
-      ids.add(it?.id)
-      if (!RELEASE_STATUSES.includes(it?.status)) { fail(w, `status must be one of ${RELEASE_STATUSES.join(', ')}`); return }
-      if (!RELEASE_TARGETS.includes(it.target)) fail(w, `target must be one of ${RELEASE_TARGETS.join(', ')} (where the change goes live)`)
-      if (!trilingual(it.title, 160)) fail(w, 'title needs en, fr, es (max 160 chars)')
-      if (it.detail != null && !trilingual(it.detail, 600)) fail(w, 'detail needs en, fr, es (max 600 chars)')
-      if (it.prs != null && (!Array.isArray(it.prs) || !it.prs.every((n) => Number.isInteger(n) && n > 0))) fail(w, 'prs must be a list of pull request numbers')
-      if (it.href != null && !isPath(it.href) && !isSiteUrl(it.href)) fail(w, 'href must be a site path such as /lab')
-      if (it.verify != null && (!Array.isArray(it.verify) || !it.verify.length || it.verify.length > 6 ||
-        !it.verify.every((v) => v && isSiteUrl(v.url) && (v.contains == null || nonEmpty(v.contains, 80))))) {
-        fail(w, `verify must be 1-6 checks of {url: ${SITE_ORIGIN}/..., contains?}`)
-      }
-      if (it.status === 'blocked' && !trilingual(it.blocked_by, 300)) fail(w, 'blocked items need blocked_by in en, fr, es')
-
-      const live = it.live
-      if (live == null) return
-      if (!['shipped', 'fix'].includes(it.status)) { fail(w, `a ${it.status} item cannot be live`); return }
-      if (!DATE_RE.test(live.verified_at || '') || Number.isNaN(Date.parse(live.verified_at))) fail(w, 'live.verified_at must be YYYY-MM-DD')
-      else if (validStart && live.verified_at < r.start) fail(w, 'live.verified_at cannot be before the week starts')
-      if (live.method === 'pages') {
-        if (it.target !== 'site') fail(w, 'only site changes can be verified by a Pages deploy')
-        if (!it.prs?.length || !it.verify?.length) fail(w, 'a Pages-verified item needs prs and verify checks')
-        if (!RUN_URL_RE.test(live.run_url || '')) fail(w, 'live.run_url must be the successful GitHub Actions run')
-        if (!/^[0-9a-f]{7,40}$/.test(live.commit || '')) fail(w, 'live.commit must be the deployed commit')
-      } else if (live.method === 'owner') {
-        if (it.target !== 'apps-script') fail(w, 'owner confirmation is only for Apps Script changes (Pages runs cannot prove those)')
-      } else {
-        fail(w, 'live.method must be "pages" (run with --verify-live) or "owner" (Apps Script, confirmed after npm run gas:push)')
-      }
-    })
-
-    releases.push({
-      week: r.week, start: r.start, end: r.end, published: r.published, title: r.title, summary: r.summary,
-      items: items.map((it) => ({
-        id: it.id, status: it.status, target: it.target, title: it.title, detail: it.detail || null, prs: it.prs || [],
-        href: it.href || null, blocked_by: it.blocked_by || null, live: it.live || null,
-      })),
-    })
-  }
-  return releases.sort((a, b) => b.week.localeCompare(a.week))
-}
-
-/* ---------------- Live verification (node scripts/intelligence.mjs --verify-live [--write]) ---------------- */
-
-// Checks one shipped site item. deps (injectable for tests):
-//   pr(n) -> { state, merge, mergedAt }   runs -> successful deploys, oldest first: [{ sha, url, createdAt }]
-//   contains(base, head) -> bool     fetchText(url) -> { status, text }      today -> YYYY-MM-DD
-export async function verifyItem(item, deps) {
-  if (item.target !== 'site') return { ok: false, reason: `target is ${item.target}; a Pages deploy cannot prove it` }
-  if (!item.prs?.length || !item.verify?.length) return { ok: false, reason: 'needs prs and verify checks' }
-  const merges = []
-  let latest = ''
-  for (const n of item.prs) {
-    const p = await deps.pr(n)
-    if (p.state !== 'MERGED' || !p.merge) return { ok: false, reason: `PR #${n} is ${String(p.state).toLowerCase()}, not merged` }
-    merges.push(p.merge)
-    if (p.mergedAt > latest) latest = p.mergedAt
-  }
-  let run = null
-  // A deploy that started before the last merge cannot contain it, so those runs are skipped without an API call.
-  for (const r of deps.runs) {
-    if (r.createdAt && latest && r.createdAt < latest) continue
-    let all = true
-    for (const m of merges) if (!(await deps.contains(m, r.sha))) { all = false; break }
-    if (all) { run = r; break }
-  }
-  if (!run) return { ok: false, reason: 'no successful Pages deploy contains the merged changes yet' }
-  for (const check of item.verify) {
-    const res = await deps.fetchText(check.url)
-    if (res.status !== 200) return { ok: false, reason: `${check.url} returned HTTP ${res.status}` }
-    if (check.contains && !(await bodyOrScriptsContain(check.url, res.text, check.contains, deps))) {
-      return { ok: false, reason: `"${check.contains}" not found at ${check.url} or its scripts` }
-    }
-  }
-  return { ok: true, live: { method: 'pages', verified_at: deps.today, run_url: run.url, commit: run.sha.slice(0, 12) } }
-}
-
-// Looks in the page itself, then in the same-origin scripts it loads (one level).
-async function bodyOrScriptsContain(url, text, needle, deps) {
-  if (text.includes(needle)) return true
-  const origin = new URL(url).origin
-  const srcs = [...text.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => new URL(m[1], url)).filter((u) => u.origin === origin)
-  for (const src of srcs) {
-    const res = await deps.fetchText(src.href)
-    if (res.status === 200 && res.text.includes(needle)) return true
-  }
-  return false
-}
-
-async function verifyLive(write) {
-  const { execFileSync } = await import('node:child_process')
-  const gh = (...args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
-  const repo = gh('repo', 'view', '--json', 'nameWithOwner', '-q', '.nameWithOwner')
-  const runs = JSON.parse(gh('run', 'list', '--repo', repo, '--workflow', 'deploy.yml', '--branch', 'main', '--status', 'success',
-    '--limit', '200', '--json', 'headSha,url,createdAt'))
-    .sort((a, b) => a.createdAt.localeCompare(b.createdAt)).map((r) => ({ sha: r.headSha, url: r.url, createdAt: r.createdAt }))
-  const memo = new Map()
-  const deps = {
-    runs,
-    today: new Date().toISOString().slice(0, 10),
-    pr: (n) => {
-      const p = JSON.parse(gh('pr', 'view', String(n), '--repo', repo, '--json', 'state,mergeCommit,mergedAt'))
-      return { state: p.state, merge: p.mergeCommit?.oid || null, mergedAt: p.mergedAt || '' }
-    },
-    contains: (base, head) => {
-      const key = `${base}...${head}`
-      if (!memo.has(key)) {
-        let status = ''
-        try { status = gh('api', `repos/${repo}/compare/${base}...${head}`, '--jq', '.status') } catch { status = '' }
-        memo.set(key, status === 'identical' || status === 'ahead')
-      }
-      return memo.get(key)
-    },
-    fetchText: async (url) => {
-      try {
-        const res = await fetch(url, { cache: 'no-store', redirect: 'follow' })
-        return { status: res.status, text: await res.text() }
-      } catch (e) {
-        return { status: 0, text: String(e.message) }
-      }
-    },
-  }
-
-  const dir = join(CONTENT, 'releases')
-  let changed = 0
-  for (const name of listJson(dir)) {
-    const path = join(dir, name)
-    const doc = JSON.parse(readFileSync(path, 'utf8').replace(/^﻿/, ''))
-    let dirty = false
-    for (const it of doc.items || []) {
-      const label = `${doc.week} ${it.id}`
-      if (it.live) { console.log(`  live      ${label} (${it.live.method}, ${it.live.verified_at})`); continue }
-      if (!['shipped', 'fix'].includes(it.status)) continue
-      if (it.target === 'apps-script') { console.log(`  pending   ${label}: Apps Script; confirm after npm run gas:push (live.method "owner")`); continue }
-      const res = await verifyItem(it, deps)
-      if (res.ok) {
-        it.live = res.live
-        dirty = true
-        console.log(`  VERIFIED  ${label}: ${res.live.run_url}`)
-      } else {
-        console.log(`  not live  ${label}: ${res.reason}`)
-      }
-    }
-    if (dirty && write) { writeFileSync(path, `${JSON.stringify(doc, null, 2)}\n`); changed++ }
-  }
-  console.log(write ? `Updated ${changed} release file(s).` : 'Dry run. Add --write to record verified items.')
+  return { errors, warnings: uniqueWarnings, articles, assets, datasets, models }
 }
 
 const near = (a, b) => Math.abs(a - b) <= Math.max(0.01, Math.abs(b) * 1e-9)
@@ -742,7 +549,7 @@ function validateModels(contentRoot, { fail, readJson, checkStrings, datasets, d
 
 async function main() {
   const strict = ARGS.includes('--strict')
-  const { errors, warnings, articles, assets, datasets, models, releases } = validateContent(CONTENT)
+  const { errors, warnings, articles, assets, datasets, models } = validateContent(CONTENT)
   const all = strict ? errors.concat(warnings) : errors
 
   if (warnings.length && !strict) {
@@ -754,10 +561,10 @@ async function main() {
     all.forEach((e) => console.error(`  - ${e}`))
     process.exit(1)
   }
-  console.log(`Intelligence content OK: ${articles.length} article(s), ${Object.keys(assets).length} asset(s), ${Object.keys(datasets).length} dataset(s), ${Object.keys(models).length} model(s), ${releases.length} release week(s).`)
+  console.log(`Intelligence content OK: ${articles.length} article(s), ${Object.keys(assets).length} asset(s), ${Object.keys(datasets).length} dataset(s), ${Object.keys(models).length} model(s).`)
 
   if (ARGS.includes('--check')) return
-  writeFileSync(OUT, `${JSON.stringify({ articles, assets, datasets, models, releases }, null, 2)}\n`)
+  writeFileSync(OUT, `${JSON.stringify({ articles, assets, datasets, models }, null, 2)}\n`)
 
   // Public catalog read by the Ask the Hub service (Apps Script) to know what exists on the site.
   const { LIBRARY } = await import('../src/content/vault.js')
@@ -998,111 +805,6 @@ async function selfTest() {
     assert.ok(has(r.errors, 'same number of items'))
   })
 
-  // Release feed
-  const RUN = 'https://github.com/o/r/actions/runs/'
-  const week = (items, over = {}) => ({
-    week: '2026-W48', start: '2026-11-23', end: '2026-11-29', published: '2026-11-28',
-    title: tri('Week 48'), summary: tri('What shipped.'), items, ...over,
-  })
-  const item = (over = {}) => ({
-    id: 'charts', status: 'shipped', target: 'site', title: tri('Charts'), prs: [23],
-    verify: [{ url: 'https://ynk-techusa.com/', contains: 'viz-chart' }], ...over,
-  })
-  const relFixture = (doc, file = '2026-W48.json') => fixture(({ put, article }) => {
-    article('good-piece', [{ type: 'p', text: 'x' }])
-    put(`releases/${file}`, doc)
-  })
-
-  test('ISO weeks, including 53-week years', () => {
-    assert.equal(isoWeek('2026-11-23'), '2026-W48')
-    assert.equal(isoWeek('2021-01-03'), '2020-W53')
-    assert.equal(isoWeek('2024-12-30'), '2025-W01')
-  })
-  test('a release week with verified, pending, planned and blocked items passes', () => {
-    const r = relFixture(week([
-      item({ live: { method: 'pages', verified_at: '2026-11-29', run_url: `${RUN}1`, commit: '6caa3c1' } }),
-      item({ id: 'pipeline', target: 'apps-script', prs: [24], verify: undefined }),
-      item({ id: 'pipeline-2', target: 'apps-script', verify: undefined, live: { method: 'owner', verified_at: '2026-11-29' } }),
-      item({ id: 'lab', status: 'in-progress', href: '/lab' }),
-      item({ id: 'next', status: 'upcoming', prs: undefined, verify: undefined }),
-      item({ id: 'drc', status: 'blocked', blocked_by: tri('Waiting for rights.') }),
-    ]))
-    assert.deepEqual(r.errors, [])
-    assert.equal(r.releases[0].items.length, 6)
-  })
-  test('release weeks must match the file name and the ISO calendar', () => {
-    const r = relFixture(week([item()], { start: '2026-11-24', end: '2026-11-30' }), '2026-W47.json')
-    assert.ok(has(r.errors, 'match the file name'))
-    assert.ok(has(r.errors, 'start must be the Monday'))
-  })
-  test('only shipped site items with a deploy run can be Pages-verified live', () => {
-    const r = relFixture(week([
-      item({ id: 'a', status: 'in-progress', live: { method: 'pages', verified_at: '2026-11-29', run_url: `${RUN}1`, commit: 'abc1234' } }),
-      item({ id: 'b', target: 'apps-script', live: { method: 'pages', verified_at: '2026-11-29', run_url: `${RUN}1`, commit: 'abc1234' } }),
-      item({ id: 'c', live: { method: 'pages', verified_at: '2026-11-29', run_url: 'https://example.org/run', commit: 'abc1234' } }),
-      item({ id: 'd', live: { method: 'owner', verified_at: '2026-11-29' } }),
-      item({ id: 'e', live: { method: 'trust-me', verified_at: '2026-11-20' } }),
-    ]))
-    assert.ok(has(r.errors, 'a in-progress item cannot be live'))
-    assert.ok(has(r.errors, 'only site changes can be verified by a Pages deploy'))
-    assert.ok(has(r.errors, 'live.run_url must be the successful GitHub Actions run'))
-    assert.ok(has(r.errors, 'owner confirmation is only for Apps Script'))
-    assert.ok(has(r.errors, 'live.method must be'))
-    assert.ok(has(r.errors, 'cannot be before the week starts'))
-  })
-  test('release items need a known status, site-only checks and a reason when blocked', () => {
-    const r = relFixture(week([
-      item({ id: 'a', status: 'done' }),
-      item({ id: 'b', verify: [{ url: 'https://evil.example/' }] }),
-      item({ id: 'c', status: 'blocked' }),
-      item({ id: 'd', href: '//evil.example' }),
-    ]))
-    assert.ok(has(r.errors, 'status must be one of'))
-    assert.ok(has(r.errors, 'verify must be 1-6 checks'))
-    assert.ok(has(r.errors, 'blocked items need blocked_by'))
-    assert.ok(has(r.errors, 'href must be a site path'))
-  })
-
-  // verifyItem with fake GitHub and site responses. Commits: m1 merged, deployed by run 2 (run 1 is older).
-  const fakeDeps = (over = {}) => ({
-    today: '2026-11-29',
-    pr: async (n) => ({ 23: { state: 'MERGED', merge: 'm1', mergedAt: '2026-11-29T04:08:00Z' }, 25: { state: 'OPEN', merge: null } }[n]),
-    runs: [
-      { sha: 'old0000', url: `${RUN}1`, createdAt: '2026-11-28T03:00:00Z' },
-      { sha: 'head222', url: `${RUN}2`, createdAt: '2026-11-29T04:09:00Z' },
-    ],
-    contains: async (base, head) => base === 'm1' && head === 'head222',
-    fetchText: async (url) => (url === 'https://ynk-techusa.com/'
-      ? { status: 200, text: '<script type="module" src="/assets/index-abc.js"></script>' }
-      : url === 'https://ynk-techusa.com/assets/index-abc.js' ? { status: 200, text: 'className:"viz-chart"' } : { status: 404, text: '' }),
-    ...over,
-  })
-  const pending = []
-  const atest = (name, fn) => pending.push(fn().then(() => [true, name], (e) => [false, name, e.message]))
-  atest('verify: finds the first successful deploy containing the merge and checks the live bundle', async () => {
-    const res = await verifyItem(item(), fakeDeps())
-    assert.equal(res.ok, true, res.reason)
-    assert.deepEqual(res.live, { method: 'pages', verified_at: '2026-11-29', run_url: `${RUN}2`, commit: 'head222' })
-  })
-  atest('verify: a merged PR with no deploy yet, or an open PR, is not live', async () => {
-    const noDeploy = await verifyItem(item(), fakeDeps({ runs: [{ sha: 'old0000', url: `${RUN}1`, createdAt: '2026-11-28T03:00:00Z' }] }))
-    assert.match(noDeploy.reason, /no successful Pages deploy/)
-    const open = await verifyItem(item({ prs: [25] }), fakeDeps())
-    assert.match(open.reason, /PR #25 is open/)
-  })
-  atest('verify: the live site must serve the change', async () => {
-    const missing = await verifyItem(item({ verify: [{ url: 'https://ynk-techusa.com/', contains: 'lab-kpi' }] }), fakeDeps())
-    assert.match(missing.reason, /"lab-kpi" not found/)
-    const gone = await verifyItem(item({ verify: [{ url: 'https://ynk-techusa.com/intelligence/x.json' }] }), fakeDeps())
-    assert.match(gone.reason, /HTTP 404/)
-  })
-  atest('verify: Apps Script changes are never verified by a Pages deploy', async () => {
-    const res = await verifyItem(item({ target: 'apps-script' }), fakeDeps())
-    assert.equal(res.ok, false)
-    assert.match(res.reason, /cannot prove it/)
-  })
-  results.push(...(await Promise.all(pending)))
-
   results.forEach(([ok, name, msg]) => console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `\n     ${msg}`}`))
   const failed = results.filter((r) => !r[0]).length
   console.log(`${results.length - failed}/${results.length} self-tests passed`)
@@ -1110,5 +812,4 @@ async function selfTest() {
 }
 
 if (ARGS.includes('--self-test')) await selfTest()
-else if (ARGS.includes('--verify-live')) await verifyLive(ARGS.includes('--write'))
 else await main()
