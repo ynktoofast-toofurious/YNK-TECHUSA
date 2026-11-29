@@ -179,7 +179,7 @@ export function validateContent(contentRoot) {
     if (!nonEmpty(d.license?.name, 200)) fail(where, 'license.name is required')
     if (d.license?.url != null && !isHttps(d.license.url)) fail(where, 'license.url must be https')
     if (!Array.isArray(d.publications) || !d.publications.every((s) => SLUG_RE.test(s))) fail(where, 'publications must be a list of article slugs')
-    else datasetPubs.push([where, d.publications])
+    else datasetPubs.push([where, id, d.publications])
 
     const columns = Array.isArray(d.columns) ? d.columns : []
     const colOk = columns.length > 0 && columns.length <= 40 && columns.every((c) =>
@@ -399,10 +399,14 @@ export function validateContent(contentRoot) {
   }
 
   const slugs = new Set(articles.map((a) => a.slug))
-  const models = validateModels(contentRoot, { fail, readJson, checkStrings, datasets, datasetParams, slugs })
+  const models = validateModels(contentRoot, { fail, warn, readJson, checkStrings, datasets, datasetParams, slugs })
   const releases = validateReleases(contentRoot, { fail, readJson, checkStrings })
   blockRefs.forEach(([where, id]) => { if (!datasets[id]) fail(where, `dataset ${id} has no datasets/${id}/dataset.json`) })
-  datasetPubs.forEach(([where, pubs]) => pubs.forEach((s) => { if (!slugs.has(s)) fail(where, `publication ${s} is not a published article`) }))
+  // A link to an article that was taken down must not break the build: warn and drop the link.
+  datasetPubs.forEach(([where, id, pubs]) => {
+    pubs.filter((s) => !slugs.has(s)).forEach((s) => warn(where, `publication ${s} is not a published article (taken down?); the link is dropped`))
+    if (datasets[id]) datasets[id].publications = pubs.filter((s) => slugs.has(s))
+  })
 
   articles.sort((a, b) => b.date.localeCompare(a.date))
   // A paragraph's text and its runs carry the same words: report each block once.
@@ -596,7 +600,7 @@ async function verifyLive(write) {
 const near = (a, b) => Math.abs(a - b) <= Math.max(0.01, Math.abs(b) * 1e-9)
 const isObject = (o) => o != null && typeof o === 'object' && !Array.isArray(o)
 
-function validateModels(contentRoot, { fail, readJson, checkStrings, datasets, datasetParams, slugs }) {
+function validateModels(contentRoot, { fail, warn, readJson, checkStrings, datasets, datasetParams, slugs }) {
   const models = {}
   for (const name of listJson(join(contentRoot, 'models'))) {
     const where = `models/${name}`
@@ -716,9 +720,10 @@ function validateModels(contentRoot, { fail, readJson, checkStrings, datasets, d
       fail(where, 'limitations must have the same number of items in en, fr and es')
     }
     const links = isObject(m.links) ? m.links : {}
-    const linkArticles = Array.isArray(links.articles) ? links.articles : []
+    const allArticles = Array.isArray(links.articles) ? links.articles : []
+    const linkArticles = allArticles.filter((s) => slugs.has(s))
     const linkDatasets = Array.isArray(links.datasets) ? links.datasets : []
-    linkArticles.forEach((s) => { if (!slugs.has(s)) fail(where, `links.articles: ${s} is not a published article`) })
+    allArticles.filter((s) => !slugs.has(s)).forEach((s) => warn(where, `links.articles: ${s} is not a published article (taken down?); the link is dropped`))
     linkDatasets.forEach((d) => { if (!datasets[d]) fail(where, `links.datasets: ${d} has no datasets/${d}/dataset.json`) })
 
     models[id] = {
@@ -884,7 +889,7 @@ async function selfTest() {
     assert.ok(has(r.errors, 'license.name is required'))
     assert.ok(has(r.errors, 'version must look like'))
     assert.ok(has(r.errors, 'title needs en, fr, es'))
-    assert.ok(has(r.errors, 'publication nope is not a published article'))
+    assert.ok(has(r.warnings, 'publication nope is not a published article'))
   })
   test('observed datasets need an https source', () => {
     const r = fixture(({ article, data }) => { article('good-piece', [{ type: 'p', text: 'x' }]); data('kff-coverage', { source: { name: 'KFF' } }) })
@@ -993,7 +998,8 @@ async function selfTest() {
   })
   test('model links must point at published articles and datasets', () => {
     const r = labFixture({ links: { articles: ['nope'], datasets: ['missing-one'] }, limitations: { en: ['a'], fr: ['a', 'b'], es: ['a'] } })
-    assert.ok(has(r.errors, 'links.articles: nope'))
+    assert.ok(has(r.warnings, 'links.articles: nope'))
+    assert.deepEqual(r.models.budget.links.articles, [])
     assert.ok(has(r.errors, 'links.datasets: missing-one'))
     assert.ok(has(r.errors, 'same number of items'))
   })
@@ -1102,6 +1108,21 @@ async function selfTest() {
     assert.match(res.reason, /cannot prove it/)
   })
   results.push(...(await Promise.all(pending)))
+
+  test('taking down an article that datasets and models link to does not break the build', () => {
+    const r = fixture(({ put, article }) => {
+      article('other-piece', [{ type: 'p', text: 'x' }])
+      paramData(put)
+      put('datasets/budget-params/dataset.json', dataset('budget-params', {
+        kind: 'model-parameter', source: { name: 'YNK Tech USA' }, publications: ['good-piece'],
+        columns: [{ name: 'parameter', type: 'string' }, { name: 'value', type: 'number' }],
+      }))
+      put('models/budget.json', model())
+    })
+    assert.deepEqual(r.errors, [])
+    assert.equal(r.warnings.filter((w) => w.includes('taken down?')).length, 2)
+    assert.deepEqual(r.datasets['budget-params'].publications, [])
+  })
 
   results.forEach(([ok, name, msg]) => console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `\n     ${msg}`}`))
   const failed = results.filter((r) => !r[0]).length
