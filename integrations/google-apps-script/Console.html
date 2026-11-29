@@ -297,6 +297,7 @@
     var notices = [];
     if (state.tab === 'review' && state.scanning) notices.push(h('div', { class: 'note', text: 'Checking Google Drive for new or updated files...' }));
     if (state.tab === 'review') notices.push(autoPublishNote(d));
+    if (state.tab === 'review') notices.push(richNote(d));
     if (state.tab === 'review') notices.push(aiNote(d));
     if (state.tab === 'review') notices.push(openAiNote(d));
     if (state.tab === 'review' && d.service) notices.push(serviceNote(d));
@@ -322,7 +323,7 @@
         .then(function () { if (!state.preview && state.tab === 'published') render(); });
     }
     if (state.live === 'loading') return [h('p', { class: 'loading', text: 'Checking what is live on ynk-techusa.com...' })];
-    var notes = [h('p', { class: 'meta', text: 'Everything below is live on ynk-techusa.com right now. Taking an item down removes it from the site in about 2 minutes and moves it to the Backlog, where it can be reviewed and published again.' })];
+    var notes = [h('p', { class: 'meta', text: 'Everything below is merged into the site. Items marked Live answered from ynk-techusa.com just now. Taking an item down removes it from the site in about 2 minutes and moves it to the Backlog, where it can be reviewed and published again.' })];
     if (state.live.missing.length) notes.push(h('div', { class: 'note err', text: 'Marked as published in the Editorial Queue but not on the site: ' + state.live.missing.join(', ') }));
     var auto = state.live.items.filter(function (a) { return a.autoPublished; })
       .sort(function (a, b) { return a.autoPublished < b.autoPublished ? 1 : -1; });
@@ -361,6 +362,8 @@
         h('h3', { text: a.title }),
         h('div', { class: 'meta' }, [typeBadge(a.type), a.date ? h('span', { text: a.date }) : null, h('span', { text: '/latest/' + a.slug }),
           a.autoPublished ? h('span', { class: 'badge html', text: 'Auto-published ' + a.autoPublished }) : null,
+          a.deployed === false ? h('span', { class: 'badge err', title: 'Merged into the site code, but ynk-techusa.com does not serve it yet. Deploys take about 2 minutes; if this stays, check the Deploy workflow on GitHub.', text: 'Merged, not live yet' }) : null,
+          a.deployed === true ? h('span', { class: 'badge', text: 'Live' }) : null,
           queued ? null : h('span', { class: 'badge', text: 'Not in the Editorial Queue' })])
       ]),
       h('a', { class: 'btn', href: a.url, target: '_blank', rel: 'noopener', text: 'View', onclick: function (e) { e.stopPropagation(); } }),
@@ -659,6 +662,18 @@
         if (!input.value.trim()) { toast('Paste the key first.', true); return; }
         call('adminSetAiKey', [input.value.trim()], e.currentTarget, 'Checking...').then(function (r) { d.ai = r.ai; toast('AI answers are on (' + r.model + ').'); render(); });
       } })
+    ]);
+  }
+
+  function richNote(d) {
+    var toggle = function (on, btn) {
+      call('adminSetRichBlocks', [on], btn).then(function (v) { d.richBlocks = v; toast(v ? 'Interactive charts are on.' : 'Interactive charts are off.'); render(); });
+    };
+    return h('div', { class: 'note src' }, [
+      h('span', { text: d.richBlocks
+        ? 'Interactive charts are on: tables marked data-ynk-chart become native charts and paragraphs marked data-ynk-claim become fact/estimate boxes.'
+        : 'Interactive charts are off: chart tables publish as plain tables. Turn on once the charts update is live on the site.' }),
+      h('button', { class: 'btn ghost', type: 'button', text: d.richBlocks ? 'Turn off' : 'Turn on', onclick: function (e) { toggle(!d.richBlocks, e.currentTarget); } })
     ]);
   }
 

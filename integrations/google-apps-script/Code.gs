@@ -226,13 +226,18 @@ function buildArticle_(row, assets, imageLinks, opts) {
   const slug = str_(row.get('slug')) || slugify_(editions.en.title)
   if (!SLUG_RE.test(slug) || slug.length > 80) throw new Error(`Invalid slug "${slug}". Use lowercase letters, numbers and hyphens.`)
 
+  const fromHtml = (editions.en && editions.en._meta) || {}
+  LANGS.forEach(([lang]) => { delete editions[lang]._meta })
   const rawType = str_(row.get('type')).toLowerCase()
-  const type = TYPES.indexOf(rawType) >= 0 ? rawType : 'analysis'
+  // An explicit <meta name="ynk-type"> in the EN file is the author's choice and wins over the inferred queue type.
+  const type = fromHtml.type || (TYPES.indexOf(rawType) >= 0 ? rawType : 'analysis')
   const rawDate = row.get('date')
   const parsedDate = rawDate instanceof Date ? rawDate : (str_(rawDate) ? new Date(str_(rawDate)) : new Date())
   const date = Utilities.formatDate(isNaN(parsedDate) ? new Date() : parsedDate, sheetTz_(), 'yyyy-MM-dd')
-  const tags = str_(row.get('tags')).split(',').map((t) => clean_(t, counter)).filter(Boolean).slice(0, 6)
-  const sources = str_(row.get('sources')).split(/[\s,]+/).filter((u) => /^https:\/\/\S+$/i.test(u))
+  let tags = str_(row.get('tags')).split(',').map((t) => clean_(t, counter)).filter(Boolean).slice(0, 6)
+  if (!tags.length) tags = (fromHtml.keywords || []).slice(0, 6)
+  let sources = str_(row.get('sources')).split(/[\s,]+/).filter((u) => /^https:\/\/\S+$/i.test(u))
+  if (!sources.length && editions.en) sources = sourcesSection_(editions.en.blocks)
 
   const files = {}
   const heroId = pickHero_(articleId, imageLinks)
@@ -328,6 +333,9 @@ function parseHtml_(html, ctx, fileName) {
   const counter = ctx.counter
   const docTitle = decodeEntities_(((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').replace(/<[^>]+>/g, ''))
   const metaDesc = attr_((html.match(/<meta[^>]+name\s*=\s*["']description["'][^>]*>/i) || [''])[0], 'content')
+  const metaKeywords = attr_((html.match(/<meta[^>]+name\s*=\s*["']keywords["'][^>]*>/i) || [''])[0], 'content')
+  const metaType = attr_((html.match(/<meta[^>]+name\s*=\s*["']ynk-type["'][^>]*>/i) || [''])[0], 'content').trim().toLowerCase()
+  const rich = richBlocks_()
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)
   const src = (bodyMatch ? bodyMatch[1] : html)
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -386,8 +394,15 @@ function parseHtml_(html, ctx, fileName) {
       block.type = 'h2'
     }
     if (block.summary && !summary) { summary = text; return }
+    // Interface labels exported with the HTML (buttons, toggles) are not article text.
+    if (block.type === 'p' && UI_LABEL_RE.test(text)) { counter.fixes += 1; return }
     const out = { type: block.type, text }
     if (runs) out.runs = runs
+    if (block.claim) {
+      out.type = 'callout'
+      out.claim = block.claim
+      if (block.basis) out.basis = block.basis
+    }
     blocks.push(out)
   }
   const flushList = () => {
@@ -410,6 +425,8 @@ function parseHtml_(html, ctx, fileName) {
         flushCur()
         const type = tag === 'h1' ? 'title' : tag === 'h2' ? 'h2' : /^h[3-6]$/.test(tag) ? 'h3' : tag === 'blockquote' ? 'quote' : 'p'
         cur = { type, runs: [], summary: tag === 'p' && /\b(summary|lead|dek|standfirst)\b/i.test(attr_(attrs, 'class')) }
+        const claim = attr_(attrs, 'data-ynk-claim').trim().toLowerCase()
+        if (rich && tag === 'p' && CALLOUT_CLAIMS.indexOf(claim) >= 0) { cur.claim = claim; cur.basis = clean_(attr_(attrs, 'data-basis'), counter).slice(0, 500) }
       } else if (tag === 'ul' || tag === 'ol') {
         flushCur()
         if (!list) list = { type: tag, items: [] }
@@ -421,6 +438,14 @@ function parseHtml_(html, ctx, fileName) {
       } else if (tag === 'table') {
         flushCur(); flushList()
         table = { type: 'table', rows: [] }
+        const kind = attr_(attrs, 'data-ynk-chart').trim().toLowerCase()
+        if (kind) {
+          table.chart = { kind, title: attr_(attrs, 'data-title'), unit: attr_(attrs, 'data-unit'), yLabel: attr_(attrs, 'data-y-label'),
+            claim: attr_(attrs, 'data-claim').trim().toLowerCase(), source: attr_(attrs, 'data-source'), sourceHref: attr_(attrs, 'data-source-href'),
+            dataset: attr_(attrs, 'data-dataset').trim() }
+        }
+      } else if (tag === 'caption' && table && rich) {
+        cell = { runs: [], caption: true }
       } else if (tag === 'tr' && table) {
         tableRow = []
       } else if ((tag === 'td' || tag === 'th') && tableRow) {
@@ -452,6 +477,9 @@ function parseHtml_(html, ctx, fileName) {
         item = null
       } else if (tag === 'ul' || tag === 'ol') {
         flushList()
+      } else if (tag === 'caption' && cell && cell.caption && table) {
+        table.caption = finishRuns(cell.runs).text.slice(0, 500)
+        cell = null
       } else if ((tag === 'td' || tag === 'th') && cell && tableRow) {
         tableRow.push(finishRuns(cell.runs).text)
         if (cell.th && !table.rows.length) table.head = true
@@ -460,7 +488,13 @@ function parseHtml_(html, ctx, fileName) {
         if (tableRow.some(Boolean)) table.rows.push(tableRow.slice(0, 12))
         tableRow = null
       } else if (tag === 'table' && table) {
-        if (table.rows.length) blocks.push(Object.assign(table, { rows: table.rows.slice(0, 100) }))
+        if (table.rows.length) {
+          const chart = table.chart && rich ? tableToChart_(table, counter, ctx.warnings, fileName) : null
+          const out = chart || Object.assign(table, { rows: table.rows.slice(0, 100) })
+          delete out.chart
+          if (!out.caption) delete out.caption
+          blocks.push(out)
+        }
         table = null
       } else if (tag === 'figcaption' && caption) {
         const { text, runs } = finishRuns(caption.runs)
@@ -494,7 +528,8 @@ function parseHtml_(html, ctx, fileName) {
   }
   if (summary.length > 600) summary = `${summary.slice(0, 590).replace(/\s+\S*$/, '')}\u2026`
   if (!blocks.length) throw new Error(`"${fileName}" has no readable content.`)
-  return { title, summary, blocks }
+  const keywords = metaKeywords.split(',').map((k) => clean_(k, counter)).filter((k) => k && k.length <= 40)
+  return { title, summary, blocks, _meta: { keywords, type: TYPES.indexOf(metaType) >= 0 ? metaType : '' } }
 }
 
 function htmlImage_(attrs, ctx, wrapHref) {
@@ -530,6 +565,85 @@ function htmlImage_(attrs, ctx, wrapHref) {
   }
   if (/^https:\/\//i.test(src)) return { type: 'img', href: safeHref_(wrapHref) || safeHref_(src), alt }
   return null
+}
+
+/* ---------------- Rich research blocks ---------------- */
+
+const CHART_KINDS = ['line', 'bar', 'grouped-bar', 'stacked-bar']
+const CHART_CLAIMS = ['observed', 'estimate', 'forecast', 'scenario', 'target']
+const CALLOUT_CLAIMS = ['fact', 'context', 'estimate', 'forecast', 'scenario', 'target']
+const UI_LABEL_RE = /^(view|show|hide|see|open|close|toggle)( the)?( chart| table)? (data|table|chart)$|^(voir|afficher|masquer)( les)? (donn[e\u00e9]es|tableau)( du graphique)?$|^(ver|mostrar|ocultar)( los)? (datos|tabla)( del gr[a\u00e1]fico)?$/i
+const SOURCES_HEADING_RE = /^(\d+\.\s*)?(sources?|references?|bibliograph\w*|works cited|r[e\u00e9]f[e\u00e9]rences|fuentes|referencias)\b/i
+
+// Off until the site can render chart and callout blocks (owner turns it on in YNK Staging).
+function richBlocks_() {
+  return PropertiesService.getScriptProperties().getProperty('RICH_BLOCKS') === 'on'
+}
+
+// Reads "1,260.0", "1 260,0", "$810,000", "-25%" as numbers; empty cells are gaps (null).
+function parseNum_(cell) {
+  const s = str_(cell).replace(/[\s\u00a0\u202f]/g, '').replace(/[\u2212\u2013]/g, '-')
+  if (!s || s === '-') return null
+  if (!/^[+-]?[$\u20ac\u00a3]?[+-]?\d[\d.,]*%?$/.test(s)) return undefined
+  let n = s.replace(/[^\d.,+-]/g, '')
+  const c = n.lastIndexOf(',')
+  const d = n.lastIndexOf('.')
+  if (c > -1 && d > -1) n = c > d ? n.replace(/\./g, '').replace(',', '.') : n.replace(/,/g, '')
+  else if (c > -1) n = /^[+-]?\d{1,3}(,\d{3})+$/.test(n) ? n.replace(/,/g, '') : n.replace(',', '.')
+  const v = Number(n)
+  return isFinite(v) ? v : undefined
+}
+
+// <table data-ynk-chart="line" data-source="..." data-source-href="https://..."> with a header row
+// (x label, series names...) and one row per x value. Falls back to a plain table with a warning.
+function tableToChart_(table, counter, warnings, fileName) {
+  const spec = table.chart
+  const keep = (why) => { warnings.push(`${fileName}: chart "${spec.title || table.caption || spec.kind}" kept as a table (${why}).`); return null }
+  if (CHART_KINDS.indexOf(spec.kind) < 0) return keep(`data-ynk-chart must be one of ${CHART_KINDS.join(', ')}`)
+  const [head, ...rows] = table.rows
+  if (!head || head.length < 2 || !rows.length) return keep('it needs a header row and at least one data row')
+  const title = clean_(spec.title || table.caption || '', counter).slice(0, 200)
+  if (!title) return keep('add data-title or a <caption>')
+  const sourceText = clean_(spec.source, counter).slice(0, 300)
+  if (!sourceText) return keep('add data-source with who published the numbers')
+  const series = head.slice(1).map((name) => ({ name: clean_(name, counter).slice(0, 80) || 'Series', values: [] }))
+  for (const r of rows.slice(0, 240)) {
+    for (let i = 0; i < series.length; i++) {
+      const v = parseNum_(r[i + 1])
+      if (v === undefined) return keep(`"${r[i + 1]}" is not a number`)
+      series[i].values.push(v)
+    }
+  }
+  if (series.length > 8) return keep('at most 8 series')
+  const kind = spec.kind === 'grouped-bar' && series.length === 1 ? 'bar' : spec.kind
+  if (kind === 'stacked-bar' && series.some((s) => s.values.some((v) => v != null && v < 0))) return keep('stacked bars cannot be negative')
+  const chart = { type: 'chart', kind, title, labels: rows.slice(0, 240).map((r) => clean_(r[0], counter).slice(0, 60) || '-'), series,
+    source: { text: sourceText } }
+  if (safeHref_(spec.sourceHref)) chart.source.href = safeHref_(spec.sourceHref)
+  if (CHART_CLAIMS.indexOf(spec.claim) >= 0 && spec.claim !== 'observed') chart.claim = spec.claim
+  if (head[0]) chart.x = { label: clean_(head[0], counter).slice(0, 80) }
+  const y = {}
+  if (spec.yLabel) y.label = clean_(spec.yLabel, counter).slice(0, 80)
+  if (spec.unit) y.unit = clean_(spec.unit, counter).slice(0, 20)
+  if (Object.keys(y).length) chart.y = y
+  if (table.caption && table.caption !== title) chart.caption = table.caption
+  if (/^[a-z0-9]+(-[a-z0-9]+)*$/.test(spec.dataset)) chart.dataset_id = spec.dataset
+  return chart
+}
+
+// The https links listed under a "Sources" / "References" / "Fuentes" heading become the article's source list.
+function sourcesSection_(blocks) {
+  const out = []
+  let inside = false
+  ;(blocks || []).forEach((b) => {
+    if (b.type === 'h2' || b.type === 'h3') { inside = SOURCES_HEADING_RE.test(str_(b.text)); return }
+    if (!inside) return
+    const runs = [].concat(b.runs || [], ...((b.items || []).map((it) => (typeof it === 'string' ? [] : it.runs || []))))
+    runs.forEach((r) => { if (safeHref_(r.href) && out.indexOf(r.href) < 0) out.push(r.href) })
+    ;[b.text || ''].concat((b.items || []).map((it) => (typeof it === 'string' ? it : it.text))).join(' ')
+      .replace(/https:\/\/[^\s<>"')\]]+/gi, (u) => { const url = u.replace(/[.,;:]+$/, ''); if (out.indexOf(url) < 0) out.push(url); return u })
+  })
+  return out.slice(0, 40)
 }
 
 function cleanRun_(text, counter) {

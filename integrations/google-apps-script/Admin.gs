@@ -182,6 +182,7 @@ function adminLoad() {
     drive: null,
     autoPublish: Boolean(publishKey_()),
     autoPublishMode: publishMode_(),
+    richBlocks: richBlocks_(),
     ai: Boolean(PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY')),
     openai: Boolean(PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY')),
     security: securitySummary_(),
@@ -433,6 +434,13 @@ function liveView_(live) {
   const missing = queue.rows
     .filter((r) => str_(r.get('syncState')).toUpperCase() === SYNC.published && !slugs[str_(r.get('slug'))])
     .map((r) => str_(r.get('titleEn')) || str_(r.get('slug')))
+  // Merged is not live: GitHub Pages deploys a minute or two after the merge. Ask the site itself.
+  try {
+    const res = UrlFetchApp.fetchAll(items.map((a) => ({ url: `${ADMIN.siteUrl}/intelligence/articles/${a.slug}/meta.json`, muteHttpExceptions: true, followRedirects: true })))
+    res.forEach((r, i) => { items[i].deployed = r.getResponseCode() === 200 })
+  } catch (e) {
+    items.forEach((a) => { a.deployed = null })
+  }
   return { items, missing }
 }
 
@@ -591,6 +599,15 @@ function autoPublishProblems_(built) {
     if (hit) problems.push(`${lang.toUpperCase()} contains what looks like an editorial note ("${hit[0]}")`)
   })
   return problems
+}
+
+// Interactive charts and claim callouts from Drive HTML. Turn on only once the site renders them.
+function adminSetRichBlocks(on) {
+  assertAdmin_()
+  const props = PropertiesService.getScriptProperties()
+  if (on) props.setProperty('RICH_BLOCKS', 'on')
+  else props.deleteProperty('RICH_BLOCKS')
+  return richBlocks_()
 }
 
 function publishKey_() {
@@ -1045,7 +1062,10 @@ function discoverDrive_(force) {
     let slug = slugify_(g.title) || `piece-${g.docs.en.id.slice(-6).toLowerCase()}`
     if (knownSlugs[slug]) slug = `${slug}-${Utilities.formatDate(date, 'UTC', 'yyyy-MM-dd')}`.slice(0, 80)
     knownSlugs[slug] = true
-    const isStudy = /stud|[e\u00e9]tude|estudio/i.test(g.series.join(' '))
+    const series = g.series.join(' ')
+    const inferredType = /engineer|ing[e\u00e9]nier|ingenier|\blab\b|prototyp/i.test(series) ? 'engineering'
+      : /release|changelog|lanzamiento|nouveaut|version/i.test(series) ? 'release'
+        : /stud|[e\u00e9]tude|estudio/i.test(series) ? 'study' : 'analysis'
     const articleId = `YNK-${Utilities.formatDate(date, 'UTC', 'yyyyMMdd')}-${g.docs.en.id.slice(-6).toUpperCase().replace(/[^A-Z0-9]/g, 'X')}`
 
     const values = new Array(width).fill('')
@@ -1059,7 +1079,7 @@ function discoverDrive_(force) {
     put('docEs', g.docs.es.id)
     put('approval', draft)
     put('syncState', SYNC.blocked)
-    put('type', isStudy ? 'study' : 'analysis')
+    put('type', inferredType)
     sheet.appendRow(values)
     // Just added: nothing to upgrade.
     entries.push({ row: null, ids: { docEn: g.docs.en.id, docFr: g.docs.fr.id, docEs: g.docs.es.id }, published: true })
