@@ -1,15 +1,22 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { INTELLIGENCE, INTELLIGENCE_ASSETS, formatDate, tagLabel } from '../content/latest'
+import { INTELLIGENCE, INTELLIGENCE_ASSETS, INTELLIGENCE_DATASETS, formatDate, tagLabel } from '../content/latest'
 import { useFullAccess } from '../utils/fullAccess'
 import RequestAccess from '../components/RequestAccess'
 import { ArrowLeft, ArrowRight } from '../components/Icons'
+import Chart from '../components/viz/Chart'
+import DataTable from '../components/viz/DataTable'
+import { Callout, DatasetCard, Methodology } from '../components/viz/ResearchBlocks'
+import '../components/viz/viz.css'
 
 const blockText = (b) => {
   if (b.type === 'ul' || b.type === 'ol') return b.items.map((i) => (typeof i === 'string' ? i : i.text)).join(' ')
   if (b.type === 'table') return b.rows.flat().join(' ')
   if (b.type === 'img') return b.caption || b.alt || ''
+  if (b.type === 'chart') return `${b.title} ${b.caption || ''}`
+  if (b.type === 'methodology') return [b.text, ...(b.items || [])].join(' ')
+  if (b.type === 'dataset') return ''
   return b.text || ''
 }
 
@@ -93,7 +100,7 @@ function InlineImage({ block, t }) {
   )
 }
 
-function Block({ block, t }) {
+function Block({ block, t, language }) {
   switch (block.type) {
     case 'h2': return <h2><Rich {...block} /></h2>
     case 'h3': return <h3><Rich {...block} /></h3>
@@ -104,17 +111,16 @@ function Block({ block, t }) {
       return <List>{block.items.map((item, i) => <li key={i}>{typeof item === 'string' ? item : <Rich {...item} />}</li>)}</List>
     }
     case 'img': return <InlineImage block={block} t={t} />
-    case 'table': {
-      const [head, ...rest] = block.head ? block.rows : [null, ...block.rows]
-      return (
-        <div className="ar-table">
-          <table>
-            {head && <thead><tr>{head.map((c, i) => <th key={i}>{c}</th>)}</tr></thead>}
-            <tbody>{rest.map((row, r) => <tr key={r}>{row.map((c, i) => <td key={i}>{c}</td>)}</tr>)}</tbody>
-          </table>
-        </div>
-      )
+    case 'table':
+      return <DataTable rows={block.rows} head={Boolean(block.head)} caption={block.caption} language={language}
+        sortable={block.sortable !== false} download={Boolean(block.dataset_id)} />
+    case 'chart': {
+      const ds = block.dataset_id && INTELLIGENCE_DATASETS[block.dataset_id]
+      return <Chart block={block} language={language} datasetHref={ds ? ds.files[0]?.path : undefined} />
     }
+    case 'callout': return <Callout block={block} language={language}><Rich {...block} /></Callout>
+    case 'methodology': return <Methodology block={block} language={language} />
+    case 'dataset': return <DatasetCard dataset={INTELLIGENCE_DATASETS[block.dataset_id]} language={language} />
     default: return <p><Rich {...block} /></p>
   }
 }
@@ -205,7 +211,7 @@ export default function Article() {
         {doc && (
           <div className={`ar-body${gated ? ' ar-body--preview' : ''}`}>
             <p className="ar-summary">{doc.summary}</p>
-            {visible.map((block, i) => <Block key={i} block={block} t={t} />)}
+            {visible.map((block, i) => <Block key={i} block={block} t={t} language={language} />)}
           </div>
         )}
 
@@ -217,6 +223,12 @@ export default function Article() {
             <h2 id="ar-gate-title">{g.title}</h2>
             <p>{g.text}</p>
             <RequestAccess item={{ type: meta.type === 'study' ? 'study' : 'article', id: meta.slug, title, path: `/latest/${meta.slug}` }} />
+          </section>
+        )}
+
+        {meta.datasets?.length > 0 && (
+          <section className="ar-datasets">
+            {meta.datasets.map((id) => <DatasetCard key={id} dataset={INTELLIGENCE_DATASETS[id]} language={language} />)}
           </section>
         )}
 

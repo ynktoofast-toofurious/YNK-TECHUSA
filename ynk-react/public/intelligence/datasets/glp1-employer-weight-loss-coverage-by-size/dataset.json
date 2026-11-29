@@ -1,0 +1,54 @@
+{
+  "dataset_id": "glp1-employer-weight-loss-coverage-by-size",
+  "kind": "observed",
+  "title": {
+    "en": "Firms covering GLP-1s for weight loss, by employer size (2026)",
+    "fr": "Entreprises couvrant les GLP-1 pour la perte de poids, selon la taille (2026)",
+    "es": "Empresas que cubren los GLP-1 para pérdida de peso, según su tamaño (2026)"
+  },
+  "description": {
+    "en": "Share of firms offering health benefits whose largest plan covers GLP-1s for weight loss, by number of workers. Not the share of covered members.",
+    "fr": "Part des entreprises offrant une couverture santé dont le principal régime couvre les GLP-1 pour la perte de poids, selon le nombre de salariés. Il ne s’agit pas de la part des assurés couverts.",
+    "es": "Porcentaje de empresas que ofrecen beneficios de salud cuyo plan principal cubre los GLP-1 para pérdida de peso, según el número de trabajadores. No es el porcentaje de afiliados cubiertos."
+  },
+  "methodology": {
+    "en": "Percentages as published in the KFF 2026 Employer Health Benefits Survey and reproduced in the YNK article. Employer size is measured in workers.",
+    "fr": "Pourcentages publiés dans l’enquête KFF 2026 sur les avantages santé des employeurs et repris dans l’article de YNK. La taille est mesurée en nombre de salariés.",
+    "es": "Porcentajes publicados en la encuesta KFF 2026 sobre beneficios de salud de los empleadores y reproducidos en el artículo de YNK. El tamaño se mide en número de trabajadores."
+  },
+  "source": {
+    "name": "KFF, 2026 Employer Health Benefits Survey",
+    "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/"
+  },
+  "date": "2026",
+  "version": "1.0",
+  "license": {
+    "name": "Source terms apply; figures cited for research and commentary",
+    "url": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/"
+  },
+  "publications": [
+    "the-glp-1-budget-equation"
+  ],
+  "columns": [
+    {
+      "name": "employer_size",
+      "type": "string",
+      "unit": "workers"
+    },
+    {
+      "name": "coverage_share",
+      "type": "number",
+      "unit": "%"
+    }
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "format": "csv"
+    },
+    {
+      "path": "data.json",
+      "format": "json"
+    }
+  ]
+}

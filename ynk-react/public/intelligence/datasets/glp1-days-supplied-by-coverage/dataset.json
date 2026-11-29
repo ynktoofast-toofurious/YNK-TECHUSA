@@ -1,0 +1,58 @@
+{
+  "dataset_id": "glp1-days-supplied-by-coverage",
+  "kind": "observed",
+  "title": {
+    "en": "GLP-1 days supplied per 1,000 employer-plan enrollees, by weight-loss coverage",
+    "fr": "Jours de GLP-1 délivrés pour 1 000 assurés de régimes employeurs, selon la couverture de la perte de poids",
+    "es": "Días de GLP-1 dispensados por cada 1.000 afiliados a planes de empleadores, según la cobertura para pérdida de peso"
+  },
+  "description": {
+    "en": "Two monthly endpoints (January 2021 and December 2024) of GLP-1 days supplied per 1,000 enrollees in employer plans with and without weight-loss coverage. All GLP-1 indications are included.",
+    "fr": "Deux points mensuels (janvier 2021 et décembre 2024) des jours de GLP-1 délivrés pour 1 000 assurés de régimes employeurs, avec et sans couverture de la perte de poids. Toutes les indications des GLP-1 sont incluses.",
+    "es": "Dos puntos mensuales (enero de 2021 y diciembre de 2024) de los días de GLP-1 dispensados por cada 1.000 afiliados a planes de empleadores, con y sin cobertura para pérdida de peso. Se incluyen todas las indicaciones de los GLP-1."
+  },
+  "methodology": {
+    "en": "Values are the two endpoints reported by the source and reproduced in the YNK article. Intermediate months are not included. Differences between the groups do not establish a causal effect of weight-loss coverage.",
+    "fr": "Les valeurs sont les deux points publiés par la source et repris dans l’article de YNK. Les mois intermédiaires ne sont pas inclus. Les écarts entre les groupes ne prouvent pas un effet causal de la couverture de la perte de poids.",
+    "es": "Los valores son los dos puntos publicados por la fuente y reproducidos en el artículo de YNK. No se incluyen los meses intermedios. Las diferencias entre los grupos no demuestran un efecto causal de la cobertura para pérdida de peso."
+  },
+  "source": {
+    "name": "JAMA Health Forum",
+    "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470"
+  },
+  "date": "2024-12",
+  "version": "1.0",
+  "license": {
+    "name": "Source terms apply; figures cited for research and commentary",
+    "url": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470"
+  },
+  "publications": [
+    "the-glp-1-budget-equation"
+  ],
+  "columns": [
+    {
+      "name": "month",
+      "type": "date"
+    },
+    {
+      "name": "coverage_group",
+      "type": "string",
+      "description": "Employer plans with or without weight-loss coverage"
+    },
+    {
+      "name": "days_supplied_per_1000",
+      "type": "number",
+      "unit": "days per 1,000 enrollees"
+    }
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "format": "csv"
+    },
+    {
+      "path": "data.json",
+      "format": "json"
+    }
+  ]
+}

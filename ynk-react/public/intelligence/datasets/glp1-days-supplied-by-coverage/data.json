@@ -1,0 +1,22 @@
+[
+  {
+    "month": "2021-01",
+    "coverage_group": "Weight-loss coverage",
+    "days_supplied_per_1000": 128.2
+  },
+  {
+    "month": "2024-12",
+    "coverage_group": "Weight-loss coverage",
+    "days_supplied_per_1000": 1260.0
+  },
+  {
+    "month": "2021-01",
+    "coverage_group": "No weight-loss coverage",
+    "days_supplied_per_1000": 121.5
+  },
+  {
+    "month": "2024-12",
+    "coverage_group": "No weight-loss coverage",
+    "days_supplied_per_1000": 766.8
+  }
+]

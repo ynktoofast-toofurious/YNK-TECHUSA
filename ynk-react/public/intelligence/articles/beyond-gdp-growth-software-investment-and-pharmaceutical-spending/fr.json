@@ -1,0 +1,796 @@
+{
+  "title": "Au-delà de la croissance du PIB : investissement logiciel et dépenses pharmaceutiques",
+  "summary": "La révision du PIB de novembre 2026 révèle une hausse de l’investissement et de la consommation, sans garantir une productivité durable ni des soins abordables. Les données historiques et les modèles conditionnels distinguent croissance et valeur mesurable.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Principaux constats"
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "text": "Le PIB réel a progressé de 4.3% en rythme annualisé au T3 2026, contre 3.4% initialement. (BEA)",
+          "runs": [
+            {
+              "text": "Le PIB réel a progressé de 4.3% en rythme annualisé au T3 2026, contre 3.4% initialement. ("
+            },
+            {
+              "text": "BEA",
+              "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        },
+        {
+          "text": "L’investissement logiciel réel a augmenté de 22.3% en rythme annualisé au T3 2026 ; il s’agit d’un taux de croissance, pas d’une contribution au PIB. (BEA)",
+          "runs": [
+            {
+              "text": "L’investissement logiciel réel a augmenté de 22.3% en rythme annualisé au T3 2026 ; il s’agit d’un taux de croissance, pas d’une contribution au PIB. ("
+            },
+            {
+              "text": "BEA",
+              "href": "https://fred.stlouisfed.org/data/B985RL1Q225SBEA"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        },
+        {
+          "text": "La consommation pharmaceutique réelle a augmenté de 48.06% entre 2015 et 2025 (croissance annuelle composée de 4.00%). (BEA)",
+          "runs": [
+            {
+              "text": "La consommation pharmaceutique réelle a augmenté de 48.06% entre 2015 et 2025 (croissance annuelle composée de 4.00%). ("
+            },
+            {
+              "text": "BEA",
+              "href": "https://fred.stlouisfed.org/data/DPNPRX1A020NBEA"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        },
+        {
+          "text": "Au T3, la productivité préliminaire du secteur marchand non agricole a progressé de 3.6% en rythme annualisé, contre 1.1% pour la rémunération horaire réelle. (BLS)",
+          "runs": [
+            {
+              "text": "Au T3, la productivité préliminaire du secteur marchand non agricole a progressé de 3.6% en rythme annualisé, contre 1.1% pour la rémunération horaire réelle. ("
+            },
+            {
+              "text": "BLS",
+              "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Contexte"
+    },
+    {
+      "type": "p",
+      "text": "Le PIB est la somme de la consommation, de l’investissement, des dépenses publiques et des exportations nettes. Le taux trimestriel annualisé suppose quatre trimestres identiques ; il ne mesure pas la croissance annuelle réalisée. Les mesures réelles corrigent les prix ; une révision du déflateur logiciel peut modifier le volume mesuré sans dépense supplémentaire. La révision de novembre intègre de nouvelles données et estimations de prix. Les produits pharmaceutiques ont contribué à la révision à la hausse des biens ; les services de santé ont contribué à la révision à la baisse des services. Aucun effet ne démontre une causalité ni un bénéfice pour les patients. (BEA · 2026-11-25)",
+      "runs": [
+        {
+          "text": "Le PIB est la somme de la consommation, de l’investissement, des dépenses publiques et des exportations nettes. Le taux trimestriel annualisé suppose quatre trimestres identiques ; il ne mesure pas la croissance annuelle réalisée. Les mesures réelles corrigent les prix ; une révision du déflateur logiciel peut modifier le volume mesuré sans dépense supplémentaire. La révision de novembre intègre de nouvelles données et estimations de prix. Les produits pharmaceutiques ont contribué à la révision à la hausse des biens ; les services de santé ont contribué à la révision à la baisse des services. Aucun effet ne démontre une causalité ni un bénéfice pour les patients. ("
+        },
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Analyse"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Indicateur (% annualisé)",
+          "T3 initial",
+          "T3 révisé",
+          "Écart (points)"
+        ],
+        [
+          "PIB réel",
+          "3.4",
+          "4.3",
+          "+0.9"
+        ],
+        [
+          "PIB nominal",
+          "5.6",
+          "6.2",
+          "+0.6"
+        ],
+        [
+          "Ventes finales privées intérieures",
+          "4.9",
+          "5.8",
+          "+0.9"
+        ],
+        [
+          "Inflation des achats intérieurs",
+          "3",
+          "2.7",
+          "-0.3"
+        ],
+        [
+          "PCE sous-jacent",
+          "2.5",
+          "2.5",
+          "0"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "BEA · 2026-11-25",
+      "runs": [
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Sur 47 trimestres, du T1 2015 au T3 2026, la médiane du taux annualisé du PIB est de 2.7%, contre 11.8% pour l’investissement logiciel. La pandémie a provoqué des variations exceptionnelles du PIB. À 22.3%, le logiciel dépasse sa médiane de 10.5 points au T3, sans démontrer la rentabilité ni un effet causal de l’IA. (GDP; Software)",
+      "runs": [
+        {
+          "text": "Sur 47 trimestres, du T1 2015 au T3 2026, la médiane du taux annualisé du PIB est de 2.7%, contre 11.8% pour l’investissement logiciel. La pandémie a provoqué des variations exceptionnelles du PIB. À 22.3%, le logiciel dépasse sa médiane de 10.5 points au T3, sans démontrer la rentabilité ni un effet causal de l’IA. ("
+        },
+        {
+          "text": "GDP",
+          "href": "https://fred.stlouisfed.org/data/A191RL1Q225SBEA"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Software",
+          "href": "https://fred.stlouisfed.org/data/B985RL1Q225SBEA"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "img",
+      "src": "images/ynk-20261126-rjwmp8-e831d0127fb4.png",
+      "alt": "Croissance du PIB réel et de l’investissement logiciel",
+      "caption": "Croissance du PIB réel et de l’investissement logiciel · BEA / FRED · 2026"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Période",
+          "PIB (%)",
+          "Logiciel (%)"
+        ],
+        [
+          "2015-Q1",
+          "3.6",
+          "5.1"
+        ],
+        [
+          "2015-Q2",
+          "2.5",
+          "5.6"
+        ],
+        [
+          "2015-Q3",
+          "1.6",
+          "4.9"
+        ],
+        [
+          "2015-Q4",
+          "0.7",
+          "12.4"
+        ],
+        [
+          "2016-Q1",
+          "2.3",
+          "15.8"
+        ],
+        [
+          "2016-Q2",
+          "1.3",
+          "11.8"
+        ],
+        [
+          "2016-Q3",
+          "2.9",
+          "12.9"
+        ],
+        [
+          "2016-Q4",
+          "2.2",
+          "11.8"
+        ],
+        [
+          "2017-Q1",
+          "2",
+          "12.8"
+        ],
+        [
+          "2017-Q2",
+          "2.3",
+          "11.2"
+        ],
+        [
+          "2017-Q3",
+          "3.2",
+          "14.4"
+        ],
+        [
+          "2017-Q4",
+          "4.6",
+          "13.1"
+        ],
+        [
+          "2018-Q1",
+          "3.3",
+          "14.1"
+        ],
+        [
+          "2018-Q2",
+          "2.1",
+          "14.5"
+        ],
+        [
+          "2018-Q3",
+          "2.5",
+          "11.8"
+        ],
+        [
+          "2018-Q4",
+          "0.6",
+          "10.6"
+        ],
+        [
+          "2019-Q1",
+          "2.5",
+          "-1.6"
+        ],
+        [
+          "2019-Q2",
+          "3.4",
+          "8.2"
+        ],
+        [
+          "2019-Q3",
+          "4.8",
+          "9.7"
+        ],
+        [
+          "2019-Q4",
+          "2.8",
+          "15.6"
+        ],
+        [
+          "2020-Q1",
+          "-5.2",
+          "13.2"
+        ],
+        [
+          "2020-Q2",
+          "-28",
+          "-1.4"
+        ],
+        [
+          "2020-Q3",
+          "34.9",
+          "7"
+        ],
+        [
+          "2020-Q4",
+          "4.6",
+          "17.2"
+        ],
+        [
+          "2021-Q1",
+          "6.2",
+          "24.2"
+        ],
+        [
+          "2021-Q2",
+          "7.1",
+          "15.2"
+        ],
+        [
+          "2021-Q3",
+          "3.2",
+          "10.9"
+        ],
+        [
+          "2021-Q4",
+          "6.8",
+          "13.5"
+        ],
+        [
+          "2022-Q1",
+          "-1",
+          "23"
+        ],
+        [
+          "2022-Q2",
+          "0.6",
+          "14.2"
+        ],
+        [
+          "2022-Q3",
+          "2.7",
+          "8.6"
+        ],
+        [
+          "2022-Q4",
+          "2.7",
+          "12.4"
+        ],
+        [
+          "2023-Q1",
+          "3.4",
+          "0.7"
+        ],
+        [
+          "2023-Q2",
+          "2.2",
+          "2.9"
+        ],
+        [
+          "2023-Q3",
+          "4.5",
+          "5.3"
+        ],
+        [
+          "2023-Q4",
+          "3.6",
+          "9.7"
+        ],
+        [
+          "2024-Q1",
+          "1.4",
+          "11.1"
+        ],
+        [
+          "2024-Q2",
+          "3.6",
+          "4.1"
+        ],
+        [
+          "2024-Q3",
+          "3.2",
+          "2.2"
+        ],
+        [
+          "2024-Q4",
+          "2.4",
+          "5.6"
+        ],
+        [
+          "2025-Q1",
+          "0.1",
+          "21"
+        ],
+        [
+          "2025-Q2",
+          "4",
+          "28.2"
+        ],
+        [
+          "2025-Q3",
+          "3.9",
+          "3.2"
+        ],
+        [
+          "2025-Q4",
+          "0.2",
+          "2"
+        ],
+        [
+          "2026-Q1",
+          "2.5",
+          "27.2"
+        ],
+        [
+          "2026-Q2",
+          "2.2",
+          "14"
+        ],
+        [
+          "2026-Q3",
+          "4.3",
+          "22.3"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "La série pharmaceutique du BEA passe de 441.692 à 653.961 milliards de dollars chaînés de 2017. Par ailleurs, le CMS rapporte 467 milliards de dollars courants de dépenses de médicaments sur ordonnance au détail en 2024, soit +7.9% par rapport à 2023. Le périmètre, les prix et les périodes diffèrent ; ces mesures ne sont ni interchangeables ni des factures directes des patients. Il faut distinguer prix, quantités et traitements avec les données de remboursement et de couverture avant de juger l’accessibilité. (BEA / FRED; CMS)",
+      "runs": [
+        {
+          "text": "La série pharmaceutique du BEA passe de 441.692 à 653.961 milliards de dollars chaînés de 2017. Par ailleurs, le CMS rapporte 467 milliards de dollars courants de dépenses de médicaments sur ordonnance au détail en 2024, soit +7.9% par rapport à 2023. Le périmètre, les prix et les périodes diffèrent ; ces mesures ne sont ni interchangeables ni des factures directes des patients. Il faut distinguer prix, quantités et traitements avec les données de remboursement et de couverture avant de juger l’accessibilité. ("
+        },
+        {
+          "text": "BEA / FRED",
+          "href": "https://fred.stlouisfed.org/data/DPNPRX1A020NBEA"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "CMS",
+          "href": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "img",
+      "src": "images/ynk-20261126-rjwmp8-138ff9c6fd70.png",
+      "alt": "Consommation pharmaceutique réelle",
+      "caption": "Consommation pharmaceutique réelle · BEA / FRED · 2026"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Période",
+          "Valeur (Milliards de dollars chaînés de 2017)"
+        ],
+        [
+          "2015",
+          "441.692"
+        ],
+        [
+          "2016",
+          "435.769"
+        ],
+        [
+          "2017",
+          "435.097"
+        ],
+        [
+          "2018",
+          "448.127"
+        ],
+        [
+          "2019",
+          "477.849"
+        ],
+        [
+          "2020",
+          "507.962"
+        ],
+        [
+          "2021",
+          "524.788"
+        ],
+        [
+          "2022",
+          "551.871"
+        ],
+        [
+          "2023",
+          "587.639"
+        ],
+        [
+          "2024",
+          "616.613"
+        ],
+        [
+          "2025",
+          "653.961"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Selon les données préliminaires du BLS au T3, la production marchande non agricole augmente de 3.7%, les heures de 0.1% et la productivité de 3.6% en rythme annualisé. Le périmètre diffère du PIB et ne permet pas d’isoler les logiciels. En octobre, le revenu disponible réel augmente de 0.5% sur un mois, la consommation réelle s’arrondit à 0.0% et l’indice des prix PCE dépasse de 3.8% son niveau annuel antérieur. Reuters signale des risques liés à l’inflation et au cycle d’investissement. Il faut donc tester les gains de bien-être plutôt que les présumer. (BLS · 2026-11-05; BEA · 2026-11-25; Reuters · 2026-11-25)",
+      "runs": [
+        {
+          "text": "Selon les données préliminaires du BLS au T3, la production marchande non agricole augmente de 3.7%, les heures de 0.1% et la productivité de 3.6% en rythme annualisé. Le périmètre diffère du PIB et ne permet pas d’isoler les logiciels. En octobre, le revenu disponible réel augmente de 0.5% sur un mois, la consommation réelle s’arrondit à 0.0% et l’indice des prix PCE dépasse de 3.8% son niveau annuel antérieur. Reuters signale des risques liés à l’inflation et au cycle d’investissement. Il faut donc tester les gains de bien-être plutôt que les présumer. ("
+        },
+        {
+          "text": "BLS · 2026-11-05",
+          "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Reuters · 2026-11-25",
+          "href": "https://www.reuters.com/business/finance/us-third-quarter-gdp-growth-revised-sharply-higher-2026-11-25/"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Laboratoire de scénarios conditionnels"
+    },
+    {
+      "type": "p",
+      "text": "Tous les exemples sont illustratifs : ce ne sont PAS des données observées ni des prévisions validées. Référence de la solution actuelle non vérifiée. Comparer le logiciel à un processus existant et non à l’inaction ; le temps récupéré ne constitue pas automatiquement une économie de trésorerie. La réduction pharmaceutique est une hypothèse à vérifier selon l’accès, les remises et les coûts d’intervention."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Scénario",
+          "Croissance annuelle du PIB",
+          "Indice à 5 ans (départ 100)"
+        ],
+        [
+          "Prudent",
+          "1",
+          "105.1"
+        ],
+        [
+          "Central (rythme T2)",
+          "2.2",
+          "111.49"
+        ],
+        [
+          "Haut (rythme T3)",
+          "4.3",
+          "123.43"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "PIB : 100 × (1 + croissance annuelle)^5. Un rythme constant n’est pas une prévision."
+    },
+    {
+      "type": "p",
+      "text": "Logiciel : 50 salariés, 40 $/heure, 48 semaines, adoption de 70%, 3 heures gagnées par semaine par rapport au processus existant. Valeur de capacité = 201,600 $ ; avec 100,000 $ de mise en œuvre et 40,000 $ de fonctionnement annuel, valeur économique nette la première année = 61,600 $. Les économies de trésorerie restent à démontrer."
+    },
+    {
+      "type": "p",
+      "text": "Pharmacie : 10,000 assurés, 120 $ par membre et par mois, prix +5% et utilisation +3%. Base annuelle = 14.4 millions de dollars ; dépenses modélisées = 15.5736 millions ; une réduction hypothétique de 2% évite 311,472 $ bruts, hors coût d’intervention."
+    },
+    {
+      "type": "p",
+      "text": "Ménage : avec 75,000 $ de revenu disponible, +3% de revenu, 2.5% d’inflation non médicale, 300 $ de dépenses médicales mensuelles et +8% de dépenses médicales, le pouvoir d’achat réel non médical varie d’environ 173 $. Hypothèses illustratives, non moyennes nationales."
+    },
+    {
+      "type": "h3",
+      "text": "Solutions existantes et leurs résultats"
+    },
+    {
+      "type": "p",
+      "text": "FRED fournit séries, transformations et graphiques ; le BEA fournit comptes et tableaux nationaux ; Microsoft Excel permet des simulations. CMS et BLS fournissent des données de santé et de travail. Adoption et coûts comparatifs non vérifiés. (FRED; Excel; BEA; CMS; BLS)",
+      "runs": [
+        {
+          "text": "FRED fournit séries, transformations et graphiques ; le BEA fournit comptes et tableaux nationaux ; Microsoft Excel permet des simulations. CMS et BLS fournissent des données de santé et de travail. Adoption et coûts comparatifs non vérifiés. ("
+        },
+        {
+          "text": "FRED",
+          "href": "https://fred.stlouisfed.org/"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Excel",
+          "href": "https://support.microsoft.com/en-us/office/introduction-to-what-if-analysis-22bffa5f-e891-4acc-bf7a-e4645c446fb4"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "BEA",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "CMS",
+          "href": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "BLS",
+          "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Lacunes ou besoins non satisfaits"
+    },
+    {
+      "type": "p",
+      "text": "La lacune est une hypothèse : le lecteur pourrait reproduire les scénarios intersectoriels plus rapidement qu’avec FRED et un tableur. Aucune insuffisance existante n’est démontrée."
+    },
+    {
+      "type": "h3",
+      "text": "Apport de YNK Tech"
+    },
+    {
+      "type": "p",
+      "text": "Un petit prototype en lecture seule relie versions des données, hypothèses transparentes, formules, commandes accessibles et texte localisé. Ce n’est pas une base économique concurrente."
+    },
+    {
+      "type": "h3",
+      "text": "Développer, nouer un partenariat ou intégrer ?"
+    },
+    {
+      "type": "p",
+      "text": "Intégrer les données officielles et réutiliser le moteur React du Hub. Ne pas créer une nouvelle plateforme de sources. Coûts : maintenance, localisation, tests et accessibilité. Aucun achat ni réutilisation de propriété intellectuelle sans examen."
+    },
+    {
+      "type": "h3",
+      "text": "Mesurer la valeur supplémentaire"
+    },
+    {
+      "type": "p",
+      "text": "Pilote avec 10 analystes ou lecteurs comparant les quatre mêmes tâches dans FRED et Excel puis dans le prototype. Objectif : 100% de concordance des formules, zéro résultat factuel non étayé, baisse d’au moins 20% du temps médian sans hausse du taux d’erreur. Objectif uniquement ; valeur nette = écart de temps × coût de travail vérifié moins maintenance et mise en œuvre."
+    },
+    {
+      "type": "h2",
+      "text": "Points à surveiller"
+    },
+    {
+      "type": "p",
+      "text": "Le 23 décembre 2026, comparer la prochaine version du PIB à celle-ci. Suivre chaque trimestre PIB réel, logiciel et productivité BLS (production par heure) ; chaque mois revenu disponible réel et prix PCE ; chaque année consommation pharmaceutique et dépenses CMS. Pour les pilotes, collecter mensuellement temps de travail et coûts supplémentaires. N’utiliser les remboursements qu’avec autorisation et anonymisation ; ne pas déduire un bénéfice clinique des dépenses. (BEA · 2026-11-25)",
+      "runs": [
+        {
+          "text": "Le 23 décembre 2026, comparer la prochaine version du PIB à celle-ci. Suivre chaque trimestre PIB réel, logiciel et productivité BLS (production par heure) ; chaque mois revenu disponible réel et prix PCE ; chaque année consommation pharmaceutique et dépenses CMS. Pour les pilotes, collecter mensuellement temps de travail et coûts supplémentaires. N’utiliser les remboursements qu’avec autorisation et anonymisation ; ne pas déduire un bénéfice clinique des dépenses. ("
+        },
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Méthodologie et limites"
+    },
+    {
+      "type": "p",
+      "text": "Instantané du 2026-11-26. Séries trimestrielles FRED mises à jour le 25 novembre ; série pharmaceutique annuelle le 30 septembre. Le jeu contient 124 lignes, dont le PIB initial et des indicateurs officiels sélectionnés. Médiane sur 47 taux trimestriels ; croissance pharmaceutique par ratio des extrémités moins un et taux composé sur 10 ans. Pas d’interpolation, de causalité ni de comparaison prévision-réalité sans résultats. Ne pas combiner fréquences sans dénominateurs cohérents. L’intégration React en production n’est pas réalisée ; exemples statiques lisibles sans scripts. La RDC exige des données locales indépendantes et n’est pas estimée ici."
+    },
+    {
+      "type": "h2",
+      "text": "Sources"
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "text": "GDP second estimate and corporate profits, BEA, 2026-11-25",
+          "runs": [
+            {
+              "text": "GDP second estimate and corporate profits, BEA, 2026-11-25",
+              "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+            }
+          ]
+        },
+        {
+          "text": "Real GDP, BEA via FRED, 2026-11-25",
+          "runs": [
+            {
+              "text": "Real GDP, BEA via FRED, 2026-11-25",
+              "href": "https://fred.stlouisfed.org/data/A191RL1Q225SBEA"
+            }
+          ]
+        },
+        {
+          "text": "Real software investment, BEA via FRED, 2026-11-25",
+          "runs": [
+            {
+              "text": "Real software investment, BEA via FRED, 2026-11-25",
+              "href": "https://fred.stlouisfed.org/data/B985RL1Q225SBEA"
+            }
+          ]
+        },
+        {
+          "text": "Real pharmaceutical PCE, BEA via FRED, 2026-09-30",
+          "runs": [
+            {
+              "text": "Real pharmaceutical PCE, BEA via FRED, 2026-09-30",
+              "href": "https://fred.stlouisfed.org/data/DPNPRX1A020NBEA"
+            }
+          ]
+        },
+        {
+          "text": "Productivity and Costs, BLS, 2026-11-05",
+          "runs": [
+            {
+              "text": "Productivity and Costs, BLS, 2026-11-05",
+              "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+            }
+          ]
+        },
+        {
+          "text": "NHE Fact Sheet, CMS, accessed 2026-11-26",
+          "runs": [
+            {
+              "text": "NHE Fact Sheet, CMS, accessed 2026-11-26",
+              "href": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+            }
+          ]
+        },
+        {
+          "text": "Personal Income and Outlays, BEA, 2026-11-25",
+          "runs": [
+            {
+              "text": "Personal Income and Outlays, BEA, 2026-11-25",
+              "href": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+            }
+          ]
+        },
+        {
+          "text": "US third-quarter GDP growth revised sharply higher, Reuters, 2026-11-25",
+          "runs": [
+            {
+              "text": "US third-quarter GDP growth revised sharply higher, Reuters, 2026-11-25",
+              "href": "https://www.reuters.com/business/finance/us-third-quarter-gdp-growth-revised-sharply-higher-2026-11-25/"
+            }
+          ]
+        },
+        {
+          "text": "Federal Reserve Economic Data, St. Louis Fed, accessed 2026-11-26",
+          "runs": [
+            {
+              "text": "Federal Reserve Economic Data, St. Louis Fed, accessed 2026-11-26",
+              "href": "https://fred.stlouisfed.org/"
+            }
+          ]
+        },
+        {
+          "text": "Introduction to What-If Analysis, Microsoft, accessed 2026-11-26",
+          "runs": [
+            {
+              "text": "Introduction to What-If Analysis, Microsoft, accessed 2026-11-26",
+              "href": "https://support.microsoft.com/en-us/office/introduction-to-what-if-analysis-22bffa5f-e891-4acc-bf7a-e4645c446fb4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
