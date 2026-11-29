@@ -1,0 +1,14 @@
+[
+  {
+    "employer_size": "200-999",
+    "coverage_share": 16
+  },
+  {
+    "employer_size": "1,000-4,999",
+    "coverage_share": 29
+  },
+  {
+    "employer_size": "5,000+",
+    "coverage_share": 33
+  }
+]

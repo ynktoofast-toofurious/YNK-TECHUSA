@@ -1,0 +1,7 @@
+parameter,value,unit,basis
+enrollment,10000,covered members,assumption
+treated_members,200,members,assumption
+months_per_treated_member,9,paid months,assumption
+net_cost_per_paid_month,600,USD,assumption
+annual_pharmacy_cost,1080000,USD,derived
+pmpm,9.0,USD per member per month,derived
