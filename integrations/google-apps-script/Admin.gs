@@ -551,7 +551,6 @@ function opsTab_(ss, name, label) {
 /* ---------------- Auto-publish (keyword) ---------------- */
 
 // The keyword lives in Script Properties (AUTO_PUBLISH_KEY), never in this public repo.
-const AUTO_PUBLISH_PER_DAY = 3
 // AUTO_PUBLISH_MODE in Script Properties: 'all' publishes every complete EN/FR/ES HTML trio without review
 // (after the automatic safety checks below); anything else falls back to the keyword (meta tag) rule.
 
@@ -698,8 +697,6 @@ function autoPublish() {
 
   const props = PropertiesService.getScriptProperties()
   const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')
-  const used = JSON.parse(props.getProperty('AUTO_PUBLISH_COUNT') || '{}')
-  let count = used.day === today ? used.n : 0
   const published = []
   const problems = held.slice()
   queue = openTable_(CONFIG.queueSheetId, CONFIG.queueTab, QUEUE_COLS, 'articleId', ['syncState', 'prUrl', 'syncHash', 'error'])
@@ -707,10 +704,8 @@ function autoPublish() {
     const id = str_(row.get('articleId'))
     if (!flagged[id] || str_(row.get('syncState')).toUpperCase() !== SYNC.prOpen) return
     const title = str_(row.get('titleEn')) || str_(row.get('slug'))
-    if (count >= AUTO_PUBLISH_PER_DAY) { problems.push(`${title}: daily limit of ${AUTO_PUBLISH_PER_DAY} reached, waiting in To review`); return }
     try {
       mergeArticlePr_(queue, row)
-      count += 1
       published.push({ title, url: `${ADMIN.siteUrl}/latest/${str_(row.get('slug'))}` })
       if (queue.map.notes != null) {
         const prev = str_(row.get('notes'))
@@ -720,7 +715,6 @@ function autoPublish() {
       problems.push(`${title}: ${e.message || e}`)
     }
   })
-  props.setProperty('AUTO_PUBLISH_COUNT', JSON.stringify({ day: today, n: count }))
   // The same unresolved problem is reported once, not every 15 minutes.
   const signature = problems.join('|')
   const repeated = signature === (props.getProperty('AUTO_PUBLISH_LAST_PROBLEMS') || '')

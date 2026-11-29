@@ -680,14 +680,14 @@
     };
     if (d.autoPublishMode === 'all') {
       return h('div', { class: 'note src' }, [
-        h('span', { text: 'Auto-publish everything is on: every complete EN, FR and ES HTML set in Drive goes live within 15 minutes (max 3 a day) without review. Items that look like tests or still contain editorial notes are held here instead. Auto-published items are listed first under Published, where you can take them down.' }),
+        h('span', { text: 'Auto-publish everything is on: every complete EN, FR and ES HTML set in Drive goes live within 15 minutes without review. Items that look like tests or still contain editorial notes are held here instead. Auto-published items are listed first under Published, where you can take them down.' }),
         h('button', { class: 'btn ghost', type: 'button', text: 'Turn off', onclick: function (e) { setMode('', e.currentTarget); } })
       ]);
     }
     var allBtn = h('button', { class: 'btn', type: 'button', text: 'Publish everything automatically', onclick: function (e) { setMode('all', e.currentTarget); } });
     if (d.autoPublish) {
       return h('div', { class: 'note src' }, [allBtn,
-        h('span', { text: 'Auto-publish is on: HTML trios whose EN, FR and ES files all carry the ynk-publish meta tag go live within 15 minutes (max 3 a day) and you get an email.' }),
+        h('span', { text: 'Auto-publish is on: HTML trios whose EN, FR and ES files all carry the ynk-publish meta tag go live within 15 minutes and you get an email.' }),
         h('button', { class: 'btn ghost', type: 'button', text: 'Turn off', onclick: function (e) { setKey('', e.currentTarget); } })
       ]);
     }
