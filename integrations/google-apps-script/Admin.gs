@@ -368,18 +368,8 @@ function adminTakeDown(slug, note) {
     Object.keys(images).forEach((p) => paths.push(p))
     if (!paths.length) throw new Error('No files found for this article.')
 
-    const baseSha = gh_(token, 'GET', `/git/ref/heads/${CONFIG.baseBranch}`).object.sha
-    const baseTree = gh_(token, 'GET', `/git/commits/${baseSha}`).tree.sha
-    const tree = paths.map((path) => ({ path, mode: '100644', type: 'blob', sha: null }))
-    const treeSha = gh_(token, 'POST', '/git/trees', { base_tree: baseTree, tree }).sha
-    const message = `Intelligence: take down ${slug}`
-    const commitSha = gh_(token, 'POST', '/git/commits', { message, tree: treeSha, parents: [baseSha] }).sha
-    const branch = `intelligence/takedown-${Utilities.formatDate(new Date(), 'UTC', 'yyyyMMdd-HHmmss')}`
-    gh_(token, 'POST', '/git/refs', { ref: `refs/heads/${branch}`, sha: commitSha })
+    removeFromSite_(token, paths, `Intelligence: take down ${slug}`)
     const reason = cleanInput_(note, 500)
-    const pr = gh_(token, 'POST', '/pulls', { title: message, head: branch, base: CONFIG.baseBranch,
-      body: `Taken down from YNK Staging by ${Session.getActiveUser().getEmail() || 'an admin'}.${reason ? `\n\nReason: ${reason}` : ''}` })
-    mergePr_(token, pr.number)
 
     const stamp = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')
     const entry = `Backlog ${stamp}: Taken down from the site${reason ? `. ${reason}` : ''}`
@@ -414,7 +404,7 @@ function liveArticles_(token) {
     const meta = bodies[i * 2] || {}
     const en = bodies[i * 2 + 1]
     return { slug: d.name, articleId: str_(meta.article_id), title: str_(en && en.title) || d.name, date: str_(meta.date),
-      type: str_(meta.type), heroAssetId: str_(meta.hero_asset_id), en }
+      type: str_(meta.type), heroAssetId: str_(meta.hero_asset_id), datasets: Array.isArray(meta.datasets) ? meta.datasets : [], en }
   })
 }
 
@@ -442,6 +432,116 @@ function liveView_(live) {
     items.forEach((a) => { a.deployed = null })
   }
   return { items, missing }
+}
+
+// Deletes files from main through a takedown pull request and merges it; the site redeploys in about 2 minutes.
+// The pull request is public, so it says only what was removed: no names, emails or reasons (those stay in Staging).
+function removeFromSite_(token, paths, message) {
+  const baseSha = gh_(token, 'GET', `/git/ref/heads/${CONFIG.baseBranch}`).object.sha
+  const baseTree = gh_(token, 'GET', `/git/commits/${baseSha}`).tree.sha
+  const tree = paths.map((path) => ({ path, mode: '100644', type: 'blob', sha: null }))
+  const treeSha = gh_(token, 'POST', '/git/trees', { base_tree: baseTree, tree }).sha
+  const commitSha = gh_(token, 'POST', '/git/commits', { message, tree: treeSha, parents: [baseSha] }).sha
+  const branch = `intelligence/takedown-${Utilities.formatDate(new Date(), 'UTC', 'yyyyMMdd-HHmmss')}`
+  gh_(token, 'POST', '/git/refs', { ref: `refs/heads/${branch}`, sha: commitSha })
+  const pr = gh_(token, 'POST', '/pulls', { title: message, head: branch, base: CONFIG.baseBranch, body: 'Taken down from YNK Staging.' })
+  mergePr_(token, pr.number)
+}
+
+/* ---------------- Other site content: release notes, Scenario Lab models, datasets ---------------- */
+
+// Everything under the content root that is not an article. Listed in Published so any of it can be taken down.
+const OTHER_KINDS = {
+  release: { label: 'Release notes', dir: 'releases' },
+  model: { label: 'Scenario Lab model', dir: 'models' },
+  dataset: { label: 'Dataset', dir: 'datasets' },
+}
+const OTHER_ID_RE = /^[A-Za-z0-9][A-Za-z0-9-]{0,80}$/
+
+function liveOther_(token, articles) {
+  const root = CONFIG.contentRoot
+  const jsonFiles = (dir) => ghList_(token, `${root}/${dir}`).filter((f) => f.type === 'file' && /\.json$/.test(f.name))
+  const releases = jsonFiles('releases')
+  const models = jsonFiles('models')
+  const datasets = ghList_(token, `${root}/datasets`).filter((f) => f.type === 'dir')
+  const bodies = ghRawAll_(token, [].concat(releases.map((f) => f.path), models.map((f) => f.path), datasets.map((d) => `${d.path}/dataset.json`)))
+  const en = (o, fallback) => str_(o && (o.en || '')) || fallback
+  let i = 0
+  const items = []
+  releases.forEach((f) => {
+    const b = bodies[i++] || {}
+    const id = f.name.replace(/\.json$/, '')
+    items.push({ kind: 'release', id, title: en(b.title, id), date: str_(b.published), url: `${ADMIN.siteUrl}/engineering?week=${id}`,
+      check: `${ADMIN.siteUrl}/intelligence/releases/${f.name}`, paths: [f.path], usedBy: [] })
+  })
+  const modelBodies = []
+  models.forEach((f) => {
+    const b = bodies[i++] || {}
+    const id = f.name.replace(/\.json$/, '')
+    modelBodies.push(b)
+    items.push({ kind: 'model', id, title: en(b.title, id), date: str_(b.date), url: `${ADMIN.siteUrl}/lab/${id}`,
+      check: `${ADMIN.siteUrl}/intelligence/models/${f.name}`, paths: [f.path], usedBy: [] })
+  })
+  datasets.forEach((d) => {
+    const b = bodies[i++] || {}
+    const id = d.name
+    // A dataset still used by a live article or model cannot go: the site build would reject the broken reference.
+    const usedBy = []
+    ;(articles || []).forEach((a) => {
+      const blocks = (a.en && a.en.blocks) || []
+      if ((a.datasets || []).indexOf(id) >= 0 || blocks.some((blk) => blk && blk.dataset_id === id)) usedBy.push(`Article: ${a.title}`)
+    })
+    modelBodies.forEach((m) => {
+      const inputs = Array.isArray(m.inputs) ? m.inputs : []
+      const links = (m.links && Array.isArray(m.links.datasets)) ? m.links.datasets : []
+      if (links.indexOf(id) >= 0 || inputs.some((inp) => inp && inp.dataset_id === id)) usedBy.push(`Scenario Lab model: ${en(m.title, str_(m.model_id))}`)
+    })
+    items.push({ kind: 'dataset', id, title: en(b.title, id), date: str_(b.date), url: `${ADMIN.siteUrl}/data/${id}`,
+      check: `${ADMIN.siteUrl}/intelligence/datasets/${id}/dataset.json`, paths: null, dir: d.path, usedBy })
+  })
+  return items
+}
+
+function otherView_(items) {
+  const view = items.map((it) => ({ kind: it.kind, label: OTHER_KINDS[it.kind].label, id: it.id, title: it.title, date: it.date,
+    url: it.url, usedBy: it.usedBy, deployed: null }))
+  try {
+    const res = UrlFetchApp.fetchAll(items.map((it) => ({ url: it.check, muteHttpExceptions: true, followRedirects: true })))
+    res.forEach((r, n) => { view[n].deployed = r.getResponseCode() === 200 })
+  } catch (e) {
+    console.warn(e)
+  }
+  return view
+}
+
+function adminLiveOther() {
+  assertAdmin_()
+  const token = getToken_()
+  return otherView_(liveOther_(token, liveArticles_(token)))
+}
+
+function adminTakeDownOther(kind, id) {
+  assertAdmin_()
+  kind = str_(kind)
+  id = str_(id)
+  if (!OTHER_KINDS[kind] || !OTHER_ID_RE.test(id)) throw new Error('Unknown item.')
+  const lock = LockService.getScriptLock()
+  if (!lock.tryLock(30000)) throw new Error('Another publish is running. Try again in a minute.')
+  try {
+    const token = getToken_()
+    const articles = liveArticles_(token)
+    let items = liveOther_(token, articles)
+    const target = items.find((it) => it.kind === kind && it.id === id)
+    if (!target) throw new Error('This item is no longer on the site.')
+    if (target.usedBy.length) throw new Error(`Still used by ${target.usedBy.join('; ')}. Take that down first.`)
+    const paths = target.paths || ghList_(token, target.dir).filter((f) => f.type === 'file').map((f) => f.path)
+    if (!paths.length) throw new Error('No files found for this item.')
+    removeFromSite_(token, paths, `Intelligence: take down ${OTHER_KINDS[kind].label.toLowerCase()} ${id}`)
+    items = items.filter((it) => it !== target)
+    return otherView_(items)
+  } finally {
+    lock.releaseLock()
+  }
 }
 
 function ghList_(token, path) {

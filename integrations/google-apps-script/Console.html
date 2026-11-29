@@ -203,6 +203,8 @@
     state.data = null;
     state.live = null;
     state.liveError = false;
+    state.other = null;
+    state.otherError = false;
     state.ops = null;
     state.questions = null;
     state.tickets = null;
@@ -335,7 +337,55 @@
       if (rest.length) items.push(h('h3', { class: 'meta', text: 'Published after review (' + rest.length + ')' }));
     }
     items = items.concat(rest.map(liveCard));
-    return notes.concat(items.length ? items : [h('div', { class: 'empty', text: 'Nothing from Google Drive is live on the site.' })]);
+    return notes.concat(items.length ? items : [h('div', { class: 'empty', text: 'Nothing from Google Drive is live on the site.' })], otherView());
+  }
+
+  /* ---------- Other site content: release notes, Scenario Lab models, datasets ---------- */
+  function otherView() {
+    var head = [h('h3', { class: 'meta', text: 'Other site content: release notes, Scenario Lab models and datasets' })];
+    if (state.otherError) return head.concat([h('div', { class: 'note err', text: 'Could not read this content from GitHub. Use Refresh to try again.' })]);
+    if (!state.other) {
+      state.other = 'loading';
+      call('adminLiveOther').then(function (items) { state.other = items; }).catch(function () { state.other = null; state.otherError = true; })
+        .then(function () { if (!state.preview && state.tab === 'published') render(); });
+    }
+    if (state.other === 'loading') return head.concat([h('p', { class: 'loading', text: 'Checking what else is on ynk-techusa.com...' })]);
+    return head.concat(state.other.length ? state.other.map(otherCard) : [h('div', { class: 'empty', text: 'No other content is on the site.' })]);
+  }
+
+  function otherCard(it) {
+    var blocked = it.usedBy && it.usedBy.length;
+    var takeDown = h('button', { class: 'btn danger', type: 'button', text: 'Take down',
+      title: blocked ? 'Still used by ' + it.usedBy.join('; ') + '. Take that down first.' : '',
+      onclick: function () {
+        ask('Take this down from the site?', [
+          h('p', { text: it.label + ': ' + it.title }),
+          h('p', { class: 'meta', text: 'It disappears from ynk-techusa.com in about 2 minutes. It stays in the repository history.' })
+        ], 'Take down').then(function (ok) {
+          if (!ok) return;
+          call('adminTakeDownOther', [it.kind, it.id], takeDown, 'Taking down...').then(function (items) {
+            state.other = items;
+            toast('Taken down. It leaves the site in about 2 minutes.');
+            render();
+          });
+        });
+      } });
+    if (blocked) takeDown.disabled = true;
+    return h('div', { class: 'card' }, [
+      h('div', { class: 'grow' }, [
+        h('h3', { text: it.title }),
+        h('div', { class: 'meta' }, [
+          h('span', { class: 'badge', text: it.label }),
+          it.date ? h('span', { text: it.date }) : null,
+          h('span', { text: it.url.replace(/^https:\/\/[^/]+/, '') }),
+          it.deployed === true ? h('span', { class: 'badge', text: 'Live' }) : null,
+          it.deployed === false ? h('span', { class: 'badge err', text: 'Merged, not live yet' }) : null,
+          blocked ? h('span', { class: 'badge', text: 'Used by ' + it.usedBy.length }) : null
+        ])
+      ]),
+      h('a', { class: 'btn', href: it.url, target: '_blank', rel: 'noopener', text: 'View' }),
+      takeDown
+    ]);
   }
 
   function liveCard(a) {
