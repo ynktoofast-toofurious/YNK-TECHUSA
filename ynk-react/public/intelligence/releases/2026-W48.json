@@ -4,14 +4,14 @@
   "end": "2026-11-29",
   "published": "2026-11-28",
   "title": {
-    "en": "Week 48: native charts, a research data model and six new analyses",
-    "fr": "Semaine 48 : graphiques natifs, un modèle de données de recherche et six nouvelles analyses",
-    "es": "Semana 48: gráficos nativos, un modelo de datos de investigación y seis nuevos análisis"
+    "en": "Week 48: Scenario Lab, Data Library, native charts and six new analyses",
+    "fr": "Semaine 48 : Labo de scénarios, bibliothèque de données, graphiques natifs et six nouvelles analyses",
+    "es": "Semana 48: Laboratorio de escenarios, biblioteca de datos, gráficos nativos y seis nuevos análisis"
   },
   "summary": {
-    "en": "Charts in our articles are now interactive and accessible instead of screenshots, the content schema gained data blocks and a validated Data Library format, and six analyses were published in English, French and Spanish.",
-    "fr": "Les graphiques de nos articles sont désormais interactifs et accessibles au lieu d’être des captures d’écran, le schéma de contenu intègre des blocs de données et un format de bibliothèque de données validé, et six analyses ont été publiées en anglais, en français et en espagnol.",
-    "es": "Los gráficos de nuestros artículos ahora son interactivos y accesibles en lugar de capturas de pantalla, el esquema de contenido incorpora bloques de datos y un formato validado de biblioteca de datos, y se publicaron seis análisis en inglés, francés y español."
+    "en": "You can now change the assumptions behind our GLP-1 budget analysis in the Scenario Lab, and browse, preview and download our datasets in the Data Library. Charts in articles are interactive instead of screenshots, pages load faster, six analyses were published in English, French and Spanish, and this release feed now shows only verified Live changes.",
+    "fr": "Vous pouvez désormais modifier les hypothèses de notre analyse du budget GLP-1 dans le Labo de scénarios, et parcourir, consulter et télécharger nos jeux de données dans la bibliothèque de données. Les graphiques des articles sont interactifs au lieu d’être des captures d’écran, les pages se chargent plus vite, six analyses ont été publiées en anglais, en français et en espagnol, et ce fil de versions n’affiche comme En ligne que les changements vérifiés.",
+    "es": "Ahora puede cambiar los supuestos de nuestro análisis del presupuesto de GLP-1 en el Laboratorio de escenarios, y explorar, consultar y descargar nuestros conjuntos de datos en la biblioteca de datos. Los gráficos de los artículos son interactivos en lugar de capturas de pantalla, las páginas cargan más rápido, se publicaron seis análisis en inglés, francés y español, y este registro de versiones solo muestra como En línea los cambios verificados."
   },
   "items": [
     {
@@ -162,7 +162,7 @@
     },
     {
       "id": "scenario-lab",
-      "status": "in-progress",
+      "status": "shipped",
       "target": "site",
       "title": {
         "en": "Scenario Lab: change a model's assumptions and see the results",
@@ -176,11 +176,28 @@
       },
       "prs": [
         25
-      ]
+      ],
+      "href": "/lab",
+      "verify": [
+        {
+          "url": "https://ynk-techusa.com/intelligence/models/glp1-budget.json",
+          "contains": "glp1-budget"
+        },
+        {
+          "url": "https://ynk-techusa.com/",
+          "contains": "lab-kpi"
+        }
+      ],
+      "live": {
+        "method": "pages",
+        "verified_at": "2026-11-29",
+        "run_url": "https://github.com/ynktoofast-toofurious/YNK-TECHUSA/actions/runs/46227493660",
+        "commit": "f82d60d44ab1"
+      }
     },
     {
       "id": "data-library",
-      "status": "in-progress",
+      "status": "shipped",
       "target": "site",
       "title": {
         "en": "Data Library: search, preview and download our datasets",
@@ -193,12 +210,29 @@
         "es": "Cada conjunto de datos tiene su propia página con su procedencia, una vista previa, descargas y una cita."
       },
       "prs": [
-        26
-      ]
+        29
+      ],
+      "href": "/data",
+      "verify": [
+        {
+          "url": "https://ynk-techusa.com/intelligence/catalog.json",
+          "contains": "/lab/glp1-budget"
+        },
+        {
+          "url": "https://ynk-techusa.com/",
+          "contains": "dl-card"
+        }
+      ],
+      "live": {
+        "method": "pages",
+        "verified_at": "2026-11-29",
+        "run_url": "https://github.com/ynktoofast-toofurious/YNK-TECHUSA/actions/runs/46227628545",
+        "commit": "0f3c735569ca"
+      }
     },
     {
       "id": "faster-home-page",
-      "status": "in-progress",
+      "status": "shipped",
       "target": "site",
       "title": {
         "en": "Faster pages: the 3D sphere loads only on the home page",
@@ -212,11 +246,23 @@
       },
       "prs": [
         27
-      ]
+      ],
+      "verify": [
+        {
+          "url": "https://ynk-techusa.com/",
+          "contains": "assets/AIBall3D-"
+        }
+      ],
+      "live": {
+        "method": "pages",
+        "verified_at": "2026-11-29",
+        "run_url": "https://github.com/ynktoofast-toofurious/YNK-TECHUSA/actions/runs/46227493660",
+        "commit": "f82d60d44ab1"
+      }
     },
     {
       "id": "engineering-lab",
-      "status": "in-progress",
+      "status": "shipped",
       "target": "site",
       "title": {
         "en": "Engineering Lab: this weekly release feed",
@@ -227,6 +273,26 @@
         "en": "An item is marked Live only after its deploy succeeded and the site serves the change.",
         "fr": "Un élément n’est marqué En ligne qu’une fois son déploiement réussi et la modification servie par le site.",
         "es": "Un elemento se marca En línea solo después de que su despliegue haya tenido éxito y el sitio sirva el cambio."
+      },
+      "prs": [
+        28
+      ],
+      "href": "/engineering",
+      "verify": [
+        {
+          "url": "https://ynk-techusa.com/intelligence/releases/2026-W48.json",
+          "contains": "2026-W48"
+        },
+        {
+          "url": "https://ynk-techusa.com/",
+          "contains": "en-item"
+        }
+      ],
+      "live": {
+        "method": "pages",
+        "verified_at": "2026-11-29",
+        "run_url": "https://github.com/ynktoofast-toofurious/YNK-TECHUSA/actions/runs/46227720503",
+        "commit": "00622a72c3c2"
       }
     },
     {
