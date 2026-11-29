@@ -6768,6 +6768,11 @@ img {
 .hx-chip--2 { top: 48%; right: -12%; animation-delay: -2.3s; }
 .hx-chip--3 { bottom: 4%; left: 4%; animation-delay: -4.6s; }
 
+/* Two-column hero with the orb near the screen edge: keep the right label on screen. */
+@media (min-width: 1025px) and (max-width: 1279px) {
+    .hx-chip--2 { right: 0; }
+}
+
 @keyframes hxFloat {
     50% { transform: translateY(-10px); }
 }
