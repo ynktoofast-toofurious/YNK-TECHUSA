@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import DataTable from './DataTable'
+import DownloadGate from './DownloadGate'
 import vizCopy from './copy'
 import { SERIES_COLORS, csvHref, formatNumber, linear, niceTicks, slugify, withUnit } from './scale'
 
@@ -254,7 +255,9 @@ export default function Chart({ block, language = 'en', datasetHref }) {
           <button type="button" className="viz-btn" aria-expanded={showData} onClick={() => setShowData((v) => !v)}>
             {showData ? c.hideData : c.viewData}
           </button>
-          <a className="viz-btn" href={csvHref(csvRows)} download={`${slugify(title)}.csv`}>{c.downloadCsv}</a>
+          <DownloadGate language={language}>
+            <a className="viz-btn" href={csvHref(csvRows)} download={`${slugify(title)}.csv`}>{c.downloadCsv}</a>
+          </DownloadGate>
           {datasetHref && <a className="viz-btn" href={datasetHref}>{c.dataset}</a>}
         </span>
       </figcaption>

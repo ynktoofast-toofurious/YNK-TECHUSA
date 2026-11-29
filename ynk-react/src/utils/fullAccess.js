@@ -17,6 +17,11 @@ export function hasFullAccess(itemId) {
   return Boolean(entry && entry.expires > Date.now())
 }
 
+// True when any approved personal link is still valid on this device.
+export function hasAnyFullAccess() {
+  return Object.values(readStore()).some((entry) => entry && entry.expires > Date.now())
+}
+
 function grant(itemId, expires) {
   try {
     const all = readStore()

@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { INTELLIGENCE, INTELLIGENCE_DATASETS, INTELLIGENCE_MODELS, formatDate } from '../content/latest'
 import { ArrowLeft, ArrowRight } from '../components/Icons'
 import DataTable from '../components/viz/DataTable'
+import DownloadGate from '../components/viz/DownloadGate'
 import { parseCsv } from '../components/data/csv'
 import dataCopy, { KIND_CLAIM } from '../components/data/copy'
 import '../components/viz/viz.css'
@@ -46,10 +47,14 @@ function KindBadge({ kind, c }) {
   return <span className={`viz-claim viz-claim--${KIND_CLAIM[kind] || 'context'}`} title={c.kindHelp[kind]}>{c.kinds[kind] || kind}</span>
 }
 
-function Downloads({ dataset }) {
-  return dataset.files.map((f) => (
-    <a key={f.path} className="viz-btn" href={f.path} download>{f.format.toUpperCase()}</a>
-  ))
+function Downloads({ dataset, language }) {
+  return (
+    <DownloadGate language={language}>
+      {dataset.files.map((f) => (
+        <a key={f.path} className="viz-btn" href={f.path} download>{f.format.toUpperCase()}</a>
+      ))}
+    </DownloadGate>
+  )
 }
 
 const fetchRows = async (dataset) => {
@@ -130,7 +135,7 @@ function DatasetPage({ dataset, language, c }) {
           {dataset.retrieved && <div><dt>{c.retrieved}</dt><dd>{formatDate(dataset.retrieved, language)}</dd></div>}
           <div><dt>{c.version}</dt><dd>{dataset.version}</dd></div>
           <div><dt>{c.license}</dt><dd>{license ? <a href={license} target="_blank" rel="noopener noreferrer nofollow">{dataset.license.name}</a> : dataset.license.name}</dd></div>
-          <div><dt>{c.downloads}</dt><dd className="viz-actions"><Downloads dataset={dataset} /></dd></div>
+          <div><dt>{c.downloads}</dt><dd className="viz-actions"><Downloads dataset={dataset} language={language} /></dd></div>
         </dl>
 
         <section className="dl-panel" aria-labelledby="dl-data-h">
@@ -251,7 +256,7 @@ function Index({ language, c }) {
                   {(articles.length + models.length) > 0 && <> · {c.usedIn} {articles.length + models.length}</>}
                 </p>
                 <span className="viz-actions">
-                  <Downloads dataset={d} />
+                  <Downloads dataset={d} language={language} />
                   <span className="hub-link" aria-hidden="true">{c.open} <ArrowRight /></span>
                 </span>
               </article>

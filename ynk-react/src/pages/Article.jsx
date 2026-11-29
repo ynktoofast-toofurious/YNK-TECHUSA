@@ -119,7 +119,7 @@ function Block({ block, t, language }) {
         sortable={block.sortable !== false} download={Boolean(block.dataset_id)} />
     case 'chart': {
       const ds = block.dataset_id && INTELLIGENCE_DATASETS[block.dataset_id]
-      return <Chart block={block} language={language} datasetHref={ds ? ds.files[0]?.path : undefined} />
+      return <Chart block={block} language={language} datasetHref={ds ? `/data/${ds.dataset_id}` : undefined} />
     }
     case 'callout': return <Callout block={block} language={language}><Rich {...block} /></Callout>
     case 'methodology': return <Methodology block={block} language={language} />

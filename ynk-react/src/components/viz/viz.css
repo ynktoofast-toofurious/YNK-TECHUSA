@@ -218,6 +218,14 @@
     cursor: pointer;
 }
 
+.viz-btn--locked {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
 .viz-btn:hover,
 .viz-btn:focus-visible {
     border-color: var(--color-accent);

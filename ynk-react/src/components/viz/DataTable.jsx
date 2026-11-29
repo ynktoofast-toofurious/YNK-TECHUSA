@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import vizCopy from './copy'
+import DownloadGate from './DownloadGate'
 import { csvHref, parseCellNumber, slugify } from './scale'
 
 // Sortable, filterable table. rows: string[][]; with head, rows[0] is the header row.
@@ -43,7 +44,9 @@ export default function DataTable({ rows, head = true, caption, language = 'en',
           )}
           {canFilter && <span className="viz-muted">{shown.length} / {body.length} {c.rows}</span>}
           {download && (
-            <a className="viz-btn" href={csvHref(rows)} download={`${slugify(caption)}.csv`}>{c.downloadCsv}</a>
+            <DownloadGate language={language}>
+              <a className="viz-btn" href={csvHref(rows)} download={`${slugify(caption)}.csv`}>{c.downloadCsv}</a>
+            </DownloadGate>
           )}
         </div>
       )}

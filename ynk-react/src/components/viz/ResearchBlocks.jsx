@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import vizCopy from './copy'
+import DownloadGate from './DownloadGate'
 
 const safeHttps = (url) => {
   try { return new URL(url).protocol === 'https:' ? url : null } catch { return null }
@@ -54,9 +55,11 @@ export function DatasetCard({ dataset, language }) {
         <p>{pick(dataset.methodology, language)}</p>
       </details>
       <span className="viz-actions">
-        {dataset.files.map((f) => (
-          <a key={f.path} className="viz-btn" href={f.path} download>{f.format === 'csv' ? c.downloadCsv : c.downloadJson}</a>
-        ))}
+        <DownloadGate language={language}>
+          {dataset.files.map((f) => (
+            <a key={f.path} className="viz-btn" href={f.path} download>{f.format === 'csv' ? c.downloadCsv : c.downloadJson}</a>
+          ))}
+        </DownloadGate>
         <Link className="viz-btn" to={`/data/${dataset.dataset_id}`}>{c.openLibrary}</Link>
         {dataset.rows != null && <span className="viz-muted">{dataset.rows} {c.rows}</span>}
       </span>
