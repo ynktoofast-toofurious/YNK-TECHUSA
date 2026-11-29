@@ -9,6 +9,9 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { evaluate, formulaParts, formulaRefs, parseFormula, runModel } from '../src/components/lab/expr.js'
+import { parseCsv } from '../src/components/data/csv.js'
+
+export { parseCsv }
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const CONTENT = join(ROOT, 'public', 'intelligence')
@@ -72,35 +75,6 @@ function isHttps(url) {
 const validRuns = (runs) => Array.isArray(runs) && runs.length <= 300 && runs.every((r) =>
   r && typeof r.text === 'string' && r.text.length <= 5000 && (r.href == null || isHttps(r.href)) &&
   (r.bold == null || typeof r.bold === 'boolean') && (r.italic == null || typeof r.italic === 'boolean'))
-
-// Minimal RFC 4180 CSV parser: quoted fields, escaped quotes, CRLF.
-export function parseCsv(text) {
-  const rows = []
-  let row = []
-  let field = ''
-  let quoted = false
-  const src = text.replace(/^﻿/, '')
-  for (let i = 0; i < src.length; i++) {
-    const ch = src[i]
-    if (quoted) {
-      if (ch === '"' && src[i + 1] === '"') { field += '"'; i++ }
-      else if (ch === '"') quoted = false
-      else field += ch
-    } else if (ch === '"') {
-      quoted = true
-    } else if (ch === ',') {
-      row.push(field); field = ''
-    } else if (ch === '\n' || ch === '\r') {
-      if (ch === '\r' && src[i + 1] === '\n') i++
-      row.push(field); field = ''
-      rows.push(row); row = []
-    } else {
-      field += ch
-    }
-  }
-  if (field !== '' || row.length) { row.push(field); rows.push(row) }
-  return rows.filter((r) => !(r.length === 1 && r[0] === ''))
-}
 
 export function validateContent(contentRoot) {
   const errors = []
@@ -750,6 +724,7 @@ async function selfTest() {
   })
   test('CSV parser handles quotes, commas and CRLF', () => {
     assert.deepEqual(parseCsv('a,b\r\n"x, y","say ""hi"""\r\n'), [['a', 'b'], ['x, y', 'say "hi"']])
+    assert.deepEqual(parseCsv('\uFEFFa,b\n1,2\n'), [['a', 'b'], ['1', '2']])
   })
 
   // Scenario Lab
