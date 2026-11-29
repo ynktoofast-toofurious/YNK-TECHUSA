@@ -7,8 +7,8 @@ import { hasUnseenLatest } from '../content/latest'
 import { ArrowRight, ChevronDown, Globe } from './Icons'
 import SiteSearch from './SiteSearch'
 
-const HUB_LINKS = ['intelligence', 'latest', 'method', 'vault', 'solutions', 'about']
-const ROUTE_LINKS = { latest: '/latest', vault: '/vault', about: '/about' }
+const HUB_LINKS = ['intelligence', 'latest', 'lab', 'method', 'vault', 'solutions', 'about']
+const ROUTE_LINKS = { latest: '/latest', lab: '/lab', vault: '/vault', about: '/about' }
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)

@@ -1,4 +1,4 @@
-// Validates approved Intelligence content in public/intelligence and generates
+// Validates approved Intelligence content (articles, datasets, Scenario Lab models) in public/intelligence and generates
 // src/content/intelligence.generated.json for the React app.
 // Usage: node scripts/intelligence.mjs [--check] [--strict] [--self-test]
 //   --check      validate only, write nothing
@@ -8,6 +8,7 @@ import { existsSync, mkdtempSync, mkdirSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { evaluate, formulaParts, formulaRefs, parseFormula, runModel } from '../src/components/lab/expr.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const CONTENT = join(ROOT, 'public', 'intelligence')
@@ -43,6 +44,14 @@ const MAX_DATA_BYTES = 2 * 1024 * 1024
 const MAX_DATA_ROWS = 20000
 const VERSION_RE = /^\d+\.\d+(\.\d+)?$/
 const PERIOD_RE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/
+
+// Scenario Lab: public/intelligence/models/<model_id>.json. Formulas use the safe language in src/components/lab/expr.js.
+const SOURCE_TYPES = ['observed', 'estimated', 'user']
+const VALUE_FORMATS = ['integer', 'number', 'currency', 'percent']
+const VAR_RE = /^[a-z][a-z0-9_]{0,39}$/
+const MAX_INPUTS = 12
+const MAX_OUTPUTS = 8
+const MAX_PRESETS = 6
 
 // Editorial safety: text a reader should never see. Warnings by default, errors with --strict.
 const EDITORIAL_NOTE_RE = /\b(requires? (an? )?(editorial|legal|source|fact)[\w ,]{0,30}review|before publication|do not publish|not for publication|editor'?s note|internal note|note to (the )?editor|placeholder|lorem ipsum|\[insert[^\]]*\])/i
@@ -164,6 +173,8 @@ export function validateContent(contentRoot) {
   // Datasets (Data Library). Publications are cross-checked once articles are known.
   const datasets = {}
   const datasetPubs = []
+  // parameter -> value, for datasets shaped like {parameter, value, ...}. Models check their defaults against these.
+  const datasetParams = {}
   for (const id of listDirs(join(contentRoot, 'datasets'))) {
     const dir = join(contentRoot, 'datasets', id)
     const where = `datasets/${id}/dataset.json`
@@ -223,6 +234,9 @@ export function validateContent(contentRoot) {
       if (!rows.length || rows.length > MAX_DATA_ROWS) fail(where, `${path} must have 1-${MAX_DATA_ROWS} rows`)
       if (rowCount != null && rowCount !== rows.length) fail(where, `${path} has ${rows.length} rows; other files have ${rowCount}`)
       rowCount = rows.length
+      if (names.includes('parameter') && names.includes('value')) {
+        datasetParams[id] = Object.fromEntries(rows.map((r) => [String(r.parameter), Number(r.value)]))
+      }
       rows.forEach((r, i) => columns.forEach((c) => {
         const v = r[c.name]
         if (v === '' || v == null) return
@@ -402,18 +416,166 @@ export function validateContent(contentRoot) {
   }
 
   const slugs = new Set(articles.map((a) => a.slug))
+  const models = validateModels(contentRoot, { fail, readJson, checkStrings, datasets, datasetParams, slugs })
   blockRefs.forEach(([where, id]) => { if (!datasets[id]) fail(where, `dataset ${id} has no datasets/${id}/dataset.json`) })
   datasetPubs.forEach(([where, pubs]) => pubs.forEach((s) => { if (!slugs.has(s)) fail(where, `publication ${s} is not a published article`) }))
 
   articles.sort((a, b) => b.date.localeCompare(a.date))
   // A paragraph's text and its runs carry the same words: report each block once.
   const uniqueWarnings = [...new Set(warnings.map((w) => w.replace(/\.runs\[\d+\]\.text:/, '.text:')))]
-  return { errors, warnings: uniqueWarnings, articles, assets, datasets }
+  return { errors, warnings: uniqueWarnings, articles, assets, datasets, models }
+}
+
+const near = (a, b) => Math.abs(a - b) <= Math.max(0.01, Math.abs(b) * 1e-9)
+const isObject = (o) => o != null && typeof o === 'object' && !Array.isArray(o)
+
+function validateModels(contentRoot, { fail, readJson, checkStrings, datasets, datasetParams, slugs }) {
+  const models = {}
+  for (const name of listJson(join(contentRoot, 'models'))) {
+    const where = `models/${name}`
+    const m = readJson(join(contentRoot, 'models', name), where)
+    if (!m) continue
+    checkStrings(m, where)
+    const id = name.replace(/\.json$/, '')
+    if (!SLUG_RE.test(id) || id.length > 80 || m.model_id !== id) fail(where, 'model_id must be a lowercase-hyphen id matching the file name')
+    if (!VERSION_RE.test(m.version || '')) fail(where, 'version must look like 1.0 or 1.0.0')
+    if (!DATE_RE.test(m.date || '') || Number.isNaN(Date.parse(m.date))) fail(where, 'date must be YYYY-MM-DD')
+    if (!/^[A-Z]{3}$/.test(m.currency || '')) fail(where, 'currency must be an ISO code such as USD')
+    if (!trilingual(m.title, 120)) fail(where, 'title needs en, fr, es (max 120 chars)')
+    if (!trilingual(m.summary, 600)) fail(where, 'summary needs en, fr, es (max 600 chars)')
+
+    const checkFormat = (o, w) => {
+      if (!VALUE_FORMATS.includes(o.format)) fail(w, `format must be one of ${VALUE_FORMATS.join(', ')}`)
+      if (o.digits != null && !(Number.isInteger(o.digits) && o.digits >= 0 && o.digits <= 4)) fail(w, 'digits must be 0-4')
+      if (o.unit != null && !trilingual(o.unit, 40)) fail(w, 'unit needs en, fr, es (max 40 chars)')
+    }
+    // A model value tied to a dataset row must equal it, so the Lab and the Data Library never drift apart.
+    const checkParam = (param, value, datasetId, w) => {
+      if (param == null) return
+      const params = datasetParams[datasetId]
+      if (!params) fail(w, 'dataset_param needs a dataset_id whose dataset has parameter and value columns')
+      else if (!(param in params)) fail(w, `dataset ${datasetId} has no parameter "${param}"`)
+      else if (isNum(value) && !near(value, params[param])) fail(w, `${value} does not match ${datasetId} ${param} = ${params[param]}`)
+    }
+
+    // Inputs
+    const inputs = Array.isArray(m.inputs) ? m.inputs : []
+    if (!inputs.length || inputs.length > MAX_INPUTS) fail(where, `inputs must be 1-${MAX_INPUTS} items`)
+    const names = new Set()
+    const defaults = {}
+    const range = {}
+    inputs.forEach((inp, i) => {
+      const w = `${where}.inputs[${i}]`
+      if (!VAR_RE.test(inp?.id || '')) { fail(w, 'id must be snake_case (a-z, 0-9, _), starting with a letter'); return }
+      if (names.has(inp.id)) fail(w, `duplicate id ${inp.id}`)
+      names.add(inp.id)
+      if (!trilingual(inp.label, 80)) fail(w, 'label needs en, fr, es (max 80 chars)')
+      if (inp.help != null && !trilingual(inp.help, 400)) fail(w, 'help needs en, fr, es (max 400 chars)')
+      checkFormat(inp, w)
+      if (![inp.min, inp.max, inp.step, inp.default].every(isNum)) { fail(w, 'min, max, step and default must be numbers'); return }
+      if (inp.min >= inp.max) fail(w, 'min must be below max')
+      if (inp.step <= 0 || inp.step > inp.max - inp.min) fail(w, 'step must be positive and no larger than the range')
+      if (inp.default < inp.min || inp.default > inp.max) fail(w, 'default must be within min and max')
+      if (!SOURCE_TYPES.includes(inp.source_type)) fail(w, `source_type must be one of ${SOURCE_TYPES.join(', ')}`)
+      if (inp.dataset_id != null && !datasets[inp.dataset_id]) fail(w, `dataset ${inp.dataset_id} has no datasets/${inp.dataset_id}/dataset.json`)
+      if (inp.source_type === 'observed' && !datasets[inp.dataset_id]) fail(w, 'observed inputs must name the dataset they come from (dataset_id)')
+      checkParam(inp.dataset_param, inp.default, inp.dataset_id, w)
+      defaults[inp.id] = inp.default
+      range[inp.id] = [inp.min, inp.max]
+    })
+
+    // Outputs: formulas may use inputs and earlier outputs only.
+    const outputs = Array.isArray(m.outputs) ? m.outputs : []
+    if (!outputs.length || outputs.length > MAX_OUTPUTS) fail(where, `outputs must be 1-${MAX_OUTPUTS} items`)
+    const compiled = []
+    outputs.forEach((o, i) => {
+      const w = `${where}.outputs[${i}]`
+      if (!VAR_RE.test(o?.id || '')) { fail(w, 'id must be snake_case (a-z, 0-9, _), starting with a letter'); return }
+      if (names.has(o.id)) fail(w, `id ${o.id} is already used by an input or output`)
+      if (!trilingual(o.label, 80)) fail(w, 'label needs en, fr, es (max 80 chars)')
+      checkFormat(o, w)
+      let ast = null
+      try { ast = parseFormula(o.formula) } catch (e) { fail(w, `formula: ${e.message}`) }
+      if (ast) {
+        const unknown = [...formulaRefs(ast)].filter((r) => !names.has(r))
+        if (unknown.length) fail(w, `formula uses ${unknown.join(', ')}, which is not an input or an earlier output`)
+        else compiled.push({ id: o.id, ast, param: o.dataset_param })
+      }
+      names.add(o.id)
+    })
+    const usable = outputs.length > 0 && compiled.length === outputs.length
+
+    // Presets: baseline required; values stay in range; expected results must match the formulas.
+    const presets = Array.isArray(m.presets) ? m.presets : []
+    if (!presets.length || presets.length > MAX_PRESETS) fail(where, `presets must be 1-${MAX_PRESETS} items`)
+    if (!presets.some((p) => p?.id === 'baseline')) fail(where, 'presets must include "baseline"')
+    const presetIds = new Set()
+    presets.forEach((p, i) => {
+      const w = `${where}.presets[${i}]`
+      if (!SLUG_RE.test(p?.id || '') || presetIds.has(p.id)) { fail(w, 'id must be a unique lowercase-hyphen id'); return }
+      presetIds.add(p.id)
+      if (!trilingual(p.label, 60)) fail(w, 'label needs en, fr, es (max 60 chars)')
+      if (p.description != null && !trilingual(p.description, 300)) fail(w, 'description needs en, fr, es (max 300 chars)')
+      if (!isObject(p.values)) { fail(w, 'values must be an object of input id -> number (omitted inputs use their default)'); return }
+      if (p.id === 'baseline' && Object.keys(p.values).length) fail(w, 'baseline must use the input defaults (values: {})')
+      Object.entries(p.values).forEach(([k, v]) => {
+        if (!(k in range)) fail(w, `values.${k} is not an input`)
+        else if (!isNum(v) || v < range[k][0] || v > range[k][1]) fail(w, `values.${k} must be a number within ${range[k][0]}-${range[k][1]}`)
+      })
+      if (!usable) return
+      const results = runModel(compiled, { ...defaults, ...p.values })
+      compiled.forEach((o) => { if (results[o.id] == null) fail(w, `output ${o.id} is not a finite number for this preset`) })
+      if (p.expect != null && !isObject(p.expect)) fail(w, 'expect must be an object of output id -> number')
+      else if (p.expect != null) {
+        Object.entries(p.expect).forEach(([k, v]) => {
+          if (!(k in results)) fail(w, `expect.${k} is not an output`)
+          else if (!isNum(v) || results[k] == null || !near(results[k], v)) fail(w, `expect.${k} is ${v} but the formulas give ${results[k]}`)
+        })
+      }
+      if (p.id === 'baseline') {
+        const ds = inputs.find((inp) => inp?.dataset_id)?.dataset_id
+        compiled.forEach((o) => checkParam(o.param, results[o.id], ds, `${where}.outputs.${o.id}`))
+      }
+    })
+
+    if (m.sensitivity != null) {
+      if (!(m.sensitivity.input in range)) fail(where, 'sensitivity.input must be an input id')
+      if (!outputs.some((o) => o?.id === m.sensitivity.output)) fail(where, 'sensitivity.output must be an output id')
+    }
+    const lim = m.limitations
+    if (!isObject(lim) || !LANGS.every((l) => Array.isArray(lim[l]) && lim[l].length > 0 && lim[l].length <= 12 && lim[l].every((t) => nonEmpty(t, 400)))) {
+      fail(where, 'limitations needs en, fr, es lists of 1-12 short statements')
+    } else if (new Set(LANGS.map((l) => lim[l].length)).size > 1) {
+      fail(where, 'limitations must have the same number of items in en, fr and es')
+    }
+    const links = isObject(m.links) ? m.links : {}
+    const linkArticles = Array.isArray(links.articles) ? links.articles : []
+    const linkDatasets = Array.isArray(links.datasets) ? links.datasets : []
+    linkArticles.forEach((s) => { if (!slugs.has(s)) fail(where, `links.articles: ${s} is not a published article`) })
+    linkDatasets.forEach((d) => { if (!datasets[d]) fail(where, `links.datasets: ${d} has no datasets/${d}/dataset.json`) })
+
+    models[id] = {
+      model_id: id,
+      version: m.version,
+      date: m.date,
+      currency: m.currency,
+      title: m.title,
+      summary: m.summary,
+      inputs: inputs.map(({ id: iid, label, help, unit, format, digits, min, max, step, default: def, source_type, dataset_id }) => (
+        { id: iid, label, help: help || null, unit: unit || null, format, digits: digits ?? null, min, max, step, default: def, source_type, dataset_id: dataset_id || null })),
+      outputs: outputs.map(({ id: oid, label, formula, format, digits, unit }) => ({ id: oid, label, formula, format, digits: digits ?? null, unit: unit || null })),
+      presets: presets.map(({ id: pid, label, description, values }) => ({ id: pid, label, description: description || null, values: values || {} })),
+      sensitivity: m.sensitivity || null,
+      limitations: lim,
+      links: { articles: linkArticles, datasets: linkDatasets },
+    }
+  }
+  return models
 }
 
 async function main() {
   const strict = ARGS.includes('--strict')
-  const { errors, warnings, articles, assets, datasets } = validateContent(CONTENT)
+  const { errors, warnings, articles, assets, datasets, models } = validateContent(CONTENT)
   const all = strict ? errors.concat(warnings) : errors
 
   if (warnings.length && !strict) {
@@ -425,10 +587,10 @@ async function main() {
     all.forEach((e) => console.error(`  - ${e}`))
     process.exit(1)
   }
-  console.log(`Intelligence content OK: ${articles.length} article(s), ${Object.keys(assets).length} asset(s), ${Object.keys(datasets).length} dataset(s).`)
+  console.log(`Intelligence content OK: ${articles.length} article(s), ${Object.keys(assets).length} asset(s), ${Object.keys(datasets).length} dataset(s), ${Object.keys(models).length} model(s).`)
 
   if (ARGS.includes('--check')) return
-  writeFileSync(OUT, `${JSON.stringify({ articles, assets, datasets }, null, 2)}\n`)
+  writeFileSync(OUT, `${JSON.stringify({ articles, assets, datasets, models }, null, 2)}\n`)
 
   // Public catalog read by the Ask the Hub service (Apps Script) to know what exists on the site.
   const { LIBRARY } = await import('../src/content/vault.js')
@@ -439,6 +601,7 @@ async function main() {
     articles: articles.map(({ slug, type, date, title, summary }) => ({ slug, type, date, title, summary, href: `/latest/${slug}` })),
     library: LIBRARY.map(({ id, kind, status, href, title, summary }) => ({ id, kind, status, title, summary, href: href || `/vault?request=${id}#request` })),
     datasets: Object.values(datasets).map(({ dataset_id, kind, title, description, source, date, version, files }) => ({ dataset_id, kind, title, description, source, date, version, files })),
+    models: Object.values(models).map(({ model_id, title, summary }) => ({ model_id, title, summary, href: `/lab/${model_id}` })),
     pages: PAGES.map(({ href, titleKey, about, kw }) => ({ href, about, kw, title: Object.fromEntries(LANGS.map((l) => [l, lookup(l, titleKey)])) })),
   }
   writeFileSync(join(CONTENT, 'catalog.json'), `${JSON.stringify(catalog)}\n`)
@@ -587,6 +750,84 @@ async function selfTest() {
   })
   test('CSV parser handles quotes, commas and CRLF', () => {
     assert.deepEqual(parseCsv('a,b\r\n"x, y","say ""hi"""\r\n'), [['a', 'b'], ['x, y', 'say "hi"']])
+  })
+
+  // Scenario Lab
+  const paramData = (put) => {
+    put('datasets/budget-params/dataset.json', dataset('budget-params', {
+      kind: 'model-parameter', source: { name: 'YNK Tech USA' },
+      columns: [{ name: 'parameter', type: 'string' }, { name: 'value', type: 'number' }],
+    }))
+    put('datasets/budget-params/data.csv', 'parameter,value\nmembers,200\ncost,600\nannual,120000\n')
+    put('datasets/budget-params/data.json', [{ parameter: 'members', value: 200 }, { parameter: 'cost', value: 600 }, { parameter: 'annual', value: 120000 }])
+  }
+  const model = (over = {}) => ({
+    model_id: 'budget', version: '1.0', date: '2026-11-17', currency: 'USD', title: tri('Budget'), summary: tri('A model.'),
+    inputs: [
+      { id: 'members', label: tri('Members'), format: 'integer', min: 0, max: 1000, step: 10, default: 200, source_type: 'estimated', dataset_id: 'budget-params', dataset_param: 'members' },
+      { id: 'cost', label: tri('Cost'), format: 'currency', min: 100, max: 1000, step: 10, default: 600, source_type: 'user' },
+    ],
+    outputs: [
+      { id: 'annual', label: tri('Annual'), formula: 'members * cost', format: 'currency', dataset_param: 'annual' },
+      { id: 'monthly', label: tri('Monthly'), formula: 'round(annual / 12, 2)', format: 'currency' },
+    ],
+    presets: [
+      { id: 'baseline', label: tri('Baseline'), values: {}, expect: { annual: 120000 } },
+      { id: 'cheaper', label: tri('Cheaper'), values: { cost: 450 }, expect: { annual: 90000, monthly: 7500 } },
+    ],
+    sensitivity: { input: 'cost', output: 'annual' },
+    limitations: tri(['Illustrative.']),
+    links: { articles: ['good-piece'], datasets: ['budget-params'] }, ...over,
+  })
+  const labFixture = (over) => fixture(({ put, article }) => {
+    article('good-piece', [{ type: 'p', text: 'x' }])
+    paramData(put)
+    put('models/budget.json', model(over))
+  })
+
+  test('formula engine: precedence, functions, readable output, no code execution', () => {
+    const parse = parseFormula
+    assert.equal(evaluate(parse('2 + 3 * 4 ^ 2 / 8 - -1'), {}), 9)
+    assert.equal(evaluate(parse('round(max(a, 2) / 3, 2)'), { a: 10 }), 3.33)
+    assert.equal(formulaParts(parse('a / (b * 12)')).map((p) => p.text ?? p.ref).join(''), 'a ÷ (b × 12)')
+    assert.throws(() => parse('constructor(1)'), /unknown function/)
+    assert.throws(() => parse('a + "x"'), /unexpected character/)
+    assert.throws(() => parse('a; alert(1)'), /unexpected character/)
+    assert.throws(() => parse('(a + 1'), /expected "\)"/)
+    assert.throws(() => evaluate(parse('constructor'), {}), /unknown name/)
+  })
+  test('a valid model passes and its outputs match the dataset and expectations', () => {
+    const r = labFixture()
+    assert.deepEqual(r.errors, [])
+    assert.equal(r.models.budget.presets.length, 2)
+  })
+  test('model formulas must only use inputs and earlier outputs', () => {
+    const r = labFixture({ outputs: [{ id: 'annual', label: tri('A'), formula: 'members * price + monthly', format: 'currency' }, { id: 'monthly', label: tri('M'), formula: 'annual / 12', format: 'currency' }] })
+    assert.ok(has(r.errors, 'formula uses price, monthly'))
+  })
+  test('model presets must stay in range and match their expected results', () => {
+    const r = labFixture({ presets: [
+      { id: 'baseline', label: tri('Baseline'), values: {}, expect: { annual: 1 } },
+      { id: 'big', label: tri('Big'), values: { cost: 5000, other: 1 } },
+    ] })
+    assert.ok(has(r.errors, 'expect.annual is 1 but the formulas give 120000'))
+    assert.ok(has(r.errors, 'values.cost must be a number within 100-1000'))
+    assert.ok(has(r.errors, 'values.other is not an input'))
+  })
+  test('model needs a baseline, a known source type and defaults that match its dataset', () => {
+    const inputs = model().inputs.map((i) => ({ ...i }))
+    inputs[0].default = 250
+    inputs[1].source_type = 'observed'
+    const r = labFixture({ inputs, presets: [{ id: 'other', label: tri('Other'), values: {} }] })
+    assert.ok(has(r.errors, 'presets must include "baseline"'))
+    assert.ok(has(r.errors, '250 does not match budget-params members = 200'))
+    assert.ok(has(r.errors, 'observed inputs must name the dataset'))
+  })
+  test('model links must point at published articles and datasets', () => {
+    const r = labFixture({ links: { articles: ['nope'], datasets: ['missing-one'] }, limitations: { en: ['a'], fr: ['a', 'b'], es: ['a'] } })
+    assert.ok(has(r.errors, 'links.articles: nope'))
+    assert.ok(has(r.errors, 'links.datasets: missing-one'))
+    assert.ok(has(r.errors, 'same number of items'))
   })
 
   results.forEach(([ok, name, msg]) => console.log(`${ok ? 'ok  ' : 'FAIL'} ${name}${ok ? '' : `\n     ${msg}`}`))

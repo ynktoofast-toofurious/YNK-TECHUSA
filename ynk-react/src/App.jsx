@@ -21,6 +21,7 @@ import DrcStudy from './pages/DrcStudy'
 import About from './pages/About'
 import Book from './pages/Book'
 import Article from './pages/Article'
+import Lab from './pages/Lab'
 import NotFound from './pages/NotFound'
 
 const PAGE_MAP = {
@@ -34,6 +35,7 @@ const PAGE_MAP = {
   '/vault/drc-government': 'vault-drc-study',
   '/about': 'about',
   '/book': 'book',
+  '/lab': 'lab',
 }
 
 function LegacyQuoteRedirect() {
@@ -72,6 +74,8 @@ function App() {
         <Route path="/book" element={<Book />} />
         <Route path="/latest" element={<Latest />} />
         <Route path="/latest/:slug" element={<Article />} />
+        <Route path="/lab" element={<Lab />} />
+        <Route path="/lab/:modelId" element={<Lab />} />
         <Route path="/vault" element={<Vault />} />
         <Route path="/vault/drc-government" element={<DrcStudy />} />
         <Route path="/about" element={<About />} />
