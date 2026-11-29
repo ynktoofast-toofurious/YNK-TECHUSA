@@ -1,0 +1,60 @@
+{
+  "dataset_id": "glp1-budget-model-baseline",
+  "kind": "model-parameter",
+  "title": {
+    "en": "GLP-1 pharmacy budget model: baseline assumptions",
+    "fr": "Modèle budgétaire pharmacie GLP-1 : hypothèses de référence",
+    "es": "Modelo de presupuesto farmacéutico de GLP-1: supuestos de referencia"
+  },
+  "description": {
+    "en": "Illustrative baseline inputs for the YNK GLP-1 budget equation. Every value is an assumption, not an observed employer result or a price quote.",
+    "fr": "Hypothèses de référence illustratives de l’équation budgétaire GLP-1 de YNK. Chaque valeur est une hypothèse, pas un résultat observé chez un employeur ni un prix proposé.",
+    "es": "Supuestos de referencia ilustrativos de la ecuación presupuestaria de GLP-1 de YNK. Cada valor es un supuesto, no un resultado observado de un empleador ni una cotización."
+  },
+  "methodology": {
+    "en": "Annual pharmacy cost = treated members x paid months per treated member x net plan cost per paid month. PMPM = annual cost / (enrollment x 12). Enrollment, drug mix and benefit design are fixed; program fees, medical offsets and productivity effects are excluded.",
+    "fr": "Coût pharmacie annuel = membres traités x mois payés par membre traité x coût net du régime par mois payé. PMPM = coût annuel / (effectif x 12). L’effectif, la gamme de médicaments et la conception des garanties sont fixes ; les frais de programme, les économies médicales et les effets sur la productivité sont exclus.",
+    "es": "Costo farmacéutico anual = miembros tratados x meses pagados por miembro tratado x costo neto del plan por mes pagado. PMPM = costo anual / (afiliación x 12). La afiliación, la combinación de medicamentos y el diseño de beneficios son fijos; se excluyen las tarifas de programa, los ahorros médicos y los efectos sobre la productividad."
+  },
+  "source": {
+    "name": "YNK Tech USA, The GLP-1 budget equation",
+    "url": "https://ynk-techusa.com/latest/the-glp-1-budget-equation"
+  },
+  "date": "2026-11-17",
+  "version": "1.0",
+  "license": {
+    "name": "YNK Tech USA"
+  },
+  "publications": [
+    "the-glp-1-budget-equation"
+  ],
+  "columns": [
+    {
+      "name": "parameter",
+      "type": "string"
+    },
+    {
+      "name": "value",
+      "type": "number"
+    },
+    {
+      "name": "unit",
+      "type": "string"
+    },
+    {
+      "name": "basis",
+      "type": "string",
+      "description": "assumption or derived"
+    }
+  ],
+  "files": [
+    {
+      "path": "data.csv",
+      "format": "csv"
+    },
+    {
+      "path": "data.json",
+      "format": "json"
+    }
+  ]
+}

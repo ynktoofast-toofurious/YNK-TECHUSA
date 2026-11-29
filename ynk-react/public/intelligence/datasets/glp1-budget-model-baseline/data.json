@@ -1,0 +1,38 @@
+[
+  {
+    "parameter": "enrollment",
+    "value": 10000,
+    "unit": "covered members",
+    "basis": "assumption"
+  },
+  {
+    "parameter": "treated_members",
+    "value": 200,
+    "unit": "members",
+    "basis": "assumption"
+  },
+  {
+    "parameter": "months_per_treated_member",
+    "value": 9,
+    "unit": "paid months",
+    "basis": "assumption"
+  },
+  {
+    "parameter": "net_cost_per_paid_month",
+    "value": 600,
+    "unit": "USD",
+    "basis": "assumption"
+  },
+  {
+    "parameter": "annual_pharmacy_cost",
+    "value": 1080000,
+    "unit": "USD",
+    "basis": "derived"
+  },
+  {
+    "parameter": "pmpm",
+    "value": 9.0,
+    "unit": "USD per member per month",
+    "basis": "derived"
+  }
+]
