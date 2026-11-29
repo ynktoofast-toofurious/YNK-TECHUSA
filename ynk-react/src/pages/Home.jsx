@@ -1,13 +1,16 @@
-import { useEffect, useRef } from 'react'
+import { Suspense, lazy, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import AIBall3D from '../components/AIBall3D'
 import DemoChat from '../components/DemoChat'
 import LatestCard from '../components/LatestCard'
 import TopicRequest from '../components/TopicRequest'
 import { ArrowRight } from '../components/Icons'
 import useReveal from '../hooks/useReveal'
 import { LATEST } from '../content/latest'
+
+// three.js (about 600 kB) loads in its own chunk after the page renders, so every other route skips it.
+// The hero glow (.hx-core) shows until the sphere is ready.
+const AIBall3D = lazy(() => import('../components/AIBall3D'))
 
 const svgProps = {
   fill: 'none',
@@ -185,7 +188,7 @@ export default function Home() {
                 </g>
               </svg>
               <div className="hx-core" aria-hidden="true" />
-              <div className="hx-ball"><AIBall3D /></div>
+              <div className="hx-ball"><Suspense fallback={null}><AIBall3D /></Suspense></div>
               {h.chips.map((chip, i) => (
                 <span key={chip} className={`hx-chip hx-chip--${i + 1}`}>
                   <svg viewBox="0 0 36 14" width="36" height="14" aria-hidden="true">
