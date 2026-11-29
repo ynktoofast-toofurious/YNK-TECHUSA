@@ -1,0 +1,796 @@
+{
+  "title": "Beyond GDP growth: software investment and pharmaceutical spending",
+  "summary": "The November 2026 GDP revision reveals stronger investment and consumption, but neither guarantees durable productivity or affordable care. Historical data and conditional models distinguish economic expansion from measurable value.",
+  "blocks": [
+    {
+      "type": "h2",
+      "text": "Key findings"
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "text": "Real GDP increased 4.3% annualized in Q3 2026, revised from 3.4%. (BEA)",
+          "runs": [
+            {
+              "text": "Real GDP increased 4.3% annualized in Q3 2026, revised from 3.4%. ("
+            },
+            {
+              "text": "BEA",
+              "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        },
+        {
+          "text": "Real software investment grew 22.3% annualized in Q3 2026; this is a growth rate, not a GDP contribution. (BEA)",
+          "runs": [
+            {
+              "text": "Real software investment grew 22.3% annualized in Q3 2026; this is a growth rate, not a GDP contribution. ("
+            },
+            {
+              "text": "BEA",
+              "href": "https://fred.stlouisfed.org/data/B985RL1Q225SBEA"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        },
+        {
+          "text": "Real pharmaceutical consumption increased 48.06% between 2015 and 2025 (4.00% compound annual growth). (BEA)",
+          "runs": [
+            {
+              "text": "Real pharmaceutical consumption increased 48.06% between 2015 and 2025 (4.00% compound annual growth). ("
+            },
+            {
+              "text": "BEA",
+              "href": "https://fred.stlouisfed.org/data/DPNPRX1A020NBEA"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        },
+        {
+          "text": "Preliminary Q3 nonfarm business productivity rose 3.6% annualized, but real hourly compensation rose only 1.1%. (BLS)",
+          "runs": [
+            {
+              "text": "Preliminary Q3 nonfarm business productivity rose 3.6% annualized, but real hourly compensation rose only 1.1%. ("
+            },
+            {
+              "text": "BLS",
+              "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+            },
+            {
+              "text": ")"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Context"
+    },
+    {
+      "type": "p",
+      "text": "GDP equals consumption plus investment plus government spending plus net exports. Annualized quarterly growth is the pace that would result if one quarter were repeated four times, not the realized annual rate. Real measures adjust for prices; a revision to the software deflator can change measured volume without additional dollars spent. The November revision reflects new source data and price estimates. Pharmaceuticals contributed to the upward revision of goods consumption, while healthcare services contributed to the downward revision of services. Neither effect establishes causality or patient benefit. (BEA · 2026-11-25)",
+      "runs": [
+        {
+          "text": "GDP equals consumption plus investment plus government spending plus net exports. Annualized quarterly growth is the pace that would result if one quarter were repeated four times, not the realized annual rate. Real measures adjust for prices; a revision to the software deflator can change measured volume without additional dollars spent. The November revision reflects new source data and price estimates. Pharmaceuticals contributed to the upward revision of goods consumption, while healthcare services contributed to the downward revision of services. Neither effect establishes causality or patient benefit. ("
+        },
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Analysis"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Indicator (% annualized)",
+          "Advance Q3",
+          "Second Q3",
+          "Change (pp)"
+        ],
+        [
+          "Real GDP",
+          "3.4",
+          "4.3",
+          "+0.9"
+        ],
+        [
+          "Nominal GDP",
+          "5.6",
+          "6.2",
+          "+0.6"
+        ],
+        [
+          "Private domestic final sales",
+          "4.9",
+          "5.8",
+          "+0.9"
+        ],
+        [
+          "Domestic purchases inflation",
+          "3",
+          "2.7",
+          "-0.3"
+        ],
+        [
+          "Core PCE",
+          "2.5",
+          "2.5",
+          "0"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "BEA · 2026-11-25",
+      "runs": [
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Historical growth rates: the median quarterly annualized GDP rate was 2.7% and the software investment median was 11.8% across 47 quarters from 2015 Q1 to 2026 Q3. The pandemic produced unusually large GDP movements. At 22.3%, software investment in Q3 exceeded its historical median by 10.5 percentage points, but a similar surge does not establish profitability or AI causality. (GDP; Software)",
+      "runs": [
+        {
+          "text": "Historical growth rates: the median quarterly annualized GDP rate was 2.7% and the software investment median was 11.8% across 47 quarters from 2015 Q1 to 2026 Q3. The pandemic produced unusually large GDP movements. At 22.3%, software investment in Q3 exceeded its historical median by 10.5 percentage points, but a similar surge does not establish profitability or AI causality. ("
+        },
+        {
+          "text": "GDP",
+          "href": "https://fred.stlouisfed.org/data/A191RL1Q225SBEA"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Software",
+          "href": "https://fred.stlouisfed.org/data/B985RL1Q225SBEA"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "img",
+      "src": "images/ynk-20261126-rjwmp8-5df6a9adfedf.png",
+      "alt": "Real GDP and software investment growth",
+      "caption": "Real GDP and software investment growth · BEA / FRED · 2026"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Period",
+          "GDP (%)",
+          "Software (%)"
+        ],
+        [
+          "2015-Q1",
+          "3.6",
+          "5.1"
+        ],
+        [
+          "2015-Q2",
+          "2.5",
+          "5.6"
+        ],
+        [
+          "2015-Q3",
+          "1.6",
+          "4.9"
+        ],
+        [
+          "2015-Q4",
+          "0.7",
+          "12.4"
+        ],
+        [
+          "2016-Q1",
+          "2.3",
+          "15.8"
+        ],
+        [
+          "2016-Q2",
+          "1.3",
+          "11.8"
+        ],
+        [
+          "2016-Q3",
+          "2.9",
+          "12.9"
+        ],
+        [
+          "2016-Q4",
+          "2.2",
+          "11.8"
+        ],
+        [
+          "2017-Q1",
+          "2",
+          "12.8"
+        ],
+        [
+          "2017-Q2",
+          "2.3",
+          "11.2"
+        ],
+        [
+          "2017-Q3",
+          "3.2",
+          "14.4"
+        ],
+        [
+          "2017-Q4",
+          "4.6",
+          "13.1"
+        ],
+        [
+          "2018-Q1",
+          "3.3",
+          "14.1"
+        ],
+        [
+          "2018-Q2",
+          "2.1",
+          "14.5"
+        ],
+        [
+          "2018-Q3",
+          "2.5",
+          "11.8"
+        ],
+        [
+          "2018-Q4",
+          "0.6",
+          "10.6"
+        ],
+        [
+          "2019-Q1",
+          "2.5",
+          "-1.6"
+        ],
+        [
+          "2019-Q2",
+          "3.4",
+          "8.2"
+        ],
+        [
+          "2019-Q3",
+          "4.8",
+          "9.7"
+        ],
+        [
+          "2019-Q4",
+          "2.8",
+          "15.6"
+        ],
+        [
+          "2020-Q1",
+          "-5.2",
+          "13.2"
+        ],
+        [
+          "2020-Q2",
+          "-28",
+          "-1.4"
+        ],
+        [
+          "2020-Q3",
+          "34.9",
+          "7"
+        ],
+        [
+          "2020-Q4",
+          "4.6",
+          "17.2"
+        ],
+        [
+          "2021-Q1",
+          "6.2",
+          "24.2"
+        ],
+        [
+          "2021-Q2",
+          "7.1",
+          "15.2"
+        ],
+        [
+          "2021-Q3",
+          "3.2",
+          "10.9"
+        ],
+        [
+          "2021-Q4",
+          "6.8",
+          "13.5"
+        ],
+        [
+          "2022-Q1",
+          "-1",
+          "23"
+        ],
+        [
+          "2022-Q2",
+          "0.6",
+          "14.2"
+        ],
+        [
+          "2022-Q3",
+          "2.7",
+          "8.6"
+        ],
+        [
+          "2022-Q4",
+          "2.7",
+          "12.4"
+        ],
+        [
+          "2023-Q1",
+          "3.4",
+          "0.7"
+        ],
+        [
+          "2023-Q2",
+          "2.2",
+          "2.9"
+        ],
+        [
+          "2023-Q3",
+          "4.5",
+          "5.3"
+        ],
+        [
+          "2023-Q4",
+          "3.6",
+          "9.7"
+        ],
+        [
+          "2024-Q1",
+          "1.4",
+          "11.1"
+        ],
+        [
+          "2024-Q2",
+          "3.6",
+          "4.1"
+        ],
+        [
+          "2024-Q3",
+          "3.2",
+          "2.2"
+        ],
+        [
+          "2024-Q4",
+          "2.4",
+          "5.6"
+        ],
+        [
+          "2025-Q1",
+          "0.1",
+          "21"
+        ],
+        [
+          "2025-Q2",
+          "4",
+          "28.2"
+        ],
+        [
+          "2025-Q3",
+          "3.9",
+          "3.2"
+        ],
+        [
+          "2025-Q4",
+          "0.2",
+          "2"
+        ],
+        [
+          "2026-Q1",
+          "2.5",
+          "27.2"
+        ],
+        [
+          "2026-Q2",
+          "2.2",
+          "14"
+        ],
+        [
+          "2026-Q3",
+          "4.3",
+          "22.3"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "The BEA pharmaceutical series rose from 441.692 to 653.961 billion chained 2017 dollars. Separately, CMS reports $467 billion in nominal retail prescription spending in 2024, up 7.9% from 2023. The scope, price basis and periods differ; these are not interchangeable measures or direct patient bills. Price, quantity and treatment mix must be separated using claims and benefit-design data before evaluating affordability. (BEA / FRED; CMS)",
+      "runs": [
+        {
+          "text": "The BEA pharmaceutical series rose from 441.692 to 653.961 billion chained 2017 dollars. Separately, CMS reports $467 billion in nominal retail prescription spending in 2024, up 7.9% from 2023. The scope, price basis and periods differ; these are not interchangeable measures or direct patient bills. Price, quantity and treatment mix must be separated using claims and benefit-design data before evaluating affordability. ("
+        },
+        {
+          "text": "BEA / FRED",
+          "href": "https://fred.stlouisfed.org/data/DPNPRX1A020NBEA"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "CMS",
+          "href": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "img",
+      "src": "images/ynk-20261126-rjwmp8-eda430bd5d50.png",
+      "alt": "Real pharmaceutical consumption",
+      "caption": "Real pharmaceutical consumption · BEA / FRED · 2026"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Period",
+          "Value (Billions of chained 2017 USD)"
+        ],
+        [
+          "2015",
+          "441.692"
+        ],
+        [
+          "2016",
+          "435.769"
+        ],
+        [
+          "2017",
+          "435.097"
+        ],
+        [
+          "2018",
+          "448.127"
+        ],
+        [
+          "2019",
+          "477.849"
+        ],
+        [
+          "2020",
+          "507.962"
+        ],
+        [
+          "2021",
+          "524.788"
+        ],
+        [
+          "2022",
+          "551.871"
+        ],
+        [
+          "2023",
+          "587.639"
+        ],
+        [
+          "2024",
+          "616.613"
+        ],
+        [
+          "2025",
+          "653.961"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "BLS preliminary Q3 data show nonfarm business output up 3.7% and hours up 0.1%, with productivity up 3.6% annualized. This is a different population from GDP and does not isolate software effects. In October, real disposable income grew 0.5% month over month, while real consumption rounded to 0.0% and the PCE price index was 3.8% above a year earlier. Reuters reported concerns about inflation and the investment cycle. The results support testing, not assuming, broad welfare gains. (BLS · 2026-11-05; BEA · 2026-11-25; Reuters · 2026-11-25)",
+      "runs": [
+        {
+          "text": "BLS preliminary Q3 data show nonfarm business output up 3.7% and hours up 0.1%, with productivity up 3.6% annualized. This is a different population from GDP and does not isolate software effects. In October, real disposable income grew 0.5% month over month, while real consumption rounded to 0.0% and the PCE price index was 3.8% above a year earlier. Reuters reported concerns about inflation and the investment cycle. The results support testing, not assuming, broad welfare gains. ("
+        },
+        {
+          "text": "BLS · 2026-11-05",
+          "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Reuters · 2026-11-25",
+          "href": "https://www.reuters.com/business/finance/us-third-quarter-gdp-growth-revised-sharply-higher-2026-11-25/"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Conditional scenario laboratory"
+    },
+    {
+      "type": "p",
+      "text": "All examples below are illustrative, NOT observed data or validated forecasts. Current-solution baseline not verified. Compare software with a functioning workflow, not doing nothing; recovered labor capacity is not automatically cash savings. Pharmacy mitigation is an assumption and must be tested for access, rebates and intervention costs."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Scenario",
+          "Annual GDP growth",
+          "Year 5 output index (start 100)"
+        ],
+        [
+          "Conservative",
+          "1",
+          "105.1"
+        ],
+        [
+          "Base (Q2 pace)",
+          "2.2",
+          "111.49"
+        ],
+        [
+          "Upside (Q3 pace)",
+          "4.3",
+          "123.43"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "GDP: 100 × (1 + annual growth)^5. A constant pace is not a forecast."
+    },
+    {
+      "type": "p",
+      "text": "Software: 50 employees, $40/hour, 48 weeks, 70% adoption, 3 hours saved per week relative to the incumbent. Capacity value = $201,600; with $100,000 implementation and $40,000 annual operating cost, first-year net economic value = $61,600. Cash realization requires evidence."
+    },
+    {
+      "type": "p",
+      "text": "Pharmacy: 10,000 members, $120 PMPM, 5% price growth and 3% utilization growth. Annual baseline = $14.4 million; modeled spend = $15.5736 million; 2% hypothetical reduction yields $311,472 gross avoided spend, before intervention cost."
+    },
+    {
+      "type": "p",
+      "text": "Household: with $75,000 disposable income, 3% income growth, 2.5% nonmedical inflation, $300 monthly medical costs and 8% medical inflation, real nonmedical purchasing power changes by about $173. These are illustrative assumptions, not population averages."
+    },
+    {
+      "type": "h3",
+      "text": "Existing solutions and what they accomplish"
+    },
+    {
+      "type": "p",
+      "text": "FRED offers economic series, transformations and charts; BEA provides national accounts and data tables; Microsoft Excel provides what-if tools. CMS and BLS provide health spending and labor measures. Adoption and comparative costs are not verified. (FRED; Excel; BEA; CMS; BLS)",
+      "runs": [
+        {
+          "text": "FRED offers economic series, transformations and charts; BEA provides national accounts and data tables; Microsoft Excel provides what-if tools. CMS and BLS provide health spending and labor measures. Adoption and comparative costs are not verified. ("
+        },
+        {
+          "text": "FRED",
+          "href": "https://fred.stlouisfed.org/"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "Excel",
+          "href": "https://support.microsoft.com/en-us/office/introduction-to-what-if-analysis-22bffa5f-e891-4acc-bf7a-e4645c446fb4"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "BEA",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "CMS",
+          "href": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+        },
+        {
+          "text": "; "
+        },
+        {
+          "text": "BLS",
+          "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Remaining gaps or unmet needs"
+    },
+    {
+      "type": "p",
+      "text": "The gap is a hypothesis: a reader may need less time to reproduce cross-sector scenarios than with FRED and a spreadsheet. No verified incumbent deficiency is claimed."
+    },
+    {
+      "type": "h3",
+      "text": "What YNK Tech adds"
+    },
+    {
+      "type": "p",
+      "text": "A small read-only prototype links source vintages to transparent assumptions, formulas, accessible inputs and localized text. It is not a competing economic database."
+    },
+    {
+      "type": "h3",
+      "text": "Build, partner or integrate?"
+    },
+    {
+      "type": "p",
+      "text": "Integrate official datasets and reuse the Hub React renderer. Do not build a new source platform. Costs include maintenance, localization, testing and accessibility. No paid procurement or IP reuse without review."
+    },
+    {
+      "type": "h3",
+      "text": "How incremental value will be measured"
+    },
+    {
+      "type": "p",
+      "text": "Pilot with 10 analysts or readers comparing the same four tasks in FRED plus Excel versus the prototype. Target: 100% formula parity, zero unsupported factual outputs, at least 20% lower median completion time without higher error rate. Target only; net value = time difference × verified labor cost minus maintenance and implementation cost."
+    },
+    {
+      "type": "h2",
+      "text": "What to watch next"
+    },
+    {
+      "type": "p",
+      "text": "On December 23, 2026, compare the next BEA GDP vintage to this release. Quarterly track real GDP, software growth and BLS productivity (output per hour); monthly track real disposable income and PCE prices; annually track pharma PCE and CMS retail spending. For enterprise pilots collect workflow time and incremental costs monthly. Use claims only with authorized, de-identified data; never infer clinical benefits from expenditure. (BEA · 2026-11-25)",
+      "runs": [
+        {
+          "text": "On December 23, 2026, compare the next BEA GDP vintage to this release. Quarterly track real GDP, software growth and BLS productivity (output per hour); monthly track real disposable income and PCE prices; annually track pharma PCE and CMS retail spending. For enterprise pilots collect workflow time and incremental costs monthly. Use claims only with authorized, de-identified data; never infer clinical benefits from expenditure. ("
+        },
+        {
+          "text": "BEA · 2026-11-25",
+          "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+        },
+        {
+          "text": ")"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Methodology and limitations"
+    },
+    {
+      "type": "p",
+      "text": "Snapshot 2026-11-26. FRED quarterly data updated November 25; annual pharma series updated September 30. The dataset contains 124 rows including earlier GDP vintage and selected official metrics. Median uses the 47 quarterly rates; pharma growth is endpoint ratio minus one and CAGR uses 10 years. No interpolated periods, no causal model, no forecast-versus-actual without outcomes. Quarterly, monthly and annual measures must not be combined without consistent denominators. The production React integration is not implemented; static examples are readable without scripts. DRC comparisons require independent local data and are not estimated here."
+    },
+    {
+      "type": "h2",
+      "text": "Sources"
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "text": "GDP second estimate and corporate profits, BEA, 2026-11-25",
+          "runs": [
+            {
+              "text": "GDP second estimate and corporate profits, BEA, 2026-11-25",
+              "href": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/"
+            }
+          ]
+        },
+        {
+          "text": "Real GDP, BEA via FRED, 2026-11-25",
+          "runs": [
+            {
+              "text": "Real GDP, BEA via FRED, 2026-11-25",
+              "href": "https://fred.stlouisfed.org/data/A191RL1Q225SBEA"
+            }
+          ]
+        },
+        {
+          "text": "Real software investment, BEA via FRED, 2026-11-25",
+          "runs": [
+            {
+              "text": "Real software investment, BEA via FRED, 2026-11-25",
+              "href": "https://fred.stlouisfed.org/data/B985RL1Q225SBEA"
+            }
+          ]
+        },
+        {
+          "text": "Real pharmaceutical PCE, BEA via FRED, 2026-09-30",
+          "runs": [
+            {
+              "text": "Real pharmaceutical PCE, BEA via FRED, 2026-09-30",
+              "href": "https://fred.stlouisfed.org/data/DPNPRX1A020NBEA"
+            }
+          ]
+        },
+        {
+          "text": "Productivity and Costs, BLS, 2026-11-05",
+          "runs": [
+            {
+              "text": "Productivity and Costs, BLS, 2026-11-05",
+              "href": "https://www.bls.gov/news.release/prod2.nr0.htm"
+            }
+          ]
+        },
+        {
+          "text": "NHE Fact Sheet, CMS, accessed 2026-11-26",
+          "runs": [
+            {
+              "text": "NHE Fact Sheet, CMS, accessed 2026-11-26",
+              "href": "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet"
+            }
+          ]
+        },
+        {
+          "text": "Personal Income and Outlays, BEA, 2026-11-25",
+          "runs": [
+            {
+              "text": "Personal Income and Outlays, BEA, 2026-11-25",
+              "href": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026"
+            }
+          ]
+        },
+        {
+          "text": "US third-quarter GDP growth revised sharply higher, Reuters, 2026-11-25",
+          "runs": [
+            {
+              "text": "US third-quarter GDP growth revised sharply higher, Reuters, 2026-11-25",
+              "href": "https://www.reuters.com/business/finance/us-third-quarter-gdp-growth-revised-sharply-higher-2026-11-25/"
+            }
+          ]
+        },
+        {
+          "text": "Federal Reserve Economic Data, St. Louis Fed, accessed 2026-11-26",
+          "runs": [
+            {
+              "text": "Federal Reserve Economic Data, St. Louis Fed, accessed 2026-11-26",
+              "href": "https://fred.stlouisfed.org/"
+            }
+          ]
+        },
+        {
+          "text": "Introduction to What-If Analysis, Microsoft, accessed 2026-11-26",
+          "runs": [
+            {
+              "text": "Introduction to What-If Analysis, Microsoft, accessed 2026-11-26",
+              "href": "https://support.microsoft.com/en-us/office/introduction-to-what-if-analysis-22bffa5f-e891-4acc-bf7a-e4645c446fb4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
