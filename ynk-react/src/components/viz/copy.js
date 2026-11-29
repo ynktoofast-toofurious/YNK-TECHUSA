@@ -6,6 +6,7 @@ const COPY = {
     source: 'Source', filter: 'Filter rows', noRows: 'No rows match.', rows: 'rows',
     methodology: 'Methodology', basis: 'Basis', dataset: 'Dataset', version: 'Version', license: 'License', date: 'Data date',
     chartHelp: 'Use the left and right arrow keys to step through values.',
+    openLibrary: 'Open in Data Library',
   },
   fr: {
     claims: { observed: 'Observé', estimate: 'Estimation', forecast: 'Prévision', scenario: 'Scénario', target: 'Objectif', fact: 'Fait', context: 'Contexte' },
@@ -13,6 +14,7 @@ const COPY = {
     source: 'Source', filter: 'Filtrer les lignes', noRows: 'Aucune ligne ne correspond.', rows: 'lignes',
     methodology: 'Méthodologie', basis: 'Fondement', dataset: 'Jeu de données', version: 'Version', license: 'Licence', date: 'Date des données',
     chartHelp: 'Utilisez les flèches gauche et droite pour parcourir les valeurs.',
+    openLibrary: 'Ouvrir dans la bibliothèque de données',
   },
   es: {
     claims: { observed: 'Observado', estimate: 'Estimación', forecast: 'Pronóstico', scenario: 'Escenario', target: 'Meta', fact: 'Hecho', context: 'Contexto' },
@@ -20,6 +22,7 @@ const COPY = {
     source: 'Fuente', filter: 'Filtrar filas', noRows: 'Ninguna fila coincide.', rows: 'filas',
     methodology: 'Metodología', basis: 'Fundamento', dataset: 'Conjunto de datos', version: 'Versión', license: 'Licencia', date: 'Fecha de los datos',
     chartHelp: 'Use las flechas izquierda y derecha para recorrer los valores.',
+    openLibrary: 'Abrir en la biblioteca de datos',
   },
 }
 

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import vizCopy from './copy'
 
 const safeHttps = (url) => {
@@ -56,6 +57,7 @@ export function DatasetCard({ dataset, language }) {
         {dataset.files.map((f) => (
           <a key={f.path} className="viz-btn" href={f.path} download>{f.format === 'csv' ? c.downloadCsv : c.downloadJson}</a>
         ))}
+        <Link className="viz-btn" to={`/data/${dataset.dataset_id}`}>{c.openLibrary}</Link>
         {dataset.rows != null && <span className="viz-muted">{dataset.rows} {c.rows}</span>}
       </span>
     </section>
