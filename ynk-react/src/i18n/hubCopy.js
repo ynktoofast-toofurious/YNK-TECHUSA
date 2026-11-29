@@ -3,6 +3,7 @@ const hubCopy = {
     hubNav: {
       intelligence: 'Intelligence',
       latest: 'Latest',
+      lab: 'Lab',
       startProject: 'Start a Project',
       method: 'Method',
       vault: 'Library',
@@ -151,6 +152,7 @@ const hubCopy = {
     hubNav: {
       intelligence: 'Intelligence',
       latest: 'Nouveautés',
+      lab: 'Labo',
       startProject: 'Démarrer un projet',
       method: 'Méthode',
       vault: 'Bibliothèque',
@@ -299,6 +301,7 @@ const hubCopy = {
     hubNav: {
       intelligence: 'Inteligencia',
       latest: 'Novedades',
+      lab: 'Laboratorio',
       startProject: 'Iniciar un proyecto',
       method: 'Método',
       vault: 'Biblioteca',

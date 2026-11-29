@@ -2,6 +2,8 @@
 export const PAGES = [
   { href: '/latest', titleKey: 'hubNav.latest', kw: 'latest news articles releases updates nouveautes novedades actualites',
     about: 'The Latest lists every YNK analysis, study, release and engineering note, newest first, with filters and search.' },
+  { href: '/lab', titleKey: 'hubNav.lab', kw: 'lab scenario model simulator calculator what if budget sensitivity assumptions glp-1 labo scenario modele simulateur laboratorio escenario modelo simulador calculadora',
+    about: 'The Scenario Lab lets visitors change the assumptions behind YNK analyses, such as the GLP-1 pharmacy budget model, and see costs update, with formulas, sensitivity charts, sources and limitations. Results are illustrative scenarios, not forecasts.' },
   { href: '/vault', titleKey: 'hubFooter.links.vault', kw: 'library vault studies datasets prototypes full access request complete demander demande etude complete solicitar acceso completo estudio bibliotheque biblioteca coffre boveda',
     about: 'The Research Library lists articles, studies, datasets and prototype briefings. Every piece opens with a free preview, and full access is free too: visitors request it, which helps YNK build its community, and receive a private link by email, usually within 24 hours.' },
   { href: '/#intelligence', titleKey: 'hubFooter.links.desk', kw: 'intelligence desk economy technology business ai bureau mesa economie economia',

@@ -1,0 +1,200 @@
+{
+  "model_id": "glp1-budget",
+  "version": "1.0",
+  "date": "2026-11-17",
+  "currency": "USD",
+  "title": {
+    "en": "GLP-1 pharmacy budget",
+    "fr": "Budget pharmacie GLP-1",
+    "es": "Presupuesto farmacéutico de GLP-1"
+  },
+  "summary": {
+    "en": "Test how treated members, paid months and net price combine into an employer's annual GLP-1 pharmacy cost and its cost per member per month.",
+    "fr": "Testez comment les membres traités, les mois payés et le prix net se combinent dans le coût pharmacie annuel GLP-1 d’un employeur et son coût par membre et par mois.",
+    "es": "Pruebe cómo los miembros tratados, los meses pagados y el precio neto se combinan en el costo farmacéutico anual de GLP-1 de un empleador y su costo por miembro por mes."
+  },
+  "inputs": [
+    {
+      "id": "enrollment",
+      "label": { "en": "Covered members", "fr": "Membres couverts", "es": "Miembros cubiertos" },
+      "help": {
+        "en": "Everyone enrolled in the plan for the full year. Set this to your own plan size.",
+        "fr": "Toutes les personnes inscrites au régime pendant toute l’année. Indiquez la taille de votre propre régime.",
+        "es": "Todas las personas inscritas en el plan durante todo el año. Indique el tamaño de su propio plan."
+      },
+      "unit": { "en": "members", "fr": "membres", "es": "miembros" },
+      "format": "integer",
+      "min": 1000,
+      "max": 100000,
+      "step": 500,
+      "default": 10000,
+      "source_type": "user",
+      "dataset_id": "glp1-budget-model-baseline",
+      "dataset_param": "enrollment"
+    },
+    {
+      "id": "treated_members",
+      "label": { "en": "Treated members", "fr": "Membres traités", "es": "Miembros tratados" },
+      "help": {
+        "en": "Unique members with paid GLP-1 treatment during the budget year.",
+        "fr": "Membres distincts ayant un traitement GLP-1 payé pendant l’année budgétaire.",
+        "es": "Miembros únicos con tratamiento de GLP-1 pagado durante el año presupuestario."
+      },
+      "unit": { "en": "members", "fr": "membres", "es": "miembros" },
+      "format": "integer",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "default": 200,
+      "source_type": "estimated",
+      "dataset_id": "glp1-budget-model-baseline",
+      "dataset_param": "treated_members"
+    },
+    {
+      "id": "months_per_treated_member",
+      "label": { "en": "Paid months per treated member", "fr": "Mois payés par membre traité", "es": "Meses pagados por miembro tratado" },
+      "help": {
+        "en": "Average months of paid treatment within the year, including start timing and interruptions. Not a clinical adherence measure.",
+        "fr": "Nombre moyen de mois de traitement payés dans l’année, en tenant compte du début et des interruptions. Ce n’est pas une mesure d’observance clinique.",
+        "es": "Promedio de meses de tratamiento pagados en el año, incluido el momento de inicio y las interrupciones. No es una medida de adherencia clínica."
+      },
+      "unit": { "en": "months", "fr": "mois", "es": "meses" },
+      "format": "number",
+      "digits": 1,
+      "min": 1,
+      "max": 12,
+      "step": 0.5,
+      "default": 9,
+      "source_type": "estimated",
+      "dataset_id": "glp1-budget-model-baseline",
+      "dataset_param": "months_per_treated_member"
+    },
+    {
+      "id": "net_cost_per_month",
+      "label": { "en": "Net plan cost per paid month", "fr": "Coût net du régime par mois payé", "es": "Costo neto del plan por mes pagado" },
+      "help": {
+        "en": "Plan-paid drug cost after attributable rebates and discounts, excluding member cost sharing. Not a list price or a quote.",
+        "fr": "Coût du médicament payé par le régime après remises et rabais attribuables, hors participation des membres. Ce n’est ni un prix catalogue ni un devis.",
+        "es": "Costo del medicamento pagado por el plan después de reembolsos y descuentos atribuibles, sin el costo compartido de los miembros. No es un precio de lista ni una cotización."
+      },
+      "unit": { "en": "USD per month", "fr": "USD par mois", "es": "USD por mes" },
+      "format": "currency",
+      "min": 100,
+      "max": 1500,
+      "step": 10,
+      "default": 600,
+      "source_type": "estimated",
+      "dataset_id": "glp1-budget-model-baseline",
+      "dataset_param": "net_cost_per_paid_month"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "annual_cost",
+      "label": { "en": "Annual pharmacy cost", "fr": "Coût pharmacie annuel", "es": "Costo farmacéutico anual" },
+      "formula": "treated_members * months_per_treated_member * net_cost_per_month",
+      "format": "currency",
+      "digits": 0,
+      "dataset_param": "annual_pharmacy_cost"
+    },
+    {
+      "id": "pmpm",
+      "label": { "en": "Cost per member per month (PMPM)", "fr": "Coût par membre et par mois (PMPM)", "es": "Costo por miembro por mes (PMPM)" },
+      "formula": "annual_cost / (enrollment * 12)",
+      "format": "currency",
+      "digits": 2,
+      "dataset_param": "pmpm"
+    },
+    {
+      "id": "paid_months",
+      "label": { "en": "Paid treatment months", "fr": "Mois de traitement payés", "es": "Meses de tratamiento pagados" },
+      "formula": "treated_members * months_per_treated_member",
+      "format": "integer",
+      "unit": { "en": "months", "fr": "mois", "es": "meses" }
+    },
+    {
+      "id": "treated_share",
+      "label": { "en": "Share of members treated", "fr": "Part des membres traités", "es": "Proporción de miembros tratados" },
+      "formula": "treated_members / enrollment * 100",
+      "format": "percent",
+      "digits": 1
+    }
+  ],
+  "presets": [
+    {
+      "id": "baseline",
+      "label": { "en": "Baseline", "fr": "Référence", "es": "Referencia" },
+      "description": {
+        "en": "200 treated members, 9 paid months each, $600 net per paid month.",
+        "fr": "200 membres traités, 9 mois payés chacun, 600 $ nets par mois payé.",
+        "es": "200 miembros tratados, 9 meses pagados cada uno, 600 $ netos por mes pagado."
+      },
+      "values": {},
+      "expect": { "annual_cost": 1080000, "pmpm": 9 }
+    },
+    {
+      "id": "price-only",
+      "label": { "en": "Price only", "fr": "Prix seulement", "es": "Solo precio" },
+      "description": {
+        "en": "A 25% lower net price with unchanged use.",
+        "fr": "Un prix net inférieur de 25 % avec une utilisation inchangée.",
+        "es": "Un precio neto 25 % más bajo con el mismo uso."
+      },
+      "values": { "net_cost_per_month": 450 },
+      "expect": { "annual_cost": 810000, "pmpm": 6.75 }
+    },
+    {
+      "id": "more-members",
+      "label": { "en": "More members", "fr": "Plus de membres", "es": "Más miembros" },
+      "description": {
+        "en": "The lower price, with 50% more treated members.",
+        "fr": "Le prix plus bas, avec 50 % de membres traités en plus.",
+        "es": "El precio más bajo, con 50 % más miembros tratados."
+      },
+      "values": { "treated_members": 300, "net_cost_per_month": 450 },
+      "expect": { "annual_cost": 1215000, "pmpm": 10.12 }
+    },
+    {
+      "id": "more-members-and-months",
+      "label": { "en": "More members and months", "fr": "Plus de membres et de mois", "es": "Más miembros y meses" },
+      "description": {
+        "en": "The lower price, 50% more treated members and ten paid months each.",
+        "fr": "Le prix plus bas, 50 % de membres traités en plus et dix mois payés chacun.",
+        "es": "El precio más bajo, 50 % más miembros tratados y diez meses pagados cada uno."
+      },
+      "values": { "treated_members": 300, "months_per_treated_member": 10, "net_cost_per_month": 450 },
+      "expect": { "annual_cost": 1350000, "pmpm": 11.25 }
+    }
+  ],
+  "sensitivity": {
+    "input": "net_cost_per_month",
+    "output": "annual_cost"
+  },
+  "limitations": {
+    "en": [
+      "Every input is an illustrative assumption, not an observed employer result or a price quote.",
+      "Enrollment, drug mix and benefit design are held fixed for 12 months.",
+      "Program fees, medical offsets and productivity effects are excluded. They are not assumed to be zero in reality.",
+      "The model is deterministic. It assigns no probabilities and does not predict how use responds to a lower price.",
+      "Lower pharmacy spending is not the same as lower total plan cost or better clinical outcomes."
+    ],
+    "fr": [
+      "Chaque donnée d’entrée est une hypothèse illustrative, et non un résultat observé chez un employeur ni un devis.",
+      "L’effectif, la gamme de médicaments et la conception des garanties restent fixes pendant 12 mois.",
+      "Les frais de programme, les économies médicales et les effets sur la productivité sont exclus. Ils ne sont pas supposés nuls dans la réalité.",
+      "Le modèle est déterministe. Il n’attribue aucune probabilité et ne prédit pas comment l’utilisation réagit à un prix plus bas.",
+      "Une dépense pharmacie plus faible ne signifie pas un coût total du régime plus faible ni de meilleurs résultats cliniques."
+    ],
+    "es": [
+      "Cada dato de entrada es un supuesto ilustrativo, no un resultado observado de un empleador ni una cotización.",
+      "La afiliación, la combinación de medicamentos y el diseño de beneficios se mantienen fijos durante 12 meses.",
+      "Se excluyen las tarifas de programa, los ahorros médicos y los efectos sobre la productividad. No se supone que sean cero en la realidad.",
+      "El modelo es determinista. No asigna probabilidades ni predice cómo responde el uso a un precio más bajo.",
+      "Un menor gasto farmacéutico no equivale a un menor costo total del plan ni a mejores resultados clínicos."
+    ]
+  },
+  "links": {
+    "articles": ["the-glp-1-budget-equation"],
+    "datasets": ["glp1-budget-model-baseline"]
+  }
+}

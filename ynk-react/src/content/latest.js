@@ -61,6 +61,7 @@ const MANUAL = [
 export const INTELLIGENCE = intelligence.articles
 export const INTELLIGENCE_ASSETS = intelligence.assets
 export const INTELLIGENCE_DATASETS = intelligence.datasets || {}
+export const INTELLIGENCE_MODELS = intelligence.models || {}
 
 export const LATEST = [
   ...INTELLIGENCE.map((a) => ({ ...a, href: `/latest/${a.slug}` })),
