@@ -1,0 +1,278 @@
+{
+  "week": "2026-W48",
+  "start": "2026-11-23",
+  "end": "2026-11-29",
+  "published": "2026-11-28",
+  "title": {
+    "en": "Week 48: native charts, a research data model and six new analyses",
+    "fr": "Semaine 48 : graphiques natifs, un modèle de données de recherche et six nouvelles analyses",
+    "es": "Semana 48: gráficos nativos, un modelo de datos de investigación y seis nuevos análisis"
+  },
+  "summary": {
+    "en": "Charts in our articles are now interactive and accessible instead of screenshots, the content schema gained data blocks and a validated Data Library format, and six analyses were published in English, French and Spanish.",
+    "fr": "Les graphiques de nos articles sont désormais interactifs et accessibles au lieu d’être des captures d’écran, le schéma de contenu intègre des blocs de données et un format de bibliothèque de données validé, et six analyses ont été publiées en anglais, en français et en espagnol.",
+    "es": "Los gráficos de nuestros artículos ahora son interactivos y accesibles en lugar de capturas de pantalla, el esquema de contenido incorpora bloques de datos y un formato validado de biblioteca de datos, y se publicaron seis análisis en inglés, francés y español."
+  },
+  "items": [
+    {
+      "id": "interactive-charts",
+      "status": "shipped",
+      "target": "site",
+      "title": {
+        "en": "Interactive charts, sortable tables and research blocks",
+        "fr": "Graphiques interactifs, tableaux triables et blocs de recherche",
+        "es": "Gráficos interactivos, tablas ordenables y bloques de investigación"
+      },
+      "detail": {
+        "en": "Line and bar charts drawn natively with keyboard navigation, data tables and CSV downloads. Callouts label every figure as observed, estimate, forecast, scenario or target.",
+        "fr": "Graphiques en courbes et en barres dessinés nativement, avec navigation au clavier, tableaux de données et téléchargement CSV. Des encadrés indiquent si chaque chiffre est observé, estimé, prévu, issu d’un scénario ou un objectif.",
+        "es": "Gráficos de líneas y barras dibujados de forma nativa, con navegación por teclado, tablas de datos y descarga en CSV. Los recuadros indican si cada cifra es observada, una estimación, un pronóstico, un escenario o una meta."
+      },
+      "prs": [
+        23
+      ],
+      "verify": [
+        {
+          "url": "https://ynk-techusa.com/",
+          "contains": "viz-chart"
+        }
+      ],
+      "live": {
+        "method": "pages",
+        "verified_at": "2026-11-29",
+        "run_url": "https://github.com/ynktoofast-toofurious/YNK-TECHUSA/actions/runs/46223463461",
+        "commit": "6caa3c1f338b"
+      }
+    },
+    {
+      "id": "content-schema-v2",
+      "status": "shipped",
+      "target": "site",
+      "title": {
+        "en": "Content schema v2 and Data Library format",
+        "fr": "Schéma de contenu v2 et format de la bibliothèque de données",
+        "es": "Esquema de contenido v2 y formato de la biblioteca de datos"
+      },
+      "detail": {
+        "en": "Articles can carry chart, callout, methodology and dataset blocks. Each dataset ships with its source, version, license and CSV and JSON files, checked automatically before it goes live.",
+        "fr": "Les articles peuvent contenir des blocs de graphique, d’encadré, de méthodologie et de jeu de données. Chaque jeu de données est publié avec sa source, sa version, sa licence et ses fichiers CSV et JSON, vérifiés automatiquement avant publication.",
+        "es": "Los artículos pueden incluir bloques de gráfico, recuadro, metodología y conjunto de datos. Cada conjunto de datos se publica con su fuente, versión, licencia y archivos CSV y JSON, verificados automáticamente antes de publicarse."
+      },
+      "prs": [
+        22
+      ],
+      "verify": [
+        {
+          "url": "https://ynk-techusa.com/intelligence/datasets/glp1-budget-model-baseline/dataset.json",
+          "contains": "glp1-budget-model-baseline"
+        }
+      ],
+      "live": {
+        "method": "pages",
+        "verified_at": "2026-11-29",
+        "run_url": "https://github.com/ynktoofast-toofurious/YNK-TECHUSA/actions/runs/46223411274",
+        "commit": "9b286a3dc7c5"
+      }
+    },
+    {
+      "id": "six-new-analyses",
+      "status": "shipped",
+      "target": "site",
+      "title": {
+        "en": "Six new analyses in English, French and Spanish",
+        "fr": "Six nouvelles analyses en anglais, en français et en espagnol",
+        "es": "Seis nuevos análisis en inglés, francés y español"
+      },
+      "detail": {
+        "en": "Medicare 2027 outpatient payments, the Lobito Corridor, Congolese jobs from development announcements, who is hiring in the DRC, Ebola funding and frontline delivery, and software investment and pharmaceutical spending beyond GDP growth.",
+        "fr": "Paiements ambulatoires de Medicare en 2027, le corridor de Lobito, les emplois congolais issus des annonces de développement, qui recrute en RDC, le financement de la riposte à Ebola sur le terrain, et l’investissement logiciel et les dépenses pharmaceutiques au-delà de la croissance du PIB.",
+        "es": "Pagos ambulatorios de Medicare en 2027, el corredor de Lobito, empleos congoleños a partir de anuncios de desarrollo, quién contrata en la RDC, la financiación contra el ébola en primera línea, y la inversión en software y el gasto farmacéutico más allá del crecimiento del PIB."
+      },
+      "prs": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        21
+      ],
+      "href": "/latest",
+      "verify": [
+        {
+          "url": "https://ynk-techusa.com/intelligence/articles/medicare-2027-outpatient-payments-provider-beneficiary-effects/en.json"
+        },
+        {
+          "url": "https://ynk-techusa.com/intelligence/articles/the-lobito-corridor-from-mineral-exports-to-economic-transformation/en.json"
+        },
+        {
+          "url": "https://ynk-techusa.com/intelligence/articles/from-development-announcements-to-congolese-jobs/en.json"
+        },
+        {
+          "url": "https://ynk-techusa.com/intelligence/articles/who-is-hiring-in-the-drc/en.json"
+        },
+        {
+          "url": "https://ynk-techusa.com/intelligence/articles/ebola-funding-frontline-delivery-evidence/en.json"
+        },
+        {
+          "url": "https://ynk-techusa.com/intelligence/articles/beyond-gdp-growth-software-investment-and-pharmaceutical-spending/en.json"
+        }
+      ],
+      "live": {
+        "method": "pages",
+        "verified_at": "2026-11-29",
+        "run_url": "https://github.com/ynktoofast-toofurious/YNK-TECHUSA/actions/runs/46221285124",
+        "commit": "7a6bba88cb39"
+      }
+    },
+    {
+      "id": "staging-auto-publish",
+      "status": "shipped",
+      "target": "apps-script",
+      "title": {
+        "en": "Publishing pipeline: automatic publication with safety holds",
+        "fr": "Chaîne de publication : publication automatique avec garde-fous",
+        "es": "Cadena de publicación: publicación automática con controles de seguridad"
+      },
+      "detail": {
+        "en": "Complete English, French and Spanish editions can go live automatically. Test pieces and leftover editorial notes are held for review.",
+        "fr": "Les éditions complètes en anglais, en français et en espagnol peuvent être publiées automatiquement. Les pièces de test et les notes éditoriales oubliées sont retenues pour relecture.",
+        "es": "Las ediciones completas en inglés, francés y español pueden publicarse automáticamente. Las piezas de prueba y las notas editoriales olvidadas quedan retenidas para revisión."
+      },
+      "prs": [
+        20
+      ]
+    },
+    {
+      "id": "staging-importer-v2",
+      "status": "shipped",
+      "target": "apps-script",
+      "title": {
+        "en": "Publishing pipeline: native charts, sources and tags from source documents",
+        "fr": "Chaîne de publication : graphiques natifs, sources et mots-clés tirés des documents sources",
+        "es": "Cadena de publicación: gráficos nativos, fuentes y etiquetas desde los documentos de origen"
+      },
+      "detail": {
+        "en": "Tables marked as charts in a source document become interactive charts, and sources, tags and categories are read automatically.",
+        "fr": "Les tableaux marqués comme graphiques dans un document source deviennent des graphiques interactifs, et les sources, mots-clés et catégories sont lus automatiquement.",
+        "es": "Las tablas marcadas como gráficos en un documento de origen se convierten en gráficos interactivos, y las fuentes, etiquetas y categorías se leen automáticamente."
+      },
+      "prs": [
+        24
+      ]
+    },
+    {
+      "id": "scenario-lab",
+      "status": "in-progress",
+      "target": "site",
+      "title": {
+        "en": "Scenario Lab: change a model's assumptions and see the results",
+        "fr": "Labo de scénarios : modifier les hypothèses d’un modèle et voir les résultats",
+        "es": "Laboratorio de escenarios: cambiar los supuestos de un modelo y ver los resultados"
+      },
+      "detail": {
+        "en": "The first model is the GLP-1 pharmacy budget, with formulas, a sensitivity chart and its limitations shown.",
+        "fr": "Le premier modèle est le budget pharmacie GLP-1, avec ses formules, un graphique de sensibilité et ses limites.",
+        "es": "El primer modelo es el presupuesto farmacéutico de GLP-1, con sus fórmulas, un gráfico de sensibilidad y sus limitaciones."
+      },
+      "prs": [
+        25
+      ]
+    },
+    {
+      "id": "data-library",
+      "status": "in-progress",
+      "target": "site",
+      "title": {
+        "en": "Data Library: search, preview and download our datasets",
+        "fr": "Bibliothèque de données : rechercher, consulter et télécharger nos jeux de données",
+        "es": "Biblioteca de datos: buscar, consultar y descargar nuestros conjuntos de datos"
+      },
+      "detail": {
+        "en": "Every dataset gets its own page with provenance, a data preview, downloads and a citation.",
+        "fr": "Chaque jeu de données dispose de sa page avec sa provenance, un aperçu des données, des téléchargements et une citation.",
+        "es": "Cada conjunto de datos tiene su propia página con su procedencia, una vista previa, descargas y una cita."
+      },
+      "prs": [
+        26
+      ]
+    },
+    {
+      "id": "faster-home-page",
+      "status": "in-progress",
+      "target": "site",
+      "title": {
+        "en": "Faster pages: the 3D sphere loads only on the home page",
+        "fr": "Pages plus rapides : la sphère 3D ne se charge que sur la page d’accueil",
+        "es": "Páginas más rápidas: la esfera 3D solo se carga en la página de inicio"
+      },
+      "detail": {
+        "en": "Halves the code every visitor downloads, from about 1.2 MB to about 630 kB.",
+        "fr": "Divise par deux le code téléchargé par chaque visiteur, d’environ 1,2 Mo à environ 630 ko.",
+        "es": "Reduce a la mitad el código que descarga cada visitante, de unos 1,2 MB a unos 630 kB."
+      },
+      "prs": [
+        27
+      ]
+    },
+    {
+      "id": "engineering-lab",
+      "status": "in-progress",
+      "target": "site",
+      "title": {
+        "en": "Engineering Lab: this weekly release feed",
+        "fr": "Labo d’ingénierie : ce fil hebdomadaire des versions",
+        "es": "Laboratorio de ingeniería: este registro semanal de versiones"
+      },
+      "detail": {
+        "en": "An item is marked Live only after its deploy succeeded and the site serves the change.",
+        "fr": "Un élément n’est marqué En ligne qu’une fois son déploiement réussi et la modification servie par le site.",
+        "es": "Un elemento se marca En línea solo después de que su despliegue haya tenido éxito y el sitio sirva el cambio."
+      }
+    },
+    {
+      "id": "charts-in-existing-articles",
+      "status": "upcoming",
+      "target": "site",
+      "title": {
+        "en": "Interactive charts in earlier articles",
+        "fr": "Graphiques interactifs dans les articles précédents",
+        "es": "Gráficos interactivos en artículos anteriores"
+      },
+      "detail": {
+        "en": "Planned: replace chart images in the GLP-1, rural health, Congo forest, Lobito and FAA pieces with interactive charts.",
+        "fr": "Prévu : remplacer les images de graphiques des articles sur les GLP-1, la santé rurale, la forêt du Congo, Lobito et la FAA par des graphiques interactifs.",
+        "es": "Previsto: reemplazar las imágenes de gráficos de los artículos sobre GLP-1, salud rural, el bosque del Congo, Lobito y la FAA por gráficos interactivos."
+      }
+    },
+    {
+      "id": "page-by-page-loading",
+      "status": "upcoming",
+      "target": "site",
+      "title": {
+        "en": "Load each page only when it is opened",
+        "fr": "Charger chaque page seulement à son ouverture",
+        "es": "Cargar cada página solo cuando se abre"
+      },
+      "detail": {
+        "en": "Planned: split the remaining site code by page so first visits download less.",
+        "fr": "Prévu : découper le reste du code du site par page pour que les premières visites téléchargent moins.",
+        "es": "Previsto: dividir el resto del código del sitio por página para que las primeras visitas descarguen menos."
+      }
+    },
+    {
+      "id": "drc-government-datasets",
+      "status": "blocked",
+      "target": "site",
+      "title": {
+        "en": "DRC government structure datasets in the Data Library",
+        "fr": "Jeux de données sur la structure du gouvernement de la RDC dans la bibliothèque de données",
+        "es": "Conjuntos de datos sobre la estructura del gobierno de la RDC en la biblioteca de datos"
+      },
+      "blocked_by": {
+        "en": "Waiting for confirmation that the files can be published.",
+        "fr": "En attente de la confirmation que les fichiers peuvent être publiés.",
+        "es": "A la espera de la confirmación de que los archivos pueden publicarse."
+      }
+    }
+  ]
+}
