@@ -13,8 +13,12 @@ function signalBusy(action) {
   window.dispatchEvent(new CustomEvent('ynk:busy', { detail: { action } }))
 }
 
+// Background calls that must never show the site-wide "short break" notice (renewing a sign-in, loading its settings).
+const QUIET = new Set(['authConfig', 'authSession'])
+
 // text/plain keeps this a "simple" CORS request; Apps Script cannot answer preflight checks.
 async function post(payload) {
+  const quiet = QUIET.has(payload.action)
   let res
   try {
     res = await fetch(INTAKE_URL, {
@@ -24,15 +28,15 @@ async function post(payload) {
       redirect: 'follow',
     })
   } catch {
-    if (payload.action !== 'prototypeStatus') signalBusy(payload.action)
+    if (payload.action !== 'prototypeStatus' && !quiet) signalBusy(payload.action)
     throw new Error('busy')
   }
   if (!res.ok) {
-    signalBusy(payload.action)
+    if (!quiet) signalBusy(payload.action)
     throw new Error('busy')
   }
   const data = await res.json()
-  if (data && data.ok === false && isBusy(data.error)) signalBusy(payload.action)
+  if (data && data.ok === false && isBusy(data.error) && !quiet) signalBusy(payload.action)
   return data
 }
 
@@ -131,6 +135,40 @@ export async function verifyAccessCode(code) {
   try {
     const res = await post({ action: 'verify', code })
     return res && res.valid ? { industry: res.industry } : null
+  } catch {
+    return null
+  }
+}
+
+/* ---------------- Member accounts (Continue with Google) ---------------- */
+
+// The Google OAuth client ID lives in the Apps Script project (Script Property GOOGLE_CLIENT_ID). null if unset or unreachable.
+export async function authConfig() {
+  if (!intakeEnabled) return null
+  try {
+    const res = await post({ action: 'authConfig' })
+    return (res && res.ok && res.clientId) || null
+  } catch {
+    return null
+  }
+}
+
+// Sends Google's ID token to be checked. { ok, valid, session, expires, user, isNew, blocked?, error? } or null if unreachable.
+export async function authGoogle(credential) {
+  if (!intakeEnabled) return null
+  try {
+    return await post({ action: 'authGoogle', credential })
+  } catch {
+    return null
+  }
+}
+
+// Renews a saved session for another year. { valid, session, expires, user } ; null if unreachable (keep the saved one).
+export async function authSession(session) {
+  if (!intakeEnabled) return null
+  try {
+    const res = await post({ action: 'authSession', session })
+    return res && res.ok ? res : null
   } catch {
     return null
   }

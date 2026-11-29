@@ -183,7 +183,8 @@ img {
 }
 
 .nav-container {
-    max-width: var(--container-max);
+    /* Wider than page content: the menu, search, language and sign-in need about 1500px in French and Spanish. */
+    max-width: 1520px;
     margin: 0 auto;
     padding: 0 24px;
     display: flex;
@@ -236,6 +237,15 @@ img {
     padding: 10px 24px;
     margin-left: 8px;
     border-radius: var(--radius-sm);
+}
+
+/* Desktop widths where the menu, search, language and sign-in share one row (French and Spanish labels are longer). */
+@media (min-width: 1281px) and (max-width: 1599px) {
+    .nav-menu { gap: 2px; }
+    .nav-link { padding: 8px 11px; }
+    .nav-cta { padding: 10px 18px; margin-left: 4px; }
+    .nav-container .ss-btn-label { display: none; }
+    .nav-container .ss-btn { padding: 6px 9px; }
 }
 
 .nav-cta:hover {
@@ -2234,7 +2244,7 @@ img {
 }
 
 /* Trigger hamburger earlier to avoid crowded mid/desktop header widths */
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
     .nav-menu {
         position: fixed;
         top: var(--nav-height);
@@ -7623,7 +7633,7 @@ img {
     box-shadow: 0 0 8px var(--color-accent);
 }
 
-@media (min-width: 1181px) {
+@media (min-width: 1281px) {
     .nav-menu > li > .nav-link:not(.nav-cta) {
         position: relative;
     }
@@ -7644,7 +7654,7 @@ img {
     }
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
     .nav-menu {
         background: linear-gradient(180deg, #0d1528, #0b1120);
         box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
@@ -7895,7 +7905,7 @@ img {
     border-radius: 999px;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
     .nav-cta {
         justify-content: center;
     }

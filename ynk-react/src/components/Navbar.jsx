@@ -6,6 +6,7 @@ import { LANGUAGES } from '../i18n/languages'
 import { hasUnseenLatest } from '../content/latest'
 import { ArrowRight, ChevronDown, Globe } from './Icons'
 import SiteSearch from './SiteSearch'
+import MemberMenu from './auth/MemberMenu'
 
 const HUB_LINKS = ['intelligence', 'latest', 'lab', 'method', 'vault', 'solutions', 'about']
 const ROUTE_LINKS = { latest: '/latest', lab: '/lab', vault: '/vault', about: '/about' }
@@ -120,6 +121,8 @@ export default function Navbar() {
               </ul>
             )}
           </div>
+
+          <MemberMenu />
 
           {isUnlocked && (
             <button

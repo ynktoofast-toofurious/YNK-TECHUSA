@@ -78,6 +78,9 @@ function doPost(e) {
     if (body.action === 'topic') return json_(intakeTopic_(body))
     if (body.action === 'fullAccess') return json_(intakeFullAccess_(body))
     if (body.action === 'unlock') return json_(verifyUnlock_(body))
+    if (body.action === 'authConfig') return json_(authConfig_())
+    if (body.action === 'authGoogle') return json_(authGoogle_(body))
+    if (body.action === 'authSession') return json_(authSession_(body))
     if (body.action === 'ask') return json_(askHub_(body))
     if (body.action === 'prototype') return json_(studioPrototype_(body))
     if (body.action === 'prototypeStatus') return json_(studioStatus_(body))
@@ -108,7 +111,7 @@ const CAPACITY = {
   features: { ask: 'ask', prototype: 'studio', ticket: 'studio', pass: 'studio', passRequest: 'studio',
     request: 'forms', verify: 'forms', topic: 'forms', fullAccess: 'forms', unlock: 'forms', brief: 'forms', quote: 'forms', slots: 'forms', book: 'forms' },
   // Polling a design already started is cheap and has its own limit, so it is not counted or paused.
-  uncounted: { prototypeStatus: true },
+  uncounted: { prototypeStatus: true, authConfig: true },
 }
 const SERVICE_FEATURES = ['ask', 'studio', 'forms']
 

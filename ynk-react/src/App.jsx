@@ -10,6 +10,8 @@ import CookieConsent from './components/CookieConsent'
 import ServiceNotice from './components/ServiceNotice'
 import ServiceBanner from './components/ServiceBanner'
 import { AccessProvider, useAccess } from './context/AccessContext'
+import { AuthProvider } from './context/AuthContext'
+import SignInDialog from './components/auth/SignInDialog'
 import Home from './pages/Home'
 import ITServices from './pages/ITServices'
 import Branding from './pages/Branding'
@@ -66,34 +68,37 @@ function App() {
 
   return (
     <AccessProvider>
-      <LanguagePopup />
-      <ScrollToTop />
-      <CookieConsent />
-      <ServiceNotice />
-      <ServiceBanner />
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/start-project" element={<StartProject />} />
-        <Route path="/book" element={<Book />} />
-        <Route path="/latest" element={<Latest />} />
-        <Route path="/latest/:slug" element={<Article />} />
-        <Route path="/lab" element={<Lab />} />
-        <Route path="/lab/:modelId" element={<Lab />} />
-        <Route path="/data" element={<Data />} />
-        <Route path="/data/:id" element={<Data />} />
-        <Route path="/engineering" element={<Engineering />} />
-        <Route path="/vault" element={<Vault />} />
-        <Route path="/vault/drc-government" element={<DrcStudy />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/request-quote" element={<LegacyQuoteRedirect />} />
-        <Route path="/yb-Printing/*" element={<Navigate to="/start-project" replace />} />
-        <Route path="/it-services" element={<ProtectedRoute><ITServices /></ProtectedRoute>} />
-        <Route path="/branding" element={<ProtectedRoute><Branding /></ProtectedRoute>} />
-        <Route path="/consultants" element={<ProtectedRoute><ConsultantsPortal /></ProtectedRoute>} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <Footer />
+      <AuthProvider>
+        <LanguagePopup />
+        <ScrollToTop />
+        <CookieConsent />
+        <ServiceNotice />
+        <ServiceBanner />
+        <Navbar />
+        <SignInDialog />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/start-project" element={<StartProject />} />
+          <Route path="/book" element={<Book />} />
+          <Route path="/latest" element={<Latest />} />
+          <Route path="/latest/:slug" element={<Article />} />
+          <Route path="/lab" element={<Lab />} />
+          <Route path="/lab/:modelId" element={<Lab />} />
+          <Route path="/data" element={<Data />} />
+          <Route path="/data/:id" element={<Data />} />
+          <Route path="/engineering" element={<Engineering />} />
+          <Route path="/vault" element={<Vault />} />
+          <Route path="/vault/drc-government" element={<DrcStudy />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/request-quote" element={<LegacyQuoteRedirect />} />
+          <Route path="/yb-Printing/*" element={<Navigate to="/start-project" replace />} />
+          <Route path="/it-services" element={<ProtectedRoute><ITServices /></ProtectedRoute>} />
+          <Route path="/branding" element={<ProtectedRoute><Branding /></ProtectedRoute>} />
+          <Route path="/consultants" element={<ProtectedRoute><ConsultantsPortal /></ProtectedRoute>} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
+      </AuthProvider>
     </AccessProvider>
   )
 }

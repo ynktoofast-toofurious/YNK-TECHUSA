@@ -1,0 +1,85 @@
+// Words for member sign-in, in the site's three languages.
+const COPY = {
+  en: {
+    signIn: 'Sign in',
+    createAccount: 'Create account',
+    signOut: 'Sign out',
+    signedInAs: 'Signed in as',
+    account: 'Your account',
+    titles: { signin: 'Welcome back', signup: 'Join YNK Tech USA' },
+    texts: {
+      signin: 'Sign in with your Google account to read every analysis and study in full.',
+      signup: 'Create a free account with Google. Members read every analysis and study in full.',
+    },
+    remember: 'You stay signed in on this device for a year, until you sign out.',
+    privacy: 'We keep your name and email address to manage your account. We never see your Google password.',
+    busy: 'Signing you in...',
+    loading: 'Loading Google sign-in...',
+    errors: {
+      unavailable: 'Google sign-in is not available right now. Please try again later.',
+      blocked: 'This account cannot sign in. Please contact us.',
+      failed: 'Sign-in did not complete. Please try again.',
+    },
+    close: 'Close',
+    welcome: (name) => `Welcome, ${name}.`,
+    gateCta: 'Sign in to read the full piece',
+    gateNote: 'Free with your Google account. You stay signed in on this device.',
+    gateOr: 'No Google account? Request access by email:',
+  },
+  fr: {
+    signIn: 'Se connecter',
+    createAccount: 'Créer un compte',
+    signOut: 'Se déconnecter',
+    signedInAs: 'Connecté en tant que',
+    account: 'Votre compte',
+    titles: { signin: 'Bon retour parmi nous', signup: 'Rejoindre YNK Tech USA' },
+    texts: {
+      signin: 'Connectez-vous avec votre compte Google pour lire toutes les analyses et études en intégralité.',
+      signup: 'Créez un compte gratuit avec Google. Les membres lisent toutes les analyses et études en intégralité.',
+    },
+    remember: 'Vous restez connecté sur cet appareil pendant un an, jusqu’à ce que vous vous déconnectiez.',
+    privacy: 'Nous conservons votre nom et votre adresse e-mail pour gérer votre compte. Nous ne voyons jamais votre mot de passe Google.',
+    busy: 'Connexion en cours...',
+    loading: 'Chargement de la connexion Google...',
+    errors: {
+      unavailable: 'La connexion Google n’est pas disponible pour le moment. Veuillez réessayer plus tard.',
+      blocked: 'Ce compte ne peut pas se connecter. Veuillez nous contacter.',
+      failed: 'La connexion n’a pas abouti. Veuillez réessayer.',
+    },
+    close: 'Fermer',
+    welcome: (name) => `Bienvenue, ${name}.`,
+    gateCta: 'Se connecter pour lire l’article complet',
+    gateNote: 'Gratuit avec votre compte Google. Vous restez connecté sur cet appareil.',
+    gateOr: 'Pas de compte Google ? Demandez l’accès par e-mail :',
+  },
+  es: {
+    signIn: 'Iniciar sesión',
+    createAccount: 'Crear cuenta',
+    signOut: 'Cerrar sesión',
+    signedInAs: 'Sesión iniciada como',
+    account: 'Su cuenta',
+    titles: { signin: 'Bienvenido de nuevo', signup: 'Únase a YNK Tech USA' },
+    texts: {
+      signin: 'Inicie sesión con su cuenta de Google para leer todos los análisis y estudios completos.',
+      signup: 'Cree una cuenta gratuita con Google. Los miembros leen todos los análisis y estudios completos.',
+    },
+    remember: 'Mantiene la sesión iniciada en este dispositivo durante un año, hasta que la cierre.',
+    privacy: 'Guardamos su nombre y su correo electrónico para gestionar su cuenta. Nunca vemos su contraseña de Google.',
+    busy: 'Iniciando sesión...',
+    loading: 'Cargando el inicio de sesión de Google...',
+    errors: {
+      unavailable: 'El inicio de sesión con Google no está disponible ahora. Inténtelo más tarde.',
+      blocked: 'Esta cuenta no puede iniciar sesión. Contáctenos.',
+      failed: 'No se completó el inicio de sesión. Inténtelo de nuevo.',
+    },
+    close: 'Cerrar',
+    welcome: (name) => `Bienvenido, ${name}.`,
+    gateCta: 'Iniciar sesión para leer el artículo completo',
+    gateNote: 'Gratis con su cuenta de Google. Mantiene la sesión iniciada en este dispositivo.',
+    gateOr: '¿No tiene cuenta de Google? Solicite acceso por correo electrónico:',
+  },
+}
+
+export default function authCopy(language) {
+  return COPY[language] || COPY.en
+}

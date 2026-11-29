@@ -4,6 +4,9 @@ import { useLanguage } from '../i18n/LanguageContext'
 import { INTELLIGENCE, INTELLIGENCE_ASSETS, INTELLIGENCE_DATASETS, formatDate, tagLabel } from '../content/latest'
 import { useFullAccess } from '../utils/fullAccess'
 import RequestAccess from '../components/RequestAccess'
+import { useAuth } from '../context/AuthContext'
+import authCopy from '../components/auth/copy'
+import '../components/auth/auth.css'
 import { ArrowLeft, ArrowRight } from '../components/Icons'
 import Chart from '../components/viz/Chart'
 import DataTable from '../components/viz/DataTable'
@@ -155,6 +158,7 @@ export default function Article() {
   const { t, language } = useLanguage()
   const meta = INTELLIGENCE.find((a) => a.slug === slug)
   const access = useFullAccess(slug)
+  const { member, openSignIn } = useAuth()
   const [reload, setReload] = useState(0)
   const key = `${slug}:${language}:${reload}`
   const [result, setResult] = useState({ key: null, doc: null, error: false })
@@ -174,7 +178,9 @@ export default function Article() {
   const doc = loading ? null : result.doc
   const title = doc?.title || meta.title[language] || meta.title.en
   const sources = meta.source_references.map(safeHttps).filter(Boolean)
-  const isMember = access.unlocked
+  // Signed-in members read everything; a personal link still unlocks one piece on this device.
+  const isMember = access.unlocked || Boolean(member)
+  const a = authCopy(language)
   const visible = doc ? (isMember ? doc.blocks : doc.blocks.slice(0, previewCount(doc.blocks))) : []
   const gated = doc && !isMember
   const g = t('accessUi')
@@ -222,6 +228,11 @@ export default function Article() {
             <span className="section-tag">{g.tag}</span>
             <h2 id="ar-gate-title">{g.title}</h2>
             <p>{g.text}</p>
+            <div className="ar-gate-signin">
+              <button type="button" className="btn btn-primary hub-btn-round" onClick={() => openSignIn('signup')}>{a.gateCta}</button>
+              <p>{a.gateNote}</p>
+              <p>{a.gateOr}</p>
+            </div>
             <RequestAccess item={{ type: meta.type === 'study' ? 'study' : 'article', id: meta.slug, title, path: `/latest/${meta.slug}` }} />
           </section>
         )}

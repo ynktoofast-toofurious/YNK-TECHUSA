@@ -13,7 +13,7 @@ const SECURITY = {
   logHeaders: ['at', 'action', 'field', 'category', 'sample'],
   logPerDay: 300,
   // Fields that hold machine values; they are validated by strict patterns where they are used.
-  skip: { action: true, html: true, token: true, trial: true, pass: true, code: true, website: true, job: true },
+  skip: { action: true, html: true, token: true, trial: true, pass: true, code: true, website: true, job: true, credential: true, session: true },
   // Free text that may span lines (newlines are expected there). Values never reach a mail header unflattened.
   multiline: { idea: true, reason: true, purpose: true, custom: true, refine: true, text: true, title: true, outcome: true, message: true, notes: true },
   // Text that only goes to the AI as data and is shown back as plain text: a match is logged, not refused,
