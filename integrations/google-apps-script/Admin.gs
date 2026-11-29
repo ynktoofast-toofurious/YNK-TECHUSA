@@ -181,6 +181,7 @@ function adminLoad() {
     sheetUrl: ss.getUrl(),
     drive: null,
     autoPublish: Boolean(publishKey_()),
+    autoPublishMode: publishMode_(),
     ai: Boolean(PropertiesService.getScriptProperties().getProperty('GEMINI_API_KEY')),
     openai: Boolean(PropertiesService.getScriptProperties().getProperty('OPENAI_API_KEY')),
     security: securitySummary_(),
@@ -423,8 +424,10 @@ function liveView_(live) {
   const items = live.map((a) => {
     slugs[a.slug] = true
     const row = rowFor(a)
+    const auto = row ? (str_(row.get('notes')).match(/Auto-published (\d{4}-\d{2}-\d{2})/g) || []).pop() : ''
     return { slug: a.slug, title: a.title, date: a.date, type: a.type === 'study' ? 'Study' : 'Article',
-      url: `${ADMIN.siteUrl}/latest/${a.slug}`, queueId: row ? str_(row.get('articleId')) : '' }
+      url: `${ADMIN.siteUrl}/latest/${a.slug}`, queueId: row ? str_(row.get('articleId')) : '',
+      autoPublished: auto ? auto.slice(-10) : '' }
   }).sort((a, b) => b.date.localeCompare(a.date))
   // Rows the queue calls published that are not in the repo (taken down by hand, or never merged).
   const missing = queue.rows
@@ -548,7 +551,47 @@ function opsTab_(ss, name, label) {
 /* ---------------- Auto-publish (keyword) ---------------- */
 
 // The keyword lives in Script Properties (AUTO_PUBLISH_KEY), never in this public repo.
-const AUTO_PUBLISH_PER_DAY = 3
+// AUTO_PUBLISH_MODE in Script Properties: 'all' publishes every complete EN/FR/ES HTML trio without review
+// (after the automatic safety checks below); anything else falls back to the keyword (meta tag) rule.
+
+function publishMode_() {
+  const mode = str_(PropertiesService.getScriptProperties().getProperty('AUTO_PUBLISH_MODE'))
+  if (mode === 'all') return 'all'
+  return publishKey_() ? 'key' : ''
+}
+
+// Turns 'all' on or off. Off keeps the keyword rule if a keyword is set.
+function adminSetAutoPublishMode(mode) {
+  assertAdmin_()
+  const props = PropertiesService.getScriptProperties()
+  if (mode === 'all') {
+    props.setProperty('AUTO_PUBLISH_MODE', 'all')
+    ensureAutoTrigger_()
+  } else {
+    props.deleteProperty('AUTO_PUBLISH_MODE')
+  }
+  return publishMode_()
+}
+
+// Without a human reviewer these checks stand in for one: anything they flag waits in To review.
+const AUTO_HOLD_RE = /\b(requires? (an? )?(editorial|legal|source|fact)[\w ,]{0,30}review|before publication|do not publish|not for publication|editor'?s note|internal note|note to (the )?editor|placeholder|lorem ipsum|\[insert[^\]]*\])/i
+// Upper case only, so Spanish "todo" is not flagged.
+const AUTO_MARKER_RE = /\b(TODO|TBD|TKTK|FIXME)\b/
+const AUTO_TEST_SLUG_RE = /(^|-)(test|draft|sample|demo|tmp)(-|$)/
+
+function autoPublishProblems_(built) {
+  const problems = []
+  if (AUTO_TEST_SLUG_RE.test(built.slug)) problems.push(`slug "${built.slug}" looks like a test or draft`)
+  Object.keys(built.editions || {}).forEach((lang) => {
+    const ed = built.editions[lang]
+    const texts = [ed.title, ed.summary].concat((ed.blocks || []).map((b) =>
+      b.type === 'ul' || b.type === 'ol' ? b.items.map((i) => (typeof i === 'string' ? i : i.text)).join(' ')
+        : b.type === 'table' ? b.rows.map((r) => r.join(' ')).join(' ') : b.text || b.caption || ''))
+    const hit = texts.map((t) => String(t || '').match(AUTO_HOLD_RE) || String(t || '').match(AUTO_MARKER_RE)).find(Boolean)
+    if (hit) problems.push(`${lang.toUpperCase()} contains what looks like an editorial note ("${hit[0]}")`)
+  })
+  return problems
+}
 
 function publishKey_() {
   const key = str_(PropertiesService.getScriptProperties().getProperty('AUTO_PUBLISH_KEY'))
@@ -595,8 +638,12 @@ function autoPublish() {
   const lock = LockService.getScriptLock()
   if (!lock.tryLock(10000)) return
   try { discoverDrive_(true) } finally { lock.releaseLock() }
+  const mode = publishMode_()
+  if (!mode) return
   const key = publishKey_()
-  if (!key) return
+  const held = []
+  let assets = null
+  let links = null
 
   let queue = openTable_(CONFIG.queueSheetId, CONFIG.queueTab, QUEUE_COLS, 'articleId', ['syncState', 'prUrl', 'syncHash', 'error'])
   const flagged = {}
@@ -612,9 +659,28 @@ function autoPublish() {
       }
     })
     if (texts.some((t) => t == null)) return
-    if (!texts.every((t) => hasPublishMeta_(t, key))) return
-    flagged[str_(row.get('articleId'))] = true
+    if (mode === 'key' && !texts.every((t) => hasPublishMeta_(t, key))) return
     const sync = str_(row.get('syncState')).toUpperCase()
+    if (sync !== SYNC.published && sync !== SYNC.prOpen) {
+      // Only new or changed items are checked; live ones stay live until taken down.
+      try {
+        if (!assets) {
+          assets = {}
+          openTable_(CONFIG.registrySheetId, CONFIG.assetsTab, ASSET_COLS, 'assetId', []).rows.forEach((r) => { assets[str_(r.get('assetId'))] = r })
+          links = openTable_(CONFIG.registrySheetId, CONFIG.articleImagesTab, ARTICLE_IMAGE_COLS, 'articleId', []).rows
+        }
+        const problems = autoPublishProblems_(buildArticle_(row, assets, links))
+        if (problems.length) {
+          held.push(`${str_(row.get('titleEn')) || str_(row.get('slug'))}: held for review, ${problems.join('; ')}`)
+          setIfChanged_(queue, row, 'error', `Held from auto-publish: ${problems.join('; ')}`.slice(0, 480))
+          return
+        }
+      } catch (e) {
+        held.push(`${str_(row.get('titleEn')) || str_(row.get('slug'))}: ${e.message || e}`)
+        return
+      }
+    }
+    flagged[str_(row.get('articleId'))] = true
     if (sync === SYNC.published || sync === SYNC.prOpen) return
     REVIEWS.forEach(([k]) => {
       if (!PASSED_RE.test(str_(row.get(k)))) queue.set(row, k, pickOption_(queue.options(row, k), PASSED_RE, 'PASS'))
@@ -624,26 +690,22 @@ function autoPublish() {
     queue.set(row, 'syncHash', '')
     queue.set(row, 'error', '')
   })
-  if (!Object.keys(flagged).length) return
+  if (!Object.keys(flagged).length && !held.length) return
   SpreadsheetApp.flush()
   // Opens one pull request for every approved item with new content (flagged ones included).
   syncApprovedArticles()
 
   const props = PropertiesService.getScriptProperties()
   const today = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd')
-  const used = JSON.parse(props.getProperty('AUTO_PUBLISH_COUNT') || '{}')
-  let count = used.day === today ? used.n : 0
   const published = []
-  const problems = []
+  const problems = held.slice()
   queue = openTable_(CONFIG.queueSheetId, CONFIG.queueTab, QUEUE_COLS, 'articleId', ['syncState', 'prUrl', 'syncHash', 'error'])
   queue.rows.forEach((row) => {
     const id = str_(row.get('articleId'))
     if (!flagged[id] || str_(row.get('syncState')).toUpperCase() !== SYNC.prOpen) return
     const title = str_(row.get('titleEn')) || str_(row.get('slug'))
-    if (count >= AUTO_PUBLISH_PER_DAY) { problems.push(`${title}: daily limit of ${AUTO_PUBLISH_PER_DAY} reached, waiting in To review`); return }
     try {
       mergeArticlePr_(queue, row)
-      count += 1
       published.push({ title, url: `${ADMIN.siteUrl}/latest/${str_(row.get('slug'))}` })
       if (queue.map.notes != null) {
         const prev = str_(row.get('notes'))
@@ -653,7 +715,6 @@ function autoPublish() {
       problems.push(`${title}: ${e.message || e}`)
     }
   })
-  props.setProperty('AUTO_PUBLISH_COUNT', JSON.stringify({ day: today, n: count }))
   // The same unresolved problem is reported once, not every 15 minutes.
   const signature = problems.join('|')
   const repeated = signature === (props.getProperty('AUTO_PUBLISH_LAST_PROBLEMS') || '')

@@ -324,7 +324,16 @@
     if (state.live === 'loading') return [h('p', { class: 'loading', text: 'Checking what is live on ynk-techusa.com...' })];
     var notes = [h('p', { class: 'meta', text: 'Everything below is live on ynk-techusa.com right now. Taking an item down removes it from the site in about 2 minutes and moves it to the Backlog, where it can be reviewed and published again.' })];
     if (state.live.missing.length) notes.push(h('div', { class: 'note err', text: 'Marked as published in the Editorial Queue but not on the site: ' + state.live.missing.join(', ') }));
-    var items = state.live.items.map(liveCard);
+    var auto = state.live.items.filter(function (a) { return a.autoPublished; })
+      .sort(function (a, b) { return a.autoPublished < b.autoPublished ? 1 : -1; });
+    var rest = state.live.items.filter(function (a) { return !a.autoPublished; });
+    var items = [];
+    if (auto.length) {
+      items.push(h('h3', { class: 'meta', text: 'Auto-published (' + auto.length + '), newest first' }));
+      items = items.concat(auto.map(liveCard));
+      if (rest.length) items.push(h('h3', { class: 'meta', text: 'Published after review (' + rest.length + ')' }));
+    }
+    items = items.concat(rest.map(liveCard));
     return notes.concat(items.length ? items : [h('div', { class: 'empty', text: 'Nothing from Google Drive is live on the site.' })]);
   }
 
@@ -351,6 +360,7 @@
       h('div', { class: 'grow' }, [
         h('h3', { text: a.title }),
         h('div', { class: 'meta' }, [typeBadge(a.type), a.date ? h('span', { text: a.date }) : null, h('span', { text: '/latest/' + a.slug }),
+          a.autoPublished ? h('span', { class: 'badge html', text: 'Auto-published ' + a.autoPublished }) : null,
           queued ? null : h('span', { class: 'badge', text: 'Not in the Editorial Queue' })])
       ]),
       h('a', { class: 'btn', href: a.url, target: '_blank', rel: 'noopener', text: 'View', onclick: function (e) { e.stopPropagation(); } }),
@@ -660,16 +670,32 @@
         render();
       });
     };
-    if (d.autoPublish) {
+    var setMode = function (mode, btn) {
+      call('adminSetAutoPublishMode', [mode], btn).then(function (m) {
+        d.autoPublishMode = m;
+        d.autoPublish = m === 'key' || (m === 'all' && d.autoPublish);
+        toast(m === 'all' ? 'Every complete EN/FR/ES set now publishes automatically.' : 'Publish-everything is off.');
+        render();
+      });
+    };
+    if (d.autoPublishMode === 'all') {
       return h('div', { class: 'note src' }, [
-        h('span', { text: 'Auto-publish is on: HTML trios whose EN, FR and ES files all carry the ynk-publish meta tag go live within 15 minutes (max 3 a day) and you get an email.' }),
+        h('span', { text: 'Auto-publish everything is on: every complete EN, FR and ES HTML set in Drive goes live within 15 minutes without review. Items that look like tests or still contain editorial notes are held here instead. Auto-published items are listed first under Published, where you can take them down.' }),
+        h('button', { class: 'btn ghost', type: 'button', text: 'Turn off', onclick: function (e) { setMode('', e.currentTarget); } })
+      ]);
+    }
+    var allBtn = h('button', { class: 'btn', type: 'button', text: 'Publish everything automatically', onclick: function (e) { setMode('all', e.currentTarget); } });
+    if (d.autoPublish) {
+      return h('div', { class: 'note src' }, [allBtn,
+        h('span', { text: 'Auto-publish is on: HTML trios whose EN, FR and ES files all carry the ynk-publish meta tag go live within 15 minutes and you get an email.' }),
         h('button', { class: 'btn ghost', type: 'button', text: 'Turn off', onclick: function (e) { setKey('', e.currentTarget); } })
       ]);
     }
     var input = h('input', { type: 'password', placeholder: 'Keyword', autocomplete: 'off', maxlength: '64',
       style: 'padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:13px;width:140px' });
     return h('div', { class: 'note err src' }, [
-      h('span', { text: 'Auto-publish is off. Enter the keyword to turn it on.' }),
+      allBtn,
+      h('span', { text: 'Or enter the keyword to publish only marked sets.' }),
       input,
       h('button', { class: 'btn', type: 'button', text: 'Turn on', onclick: function (e) {
         if (!input.value.trim()) { toast('Enter the keyword first.', true); return; }
