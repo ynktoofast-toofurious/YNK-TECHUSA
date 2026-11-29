@@ -30,6 +30,8 @@ export default function Footer() {
             <Link to="/latest">{f.links.latest}</Link>
             <Link to="/#method">{f.links.method}</Link>
             <Link to="/vault">{f.links.vault}</Link>
+            <Link to="/data">{f.links.data}</Link>
+            <Link to="/lab">{f.links.lab}</Link>
             <Link to="/#community">{f.links.community}</Link>
             <Link to="/about">{f.links.about}</Link>
           </nav>

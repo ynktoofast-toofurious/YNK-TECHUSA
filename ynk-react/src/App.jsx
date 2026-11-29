@@ -22,6 +22,7 @@ import About from './pages/About'
 import Book from './pages/Book'
 import Article from './pages/Article'
 import Lab from './pages/Lab'
+import Data from './pages/Data'
 import NotFound from './pages/NotFound'
 
 const PAGE_MAP = {
@@ -36,6 +37,7 @@ const PAGE_MAP = {
   '/about': 'about',
   '/book': 'book',
   '/lab': 'lab',
+  '/data': 'data',
 }
 
 function LegacyQuoteRedirect() {
@@ -76,6 +78,8 @@ function App() {
         <Route path="/latest/:slug" element={<Article />} />
         <Route path="/lab" element={<Lab />} />
         <Route path="/lab/:modelId" element={<Lab />} />
+        <Route path="/data" element={<Data />} />
+        <Route path="/data/:id" element={<Data />} />
         <Route path="/vault" element={<Vault />} />
         <Route path="/vault/drc-government" element={<DrcStudy />} />
         <Route path="/about" element={<About />} />
