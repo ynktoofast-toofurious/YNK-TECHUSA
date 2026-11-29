@@ -62,9 +62,23 @@ export const INTELLIGENCE = intelligence.articles
 export const INTELLIGENCE_ASSETS = intelligence.assets
 export const INTELLIGENCE_DATASETS = intelligence.datasets || {}
 export const INTELLIGENCE_MODELS = intelligence.models || {}
+export const INTELLIGENCE_RELEASES = intelligence.releases || []
+
+// Each weekly release note also appears in The Latest.
+const RELEASE_TAG = { en: 'Engineering Lab', fr: 'Labo d’ingénierie', es: 'Laboratorio de ingeniería' }
+const RELEASES = INTELLIGENCE_RELEASES.map((r) => ({
+  id: `release-${r.week}`,
+  type: 'release',
+  date: r.published,
+  href: `/engineering?week=${r.week}`,
+  tags: [RELEASE_TAG],
+  title: r.title,
+  summary: r.summary,
+}))
 
 export const LATEST = [
   ...INTELLIGENCE.map((a) => ({ ...a, href: `/latest/${a.slug}` })),
+  ...RELEASES,
   ...MANUAL,
 ].sort((a, b) => b.date.localeCompare(a.date))
 
