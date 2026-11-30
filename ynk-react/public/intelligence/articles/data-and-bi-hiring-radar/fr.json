@@ -1,0 +1,1087 @@
+{
+  "title": "Emploi data et BI : 9 opportunités et comment préparer sa candidature",
+  "summary": "Neuf opportunités publiées par les employeurs aux États-Unis, en Europe et en Afrique du Sud, avec les conditions géographiques, les rémunérations indiquées et des ressources pour préparer sa candidature.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "YNK TECH INTELLIGENCE · TALENT OPPORTUNITY RADAR"
+    },
+    {
+      "type": "p",
+      "text": "Lundi 30 novembre 2026"
+    },
+    {
+      "type": "p",
+      "text": "Offres vérifiées le 29 novembre 2026, heure du centre des États-Unis. Leur disponibilité peut évoluer avant votre candidature."
+    },
+    {
+      "type": "h2",
+      "text": "Principaux constats"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Cette édition",
+          "Sélection vérifiée"
+        ],
+        [
+          "Opportunités",
+          "9, dont 1 stage étudiant"
+        ],
+        [
+          "Groupes employeurs",
+          "6 ; les deux divisions de Takealot comptent pour un seul groupe"
+        ],
+        [
+          "Offres à distance",
+          "6, chacune liée à un pays ou à une localisation régionale précisée"
+        ],
+        [
+          "Rémunérations chiffrées",
+          "5 sur 9 ; salaire, rémunération totale et taux horaire de base sont distingués"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "Vérifier l’éligibilité, puis examiner le travail"
+    },
+    {
+      "type": "p",
+      "text": "Un poste peut correspondre à vos compétences techniques tout en étant inaccessible depuis votre lieu de résidence. Commencez par le pays de travail autorisé, la présence au bureau et l’autorisation de travail. Comparez ensuite les missions aux réalisations que vous pouvez présenter."
+    },
+    {
+      "type": "p",
+      "text": "Cette édition rassemble quatre opportunités américaines, trois européennes et deux au Cap. Elle comprend un stage de premier cycle universitaire et des fonctions expérimentées, individuelles ou d’encadrement. Il s’agit d’une sélection pour orienter les candidatures, et non d’un classement d’employeurs ou d’une mesure de l’ensemble du marché."
+    },
+    {
+      "type": "h2",
+      "text": "Les points communs des neuf annonces"
+    },
+    {
+      "type": "p",
+      "text": "SQL et Python apparaissent dans les neuf descriptions si l’on regroupe les compétences exigées, souhaitées et considérées comme un atout. Leur poids varie : le stage les présente comme des connaissances souhaitées, tandis que les postes expérimentés demandent une maîtrise plus poussée. Une mention ne correspond pas partout au même niveau attendu."
+    },
+    {
+      "type": "p",
+      "text": "Le lien pratique relie l’exécution technique à une décision métier. Les postes couvrent revenus, indicateurs opérationnels, mesure marketing, données de référence de santé et logistique. Choisissez une réalisation pertinente pour expliquer ce que vous avez construit, comment vous l’avez contrôlé et quelle décision elle éclaire."
+    },
+    {
+      "type": "h3",
+      "text": "Aperçu de cette sélection ciblée"
+    },
+    {
+      "type": "img",
+      "src": "images/ynk-20261130-tywrwe-df6fe4aaff32.png",
+      "alt": "Barres horizontales : SQL 9 sur 9 ; Python 9 sur 9 ; offres à distance avec localisation précisée 6 sur 9 ; rémunération chiffrée 5 sur 9.",
+      "caption": "Graphique : YNK Tech. Comptages issus de neuf annonces vérifiées le 29 novembre. Les mentions de compétences incluent les exigences et les préférences ; les catégories se recoupent. Ces effectifs ne représentent pas des parts du marché du travail."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Indicateur",
+          "Annonces, sur 9"
+        ],
+        [
+          "SQL mentionné",
+          "9/9"
+        ],
+        [
+          "Python mentionné",
+          "9/9"
+        ],
+        [
+          "Télétravail lié à un pays",
+          "6/9"
+        ],
+        [
+          "Rémunération chiffrée",
+          "5/9"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "États-Unis"
+    },
+    {
+      "type": "p",
+      "text": "Les offres américaines à distance ne sont pas présentées comme accessibles depuis le monde entier. Chez PENN, la localisation indique le télétravail, mais les deux mentions remote et hybrid figurent dans l’annonce ; confirmez l’organisation attendue."
+    },
+    {
+      "type": "h3",
+      "text": "1. Credible: BI Analyst III"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Télétravail, États-Unis",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Télétravail, États-Unis"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Non indiquée",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Non indiquée"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Au moins 3 ans dans une fonction analytique ; diplôme quantitatif. SQL, tableaux de bord et expérimentation au service des décisions.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Au moins 3 ans dans une fonction analytique ; diplôme quantitatif. SQL, tableaux de bord et expérimentation au service des décisions."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Présentez une analyse de conversion avec des indicateurs documentés et une recommandation claire.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Présentez une analyse de conversion avec des indicateurs documentés et une recommandation claire."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: 8267115",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+        },
+        {
+          "text": " · Identifiant de l’annonce: 8267115"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "2. PENN Interactive: Business Intelligence Engineer"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Télétravail, États-Unis ; modalités hybrides à confirmer",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Télétravail, États-Unis ; modalités hybrides à confirmer"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Fourchette salariale : 80 000–115 000 USD",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Fourchette salariale : 80 000–115 000 USD"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Au moins 3 ans en modélisation ou analytique ; diplôme pertinent. SQL et Tableau transforment les données de l’entrepôt en indicateurs opérationnels fiables.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Au moins 3 ans en modélisation ou analytique ; diplôme pertinent. SQL et Tableau transforment les données de l’entrepôt en indicateurs opérationnels fiables."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Apportez un tableau de bord et expliquez granularité, jointures, définitions et contrôles qualité.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Apportez un tableau de bord et expliquez granularité, jointures, définitions et contrôles qualité."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: 6247180004",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://job-boards.greenhouse.io/penninteractive/jobs/6247180004"
+        },
+        {
+          "text": " · Identifiant de l’annonce: 6247180004"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "3. Veeam: Data Analyst"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Télétravail ; résidence principale aux États-Unis exigée",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Télétravail ; résidence principale aux États-Unis exigée"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Rémunération cible totale selon la zone ; Texas : 114 300–190 400 USD",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Rémunération cible totale selon la zone ; Texas : 114 300–190 400 USD"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Au moins 3 ans en analytique, BI ou reporting ; diplôme pertinent. Applications de reporting SQL et Python pour les indicateurs d’entreprise et de revenus récurrents.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Au moins 3 ans en analytique, BI ou reporting ; diplôme pertinent. Applications de reporting SQL et Python pour les indicateurs d’entreprise et de revenus récurrents."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Montrez une application testée, ses définitions d’indicateurs et le rapprochement avec les données sources.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Montrez une application testée, ses définitions d’indicateurs et le rapprochement avec les données sources."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: 5028942101",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5028942101"
+        },
+        {
+          "text": " · Identifiant de l’annonce: 5028942101"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "4. Veeam: Data & Analytics Engineering Intern - Summer 2027"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Hybride, Alpharetta, Géorgie ; 2–3 jours au bureau/semaine",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Hybride, Alpharetta, Géorgie ; 2–3 jours au bureau/semaine"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Salaire de base : 20–25 USD/heure",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Salaire de base : 20–25 USD/heure"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Étudiants de niveau junior/senior d’un cursus pertinent ; juin–août 2027. Expérience étudiante en pipelines ; SQL, Python ou Spark souhaités. Autorisation de travail américaine exigée ; aucun parrainage de visa.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Étudiants de niveau junior/senior d’un cursus pertinent ; juin–août 2027. Expérience étudiante en pipelines ; SQL, Python ou Spark souhaités. Autorisation de travail américaine exigée ; aucun parrainage de visa."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Présentez un petit pipeline reproductible avec des tests de validation et un historique Git lisible.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Présentez un petit pipeline reproductible avec des tests de validation et un historique Git lisible."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: 4996533101",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/4996533101"
+        },
+        {
+          "text": " · Identifiant de l’annonce: 4996533101"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Europe"
+    },
+    {
+      "type": "p",
+      "text": "Veeam limite explicitement le télétravail à la Roumanie. L’annonce de Veeva est rattachée à Lisbonne/au Portugal ; toute autre localisation doit être confirmée. Airalo cite le Royaume-Uni, l’Espagne et l’Allemagne. Une question sur le parrainage dans un formulaire ne prouve pas qu’un visa sera parrainé."
+    },
+    {
+      "type": "h3",
+      "text": "5. Veeam: Analytics Engineer, Data Management"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Télétravail depuis la Roumanie ; annonce à Bucarest",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Télétravail depuis la Roumanie ; annonce à Bucarest"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Non indiquée",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Non indiquée"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Au moins 3 ans en ingénierie analytique, data ou BI. SQL avancé, Python et pipelines en production ; environnement Azure et Databricks.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Au moins 3 ans en ingénierie analytique, data ou BI. SQL avancé, Python et pipelines en production ; environnement Azure et Databricks."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Démontrez un modèle dimensionnel, la gestion de l’historique, les rapprochements et la reprise après échec.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Démontrez un modèle dimensionnel, la gestion de l’historique, les rapprochements et la reprise après échec."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: 5015280101",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+        },
+        {
+          "text": " · Identifiant de l’annonce: 5015280101"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "6. Veeva Systems: Analytics Engineer - OpenData EMEA (Remote)"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Télétravail ; annonce de Lisbonne, Portugal",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Télétravail ; annonce de Lisbonne, Portugal"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Rémunération totale : 50 000–85 000 EUR ; période non précisée",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Rémunération totale : 50 000–85 000 EUR ; période non précisée"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Au moins 4 ans avec SQL et 4 ans en ingénierie analytique Python. SQL, Python et fiabilité des collecteurs pour des données de référence de santé.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Au moins 4 ans avec SQL et 4 ans en ingénierie analytique Python. SQL, Python et fiabilité des collecteurs pour des données de référence de santé."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Apportez un exemple autorisé d’ingestion de données publiques avec contrôles et traçabilité ; préparez une étude de cas.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Apportez un exemple autorisé d’ingestion de données publiques avec contrôles et traçabilité ; préparez une étude de cas."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: a04eda9e-a675-4af8-a4ff-ffc177f99876",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://jobs.lever.co/veeva/a04eda9e-a675-4af8-a4ff-ffc177f99876/apply"
+        },
+        {
+          "text": " · Identifiant de l’annonce: a04eda9e-a675-4af8-a4ff-ffc177f99876"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "7. Airalo: Senior Data Analyst, Marketing Measurement"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Télétravail : Royaume-Uni, Espagne ou Allemagne",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Télétravail : Royaume-Uni, Espagne ou Allemagne"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Annuel : Royaume-Uni 64 000–96 000 GBP ; Espagne 62 000–93 000 EUR ; Allemagne 68 000–102 000 EUR",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Annuel : Royaume-Uni 64 000–96 000 GBP ; Espagne 62 000–93 000 EUR ; Allemagne 68 000–102 000 EUR"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Au moins 3 ans en mesure marketing ; inférence causale et plans d’expérience. La mesure associe SQL/Python, expérimentation et attribution.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Au moins 3 ans en mesure marketing ; inférence causale et plans d’expérience. La mesure associe SQL/Python, expérimentation et attribution."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Expliquez un plan de test, ses incertitudes et la décision budgétaire qui en découlerait.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Expliquez un plan de test, ses incertitudes et la décision budgétaire qui en découlerait."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://jobs.lever.co/airalo/bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d/apply"
+        },
+        {
+          "text": " · Identifiant de l’annonce: bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Afrique du Sud"
+    },
+    {
+      "type": "p",
+      "text": "Les deux postes sont rattachés au Cap. Les descriptions examinées ne précisent pas d’organisation à distance ni de politique de parrainage de visa. Ces annonces sud-africaines ne prouvent pas l’éligibilité d’un candidat résidant en RDC."
+    },
+    {
+      "type": "h3",
+      "text": "8. Takealot Fulfilment Solutions: Senior Data Analyst"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Le Cap, Afrique du Sud ; modalités de travail non précisées",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Le Cap, Afrique du Sud ; modalités de travail non précisées"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Non indiquée",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Non indiquée"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: Diplôme pertinent + 3 ans, ou certificat supérieur pertinent + 6 ans. SQL, Python, données cloud et reporting pour la logistique. Un éventuel déménagement est à la charge du candidat.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " Diplôme pertinent + 3 ans, ou certificat supérieur pertinent + 6 ans. SQL, Python, données cloud et reporting pour la logistique. Un éventuel déménagement est à la charge du candidat."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Montrez un tableau de bord de traitement des commandes avec détection d’exceptions et transformations testées.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Montrez un tableau de bord de traitement des commandes avec détection d’exceptions et transformations testées."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: 7742377",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+        },
+        {
+          "text": " · Identifiant de l’annonce: 7742377"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "9. Takealot.com: Analytics Engineer"
+    },
+    {
+      "type": "p",
+      "text": "Localisation et organisation: Le Cap, Afrique du Sud ; modalités de travail non précisées",
+      "runs": [
+        {
+          "text": "Localisation et organisation:",
+          "bold": true
+        },
+        {
+          "text": " Le Cap, Afrique du Sud ; modalités de travail non précisées"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Rémunération indiquée par l’employeur: Aucune fourchette chiffrée indiquée",
+      "runs": [
+        {
+          "text": "Rémunération indiquée par l’employeur:",
+          "bold": true
+        },
+        {
+          "text": " Aucune fourchette chiffrée indiquée"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Expérience / éligibilité: 5–7 ans d’expérience pertinente ; au moins 4 ans de SQL ; parcours diplôme/équivalence précisé. Ingénierie d’entrepôt et encadrement ; les seuils détaillés visent un profil expérimenté.",
+      "runs": [
+        {
+          "text": "Expérience / éligibilité:",
+          "bold": true
+        },
+        {
+          "text": " 5–7 ans d’expérience pertinente ; au moins 4 ans de SQL ; parcours diplôme/équivalence précisé. Ingénierie d’entrepôt et encadrement ; les seuils détaillés visent un profil expérimenté."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Préparer ses preuves: Présentez un modèle d’entrepôt testé, une optimisation de requête et un exemple d’encadrement technique.",
+      "runs": [
+        {
+          "text": "Préparer ses preuves:",
+          "bold": true
+        },
+        {
+          "text": " Présentez un modèle d’entrepôt testé, une optimisation de requête et un exemple d’encadrement technique."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Consulter le poste et postuler · Identifiant de l’annonce: 8416519",
+      "runs": [
+        {
+          "text": "Consulter le poste et postuler",
+          "href": "https://job-boards.greenhouse.io/takealotcom/jobs/8416519"
+        },
+        {
+          "text": " · Identifiant de l’annonce: 8416519"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Lire la définition de rémunération avant de comparer"
+    },
+    {
+      "type": "p",
+      "text": "Les fourchettes du poste américain Data Analyst de Veeam décrivent la rémunération cible totale, comprenant le salaire de base et une prime de performance. Elles ne correspondent donc pas au seul salaire de base. Les zones figurent ci-dessous. Le stage indique un taux horaire de base. Veeva présente une rémunération totale sans période explicite dans le texte examiné. Airalo donne des fourchettes annuelles par pays. Aucune conversion de devises ni comparaison de pouvoir d’achat n’est effectuée."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Zone Veeam aux États-Unis",
+          "Localisations couvertes dans l’annonce",
+          "Rémunération cible totale, USD"
+        ],
+        [
+          "Zone 1",
+          "Baie de San Francisco ; arrondissements de New York City",
+          "137,160–228,480"
+        ],
+        [
+          "Zone 2",
+          "État de Washington ; Californie hors baie de San Francisco",
+          "125,730–209,440"
+        ],
+        [
+          "Zone 3",
+          "Texas, Illinois, Caroline du Nord, Colorado, Massachusetts, Pennsylvanie, Virginie, Oregon, Nevada, Hawaï et État de New York hors NYC ; la disposition Géorgie/Ohio/Arizona concerne les fonctions commerciales",
+          "114,300–190,400"
+        ],
+        [
+          "Zone 4",
+          "Toutes les autres localisations américaines",
+          "99,441–165,648"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "Des ressources reliées aux missions"
+    },
+    {
+      "type": "p",
+      "text": "Choisissez une ressource qui répond à une lacune précise du poste visé. Produisez une petite réalisation pendant l’apprentissage. Les exercices ci-dessous sont des suggestions de YNK, et non des évaluations imposées par les employeurs ou des garanties d’entretien."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Ressource officielle",
+          "Accès / coût",
+          "Réalisation à produire"
+        ],
+        [
+          "Tutoriel PostgreSQL",
+          "Documentation gratuite ; installation locale pour pratiquer",
+          "Jointures, agrégations et fonctions de fenêtre SQL, avec explication de la granularité."
+        ],
+        [
+          "Tutoriel Python",
+          "Documentation gratuite ; connaissances générales en programmation supposées",
+          "Script de nettoyage reproductible avec tests des valeurs manquantes et des clés dupliquées."
+        ],
+        [
+          "Microsoft Learn : Power BI",
+          "Formation autonome gratuite ; examens et autres produits distincts",
+          "Modèle et rapport d’indicateurs avec dictionnaire des métriques et notes de rapprochement."
+        ],
+        [
+          "Vidéos de formation Tableau",
+          "Vidéos indiquées gratuites ; accès au logiciel distinct",
+          "Tableau de bord opérationnel présentant décision, exception et exploration détaillée."
+        ],
+        [
+          "Guide du bac à sable BigQuery",
+          "Bac à sable gratuit limité ; compte Google et projet nécessaires",
+          "Requête sur un jeu public, avec documentation des transformations, limites et sources."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "Un plan de candidature ciblé"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Sélectionnez deux ou trois postes dont vous remplissez les conditions de pays, d’expérience et d’autorisation de travail. Conservez les liens officiels et les identifiants. Aucune description examinée ne donne de date de clôture explicite ; cela ne signifie pas une disponibilité illimitée.",
+        "Adaptez votre CV aux missions réelles. Décrivez l’outil, le problème métier, votre contribution et un résultat vérifiable. Identifiez les projets d’apprentissage comme des démonstrations ; n’inventez ni économies, ni utilisateurs, ni expérience de production.",
+        "Joignez une réalisation pertinente, ses sources, des étapes reproductibles, des contrôles qualité et une explication de la décision soutenue. Utilisez des données publiques, autorisées ou synthétiques adaptées au partage.",
+        "Entraînez-vous à expliquer une jointure SQL, une définition d’indicateur, un problème qualité et un compromis. Ajoutez plans d’expérience et incertitude pour le poste marketing ; reprise sur incident et historique des modèles pour l’ingénierie.",
+        "Postulez sur la page de l’employeur et notez date, version du CV et prochaine étape. Pour votre propre cohorte, suivez le nombre d’entretiens reçus divisé par les candidatures envoyées ; les petits effectifs et les différences de correspondance limitent les comparaisons."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "La prochaine vérification"
+    },
+    {
+      "type": "p",
+      "text": "Revérifiez la page employeur avant de postuler et avant de partager cette sélection. Conservez les restrictions géographiques et la définition de rémunération dans tout résumé social. L’article de milieu de semaine pourra transformer les exigences récurrentes de SQL, modélisation et validation en un exercice de portfolio détaillé."
+    },
+    {
+      "type": "h2",
+      "text": "Méthodologie et limites"
+    },
+    {
+      "type": "p",
+      "text": "YNK a examiné les pages publiques des employeurs et leurs flux publics d’annonces le 29 novembre 2026. Neuf identifiants uniques ont été retenus après vérification de la disponibilité de l’annonce ou du formulaire ; les réponses des flux publics ont également été conservées. Sept postes utilisent Greenhouse et deux Lever. La recherche et le choix des employeurs sont ciblés, non aléatoires ; les annonces n’avaient pas nécessairement été publiées cette semaine. Les six groupes sont Credible, PENN, Veeam, Veeva, Airalo et Takealot, dont les deux divisions sont regroupées. Les comptages décrivent uniquement cette sélection. Les indicateurs SQL/Python comptent les mentions explicites, y compris les préférences. Une rémunération chiffrée compte pour un poste, même avec plusieurs fourchettes régionales. La rémunération provient de l’employeur et ne constitue pas une offre garantie. Le parrainage n’est pas précisé, sauf l’exclusion explicite du stage Veeam. Aucune estimation de croissance des recrutements, prévision de réussite ou conclusion causale sur l’emploi n’est formulée."
+    },
+    {
+      "type": "h2",
+      "text": "Sources et date de vérification"
+    },
+    {
+      "type": "p",
+      "text": "Les annonces et ressources officielles ci-dessous ont été consultées le 29 novembre 2026. Les intitulés d’origine et identifiants sont conservés pour retrouver le poste exact."
+    },
+    {
+      "type": "ol",
+      "items": [
+        {
+          "text": "Annonce employeur: Credible · BI Analyst III · 8267115",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Credible · BI Analyst III",
+              "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+            },
+            {
+              "text": " · 8267115"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: PENN Interactive · Business Intelligence Engineer · 6247180004",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "PENN Interactive · Business Intelligence Engineer",
+              "href": "https://job-boards.greenhouse.io/penninteractive/jobs/6247180004"
+            },
+            {
+              "text": " · 6247180004"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: Veeam · Data Analyst · 5028942101",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Veeam · Data Analyst",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5028942101"
+            },
+            {
+              "text": " · 5028942101"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: Veeam · Data & Analytics Engineering Intern - Summer 2027 · 4996533101",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Veeam · Data & Analytics Engineering Intern - Summer 2027",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/4996533101"
+            },
+            {
+              "text": " · 4996533101"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: Veeam · Analytics Engineer, Data Management · 5015280101",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Veeam · Analytics Engineer, Data Management",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+            },
+            {
+              "text": " · 5015280101"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: Veeva Systems · Analytics Engineer - OpenData EMEA (Remote) · a04eda9e-a675-4af8-a4ff-ffc177f99876",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Veeva Systems · Analytics Engineer - OpenData EMEA (Remote)",
+              "href": "https://jobs.lever.co/veeva/a04eda9e-a675-4af8-a4ff-ffc177f99876"
+            },
+            {
+              "text": " · a04eda9e-a675-4af8-a4ff-ffc177f99876"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: Airalo · Senior Data Analyst, Marketing Measurement · bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Airalo · Senior Data Analyst, Marketing Measurement",
+              "href": "https://jobs.lever.co/airalo/bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d"
+            },
+            {
+              "text": " · bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: Takealot Fulfilment Solutions · Senior Data Analyst · 7742377",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Takealot Fulfilment Solutions · Senior Data Analyst",
+              "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+            },
+            {
+              "text": " · 7742377"
+            }
+          ]
+        },
+        {
+          "text": "Annonce employeur: Takealot.com · Analytics Engineer · 8416519",
+          "runs": [
+            {
+              "text": "Annonce employeur: "
+            },
+            {
+              "text": "Takealot.com · Analytics Engineer",
+              "href": "https://job-boards.greenhouse.io/takealotcom/jobs/8416519"
+            },
+            {
+              "text": " · 8416519"
+            }
+          ]
+        },
+        {
+          "text": "Ressource officielle de formation: PostgreSQL Global Development Group · Tutoriel PostgreSQL",
+          "runs": [
+            {
+              "text": "Ressource officielle de formation: "
+            },
+            {
+              "text": "PostgreSQL Global Development Group · Tutoriel PostgreSQL",
+              "href": "https://www.postgresql.org/docs/current/tutorial.html"
+            }
+          ]
+        },
+        {
+          "text": "Ressource officielle de formation: Python Software Foundation · Tutoriel Python",
+          "runs": [
+            {
+              "text": "Ressource officielle de formation: "
+            },
+            {
+              "text": "Python Software Foundation · Tutoriel Python",
+              "href": "https://docs.python.org/3/tutorial/"
+            }
+          ]
+        },
+        {
+          "text": "Ressource officielle de formation: Microsoft Learn · Microsoft Learn : Power BI",
+          "runs": [
+            {
+              "text": "Ressource officielle de formation: "
+            },
+            {
+              "text": "Microsoft Learn · Microsoft Learn : Power BI",
+              "href": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+            }
+          ]
+        },
+        {
+          "text": "Ressource officielle de formation: Tableau / Salesforce · Vidéos de formation Tableau",
+          "runs": [
+            {
+              "text": "Ressource officielle de formation: "
+            },
+            {
+              "text": "Tableau / Salesforce · Vidéos de formation Tableau",
+              "href": "https://www.tableau.com/learn/training"
+            }
+          ]
+        },
+        {
+          "text": "Ressource officielle de formation: Google Cloud · Guide du bac à sable BigQuery",
+          "runs": [
+            {
+              "text": "Ressource officielle de formation: "
+            },
+            {
+              "text": "Google Cloud · Guide du bac à sable BigQuery",
+              "href": "https://cloud.google.com/bigquery/docs/quickstarts/quickstart-web-ui"
+            }
+          ]
+        },
+        {
+          "text": "Microsoft Learn FAQ · training cost",
+          "runs": [
+            {
+              "text": "Microsoft Learn FAQ · training cost",
+              "href": "https://learn.microsoft.com/en-us/training/support/faq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "YNK Tech Intelligence · Talent Opportunity Radar · Édition du 30 novembre 2026"
+    }
+  ]
+}

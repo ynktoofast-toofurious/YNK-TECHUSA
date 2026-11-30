@@ -1,0 +1,1087 @@
+{
+  "title": "Data and BI Hiring Radar: 9 Opportunities and How to Prepare",
+  "summary": "Nine employer-listed opportunities across the United States, Europe and South Africa, with location rules, disclosed pay and practical resources to strengthen your application.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "YNK TECH INTELLIGENCE · TALENT OPPORTUNITY RADAR"
+    },
+    {
+      "type": "p",
+      "text": "Monday, 30 November 2026"
+    },
+    {
+      "type": "p",
+      "text": "Openings checked 29 November 2026, Central Time. Availability can change before you apply."
+    },
+    {
+      "type": "h2",
+      "text": "Key findings"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "This issue",
+          "Verified selection"
+        ],
+        [
+          "Opportunities",
+          "9, including 1 student internship"
+        ],
+        [
+          "Employer groups",
+          "6; the two Takealot divisions count as one group"
+        ],
+        [
+          "Remote listings",
+          "6, each linked to a stated country or regional location"
+        ],
+        [
+          "Numeric pay disclosures",
+          "5 of 9; salary, total compensation and hourly base pay are kept separate"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "Start with eligibility, then assess the work"
+    },
+    {
+      "type": "p",
+      "text": "A role can match your technical skills and still be unavailable from your location. Begin with the permitted work country, office expectations and work authorization. Then compare the actual responsibilities with evidence you can show."
+    },
+    {
+      "type": "p",
+      "text": "This issue groups four U.S. opportunities, three European opportunities and two Cape Town opportunities. The selection includes an undergraduate internship and experienced individual-contributor or leadership work. It is a curated application shortlist, not a ranking of employers or a measure of the whole hiring market."
+    },
+    {
+      "type": "h2",
+      "text": "What the nine postings have in common"
+    },
+    {
+      "type": "p",
+      "text": "SQL and Python appear in all nine descriptions when required, preferred and advantageous mentions are counted together. Their importance varies: the internship lists them as preferred knowledge, while experienced engineering roles set stronger expectations. A keyword mention does not mean the same proficiency is required everywhere."
+    },
+    {
+      "type": "p",
+      "text": "The practical connection is between technical execution and a business decision. The selected roles span revenue reporting, operational KPIs, marketing measurement, healthcare reference data and logistics. Use a relevant work example to explain what you built, how you checked it and what decision it supports."
+    },
+    {
+      "type": "h3",
+      "text": "A snapshot of this curated selection"
+    },
+    {
+      "type": "img",
+      "src": "images/ynk-20261130-tywrwe-68de06ad0dcb.png",
+      "alt": "Horizontal bars: SQL 9 of 9; Python 9 of 9; remote listings with stated location 6 of 9; numeric pay disclosed 5 of 9.",
+      "caption": "Chart: YNK Tech. Counts from nine employer postings checked on 29 November. Skill mentions include required and preferred wording; categories overlap. These are sample counts, not labor-market shares."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Measure",
+          "Postings, out of 9"
+        ],
+        [
+          "SQL mentioned",
+          "9/9"
+        ],
+        [
+          "Python mentioned",
+          "9/9"
+        ],
+        [
+          "Country-linked remote",
+          "6/9"
+        ],
+        [
+          "Numeric pay disclosed",
+          "5/9"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "United States"
+    },
+    {
+      "type": "p",
+      "text": "The remote U.S. listings are not advertised as worldwide roles. PENN’s title/location says remote, while both remote and hybrid tags appear; confirm the expected arrangement."
+    },
+    {
+      "type": "h3",
+      "text": "1. Credible: BI Analyst III"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Remote, United States",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Remote, United States"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: Not disclosed",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " Not disclosed"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: 3+ years in an analytical role; quantitative degree. SQL, dashboards and experimentation support business decisions.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " 3+ years in an analytical role; quantitative degree. SQL, dashboards and experimentation support business decisions."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Show a funnel analysis with documented metrics and a clear business recommendation.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Show a funnel analysis with documented metrics and a clear business recommendation."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: 8267115",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+        },
+        {
+          "text": " · Posting ID: 8267115"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "2. PENN Interactive: Business Intelligence Engineer"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Remote, United States; confirm hybrid tags",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Remote, United States; confirm hybrid tags"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: USD 80,000–115,000 salary range",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " USD 80,000–115,000 salary range"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: 3+ years in modeling or analytics; related degree. SQL and Tableau turn warehouse data into reliable operational KPIs.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " 3+ years in modeling or analytics; related degree. SQL and Tableau turn warehouse data into reliable operational KPIs."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Bring a KPI dashboard and explain its grain, joins, definitions and quality checks.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Bring a KPI dashboard and explain its grain, joins, definitions and quality checks."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: 6247180004",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://job-boards.greenhouse.io/penninteractive/jobs/6247180004"
+        },
+        {
+          "text": " · Posting ID: 6247180004"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "3. Veeam: Data Analyst"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Remote; U.S. primary residence required",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Remote; U.S. primary residence required"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: TTC varies by U.S. zone; Texas: USD 114,300–190,400",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " TTC varies by U.S. zone; Texas: USD 114,300–190,400"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: 3+ years in analytics, BI or reporting; related degree. SQL and Python reporting apps support corporate and recurring-revenue metrics.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " 3+ years in analytics, BI or reporting; related degree. SQL and Python reporting apps support corporate and recurring-revenue metrics."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Show a tested reporting app, its metric definitions and how you reconcile output to source data.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Show a tested reporting app, its metric definitions and how you reconcile output to source data."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: 5028942101",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5028942101"
+        },
+        {
+          "text": " · Posting ID: 5028942101"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "4. Veeam: Data & Analytics Engineering Intern - Summer 2027"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Hybrid, Alpharetta, Georgia; 2–3 office days/week",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Hybrid, Alpharetta, Georgia; 2–3 office days/week"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: USD 20–25/hour base pay",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " USD 20–25/hour base pay"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: Eligible undergraduate juniors/seniors in a relevant degree; June–August 2027. Student pipeline experience; SQL, Python or Spark are preferred. U.S. work authorization required; no visa sponsorship.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " Eligible undergraduate juniors/seniors in a relevant degree; June–August 2027. Student pipeline experience; SQL, Python or Spark are preferred. U.S. work authorization required; no visa sponsorship."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Show a small reproducible pipeline with validation tests and a readable Git history.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Show a small reproducible pipeline with validation tests and a readable Git history."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: 4996533101",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/4996533101"
+        },
+        {
+          "text": " · Posting ID: 4996533101"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Europe"
+    },
+    {
+      "type": "p",
+      "text": "Veeam explicitly limits its remote role to Romania. Veeva’s posting is tied to Lisbon/Portugal; confirm any other country with its recruiter. Airalo identifies the UK, Spain and Germany. A sponsorship question in a form does not establish that sponsorship is offered."
+    },
+    {
+      "type": "h3",
+      "text": "5. Veeam: Analytics Engineer, Data Management"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Remote from Romania; Bucharest listing",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Remote from Romania; Bucharest listing"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: Not disclosed",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " Not disclosed"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: 3+ years in analytics, data or BI engineering. Advanced SQL, Python and production pipelines; Azure and Databricks feature in the stack.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " 3+ years in analytics, data or BI engineering. Advanced SQL, Python and production pipelines; Azure and Databricks feature in the stack."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Demonstrate a dimensional model, history handling, reconciliation and recovery after a failed run.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Demonstrate a dimensional model, history handling, reconciliation and recovery after a failed run."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: 5015280101",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+        },
+        {
+          "text": " · Posting ID: 5015280101"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "6. Veeva Systems: Analytics Engineer - OpenData EMEA (Remote)"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Remote; Lisbon, Portugal posting",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Remote; Lisbon, Portugal posting"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: EUR 50,000–85,000 total compensation; period not specified",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " EUR 50,000–85,000 total compensation; period not specified"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: 4+ years using SQL and 4+ years in Python analytics engineering. SQL, Python and crawler reliability support healthcare reference data.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " 4+ years using SQL and 4+ years in Python analytics engineering. SQL, Python and crawler reliability support healthcare reference data."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Bring a lawful public-data ingestion example with quality checks and provenance; prepare for a practical case.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Bring a lawful public-data ingestion example with quality checks and provenance; prepare for a practical case."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: a04eda9e-a675-4af8-a4ff-ffc177f99876",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://jobs.lever.co/veeva/a04eda9e-a675-4af8-a4ff-ffc177f99876/apply"
+        },
+        {
+          "text": " · Posting ID: a04eda9e-a675-4af8-a4ff-ffc177f99876"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "7. Airalo: Senior Data Analyst, Marketing Measurement"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Remote: UK, Spain or Germany",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Remote: UK, Spain or Germany"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: Annual: UK GBP 64,000–96,000; Spain EUR 62,000–93,000; Germany EUR 68,000–102,000",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " Annual: UK GBP 64,000–96,000; Spain EUR 62,000–93,000; Germany EUR 68,000–102,000"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: 3+ years in marketing measurement; causal inference and experiment design. Measurement expertise combines SQL/Python with experiments and attribution.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " 3+ years in marketing measurement; causal inference and experiment design. Measurement expertise combines SQL/Python with experiments and attribution."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Explain a test design, its uncertainty and how results would change a budget decision.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Explain a test design, its uncertainty and how results would change a budget decision."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://jobs.lever.co/airalo/bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d/apply"
+        },
+        {
+          "text": " · Posting ID: bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "South Africa"
+    },
+    {
+      "type": "p",
+      "text": "Both roles are tied to Cape Town. Neither reviewed description specifies a remote arrangement, and neither establishes a visa-sponsorship policy. These South African postings do not establish eligibility for a candidate based in the DRC."
+    },
+    {
+      "type": "h3",
+      "text": "8. Takealot Fulfilment Solutions: Senior Data Analyst"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Cape Town, South Africa; work model not specified",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Cape Town, South Africa; work model not specified"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: Not disclosed",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " Not disclosed"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: Related degree/diploma + 3 years, or relevant higher certificate + 6 years. SQL, Python, cloud data and reporting support logistics decisions. Relocation, if needed, is at the candidate’s expense.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " Related degree/diploma + 3 years, or relevant higher certificate + 6 years. SQL, Python, cloud data and reporting support logistics decisions. Relocation, if needed, is at the candidate’s expense."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Show an order-fulfilment dashboard with exception logic and tested data transformations.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Show an order-fulfilment dashboard with exception logic and tested data transformations."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: 7742377",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+        },
+        {
+          "text": " · Posting ID: 7742377"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "9. Takealot.com: Analytics Engineer"
+    },
+    {
+      "type": "p",
+      "text": "Location and work setup: Cape Town, South Africa; work model not specified",
+      "runs": [
+        {
+          "text": "Location and work setup:",
+          "bold": true
+        },
+        {
+          "text": " Cape Town, South Africa; work model not specified"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Employer-disclosed pay: No numeric range disclosed",
+      "runs": [
+        {
+          "text": "Employer-disclosed pay:",
+          "bold": true
+        },
+        {
+          "text": " No numeric range disclosed"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Experience / eligibility: 5–7 years related experience; 4+ years SQL; degree/equivalent route also specified. Warehouse engineering and team leadership; the detailed experience thresholds make this an experienced-candidate role.",
+      "runs": [
+        {
+          "text": "Experience / eligibility:",
+          "bold": true
+        },
+        {
+          "text": " 5–7 years related experience; 4+ years SQL; degree/equivalent route also specified. Warehouse engineering and team leadership; the detailed experience thresholds make this an experienced-candidate role."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Prepare your evidence: Show a tested warehouse model, query tuning and an example of guiding a technical team.",
+      "runs": [
+        {
+          "text": "Prepare your evidence:",
+          "bold": true
+        },
+        {
+          "text": " Show a tested warehouse model, query tuning and an example of guiding a technical team."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "View role and apply · Posting ID: 8416519",
+      "runs": [
+        {
+          "text": "View role and apply",
+          "href": "https://job-boards.greenhouse.io/takealotcom/jobs/8416519"
+        },
+        {
+          "text": " · Posting ID: 8416519"
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Read the compensation definition before comparing numbers"
+    },
+    {
+      "type": "p",
+      "text": "Veeam’s U.S. Data Analyst ranges describe total target compensation, including base pay and a performance bonus, rather than base salary alone. The employer’s geographic bands are shown below. Its internship uses hourly base pay. Veeva gives total compensation, without an explicit pay period in the reviewed text. Airalo supplies annual country-specific salary bands. No currency conversion or cross-country purchasing-power comparison is made."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Veeam U.S. band",
+          "Covered locations in the posting",
+          "TTC, USD"
+        ],
+        [
+          "Zone 1",
+          "San Francisco Bay Area; New York City boroughs",
+          "137,160–228,480"
+        ],
+        [
+          "Zone 2",
+          "Washington; California outside the San Francisco Bay Area",
+          "125,730–209,440"
+        ],
+        [
+          "Zone 3",
+          "Texas, Illinois, North Carolina, Colorado, Massachusetts, Pennsylvania, Virginia, Oregon, Nevada, Hawaii and New York outside NYC; Georgia/Ohio/Arizona provision applies to sales roles",
+          "114,300–190,400"
+        ],
+        [
+          "Zone 4",
+          "All other U.S. locations",
+          "99,441–165,648"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "Resources matched to the work"
+    },
+    {
+      "type": "p",
+      "text": "Choose a resource that closes a specific gap in a target posting. Build a small piece of evidence as you learn. The exercises below are YNK suggestions, not employer-issued assessments or guarantees of an interview."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Official resource",
+          "Access / cost",
+          "What to produce"
+        ],
+        [
+          "PostgreSQL tutorial",
+          "Free documentation; local software setup needed for practice",
+          "SQL joins, aggregations and window queries with an explanation of the data grain."
+        ],
+        [
+          "Python tutorial",
+          "Free documentation; assumes basic programming knowledge",
+          "A repeatable cleaning script with tests for missing values and duplicate keys."
+        ],
+        [
+          "Microsoft Learn: Power BI",
+          "Self-paced training is free; exams and other products are separate",
+          "A model and KPI report with a metric dictionary and reconciliation notes."
+        ],
+        [
+          "Tableau training videos",
+          "Listed videos are free; software access is separate",
+          "An operational dashboard showing a decision, an exception and a drill-down."
+        ],
+        [
+          "BigQuery sandbox guide",
+          "Limited no-cost sandbox; Google account and project required",
+          "Query a public dataset and document the transformations, limits and source."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "h2",
+      "text": "A focused application plan"
+    },
+    {
+      "type": "ol",
+      "items": [
+        "Select two or three roles whose country, experience and work-authorization conditions you can meet. Keep the official links and posting IDs in your tracker. None of the reviewed descriptions provides an explicit closing date; that does not imply unlimited availability.",
+        "Match your résumé to the actual work. Describe the tool, the business problem, your contribution and a result you can substantiate. Keep learning projects clearly labeled as demonstrations; do not invent savings, users or production experience.",
+        "Attach one relevant portfolio example with source notes, reproducible steps, quality checks and a short explanation of the decision it supports. Use public, licensed or synthetic data appropriate to share.",
+        "Practice explaining a SQL join, a metric definition, a data-quality failure and a trade-off. For the marketing role, add experimental design and uncertainty. For engineering roles, explain pipeline failure recovery and model history.",
+        "Apply through the employer’s page and record the date, résumé version and next step. Track interviews received divided by applications submitted for your own selected cohort; small samples and changing role fit limit comparisons."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What to watch next"
+    },
+    {
+      "type": "p",
+      "text": "Recheck the employer page before submitting and before sharing this list. Keep the posted country rules and pay basis attached to any social summary. The midweek companion can turn the recurring SQL, modeling and validation requirements into a worked portfolio exercise."
+    },
+    {
+      "type": "h2",
+      "text": "Methodology and limitations"
+    },
+    {
+      "type": "p",
+      "text": "YNK reviewed public employer job pages and their public posting feeds on 29 November 2026. Nine unique role IDs were retained after checking that the employer posting or application page was available; public posting-feed responses were also retained for verification. Seven roles use Greenhouse and two use Lever. Search and employer selection were purposive, not random, and listings were not required to have been newly posted this week. Six employer groups means Credible, PENN, Veeam, Veeva, Airalo and Takealot; the two Takealot divisions are grouped. Counts describe the selection only. SQL/Python flags record explicit mentions, including preferred wording. Numeric disclosure counts a role once even when it has several regional bands. Compensation is employer-reported, not a guaranteed offer. Sponsorship is unstated except for the Veeam internship’s explicit exclusion. No hiring-growth estimate, application-success forecast or causal employment claim is made."
+    },
+    {
+      "type": "h2",
+      "text": "Sources and verification date"
+    },
+    {
+      "type": "p",
+      "text": "Employer postings and official learning resources below were accessed on 29 November 2026. Original role titles and IDs are retained so readers can find the exact vacancy."
+    },
+    {
+      "type": "ol",
+      "items": [
+        {
+          "text": "Employer posting: Credible · BI Analyst III · 8267115",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Credible · BI Analyst III",
+              "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+            },
+            {
+              "text": " · 8267115"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: PENN Interactive · Business Intelligence Engineer · 6247180004",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "PENN Interactive · Business Intelligence Engineer",
+              "href": "https://job-boards.greenhouse.io/penninteractive/jobs/6247180004"
+            },
+            {
+              "text": " · 6247180004"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: Veeam · Data Analyst · 5028942101",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Veeam · Data Analyst",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5028942101"
+            },
+            {
+              "text": " · 5028942101"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: Veeam · Data & Analytics Engineering Intern - Summer 2027 · 4996533101",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Veeam · Data & Analytics Engineering Intern - Summer 2027",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/4996533101"
+            },
+            {
+              "text": " · 4996533101"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: Veeam · Analytics Engineer, Data Management · 5015280101",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Veeam · Analytics Engineer, Data Management",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+            },
+            {
+              "text": " · 5015280101"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: Veeva Systems · Analytics Engineer - OpenData EMEA (Remote) · a04eda9e-a675-4af8-a4ff-ffc177f99876",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Veeva Systems · Analytics Engineer - OpenData EMEA (Remote)",
+              "href": "https://jobs.lever.co/veeva/a04eda9e-a675-4af8-a4ff-ffc177f99876"
+            },
+            {
+              "text": " · a04eda9e-a675-4af8-a4ff-ffc177f99876"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: Airalo · Senior Data Analyst, Marketing Measurement · bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Airalo · Senior Data Analyst, Marketing Measurement",
+              "href": "https://jobs.lever.co/airalo/bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d"
+            },
+            {
+              "text": " · bfe914e7-7cd2-4dc5-93db-493e8d9f5d7d"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: Takealot Fulfilment Solutions · Senior Data Analyst · 7742377",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Takealot Fulfilment Solutions · Senior Data Analyst",
+              "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+            },
+            {
+              "text": " · 7742377"
+            }
+          ]
+        },
+        {
+          "text": "Employer posting: Takealot.com · Analytics Engineer · 8416519",
+          "runs": [
+            {
+              "text": "Employer posting: "
+            },
+            {
+              "text": "Takealot.com · Analytics Engineer",
+              "href": "https://job-boards.greenhouse.io/takealotcom/jobs/8416519"
+            },
+            {
+              "text": " · 8416519"
+            }
+          ]
+        },
+        {
+          "text": "Official learning resource: PostgreSQL Global Development Group · PostgreSQL tutorial",
+          "runs": [
+            {
+              "text": "Official learning resource: "
+            },
+            {
+              "text": "PostgreSQL Global Development Group · PostgreSQL tutorial",
+              "href": "https://www.postgresql.org/docs/current/tutorial.html"
+            }
+          ]
+        },
+        {
+          "text": "Official learning resource: Python Software Foundation · Python tutorial",
+          "runs": [
+            {
+              "text": "Official learning resource: "
+            },
+            {
+              "text": "Python Software Foundation · Python tutorial",
+              "href": "https://docs.python.org/3/tutorial/"
+            }
+          ]
+        },
+        {
+          "text": "Official learning resource: Microsoft Learn · Microsoft Learn: Power BI",
+          "runs": [
+            {
+              "text": "Official learning resource: "
+            },
+            {
+              "text": "Microsoft Learn · Microsoft Learn: Power BI",
+              "href": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+            }
+          ]
+        },
+        {
+          "text": "Official learning resource: Tableau / Salesforce · Tableau training videos",
+          "runs": [
+            {
+              "text": "Official learning resource: "
+            },
+            {
+              "text": "Tableau / Salesforce · Tableau training videos",
+              "href": "https://www.tableau.com/learn/training"
+            }
+          ]
+        },
+        {
+          "text": "Official learning resource: Google Cloud · BigQuery sandbox guide",
+          "runs": [
+            {
+              "text": "Official learning resource: "
+            },
+            {
+              "text": "Google Cloud · BigQuery sandbox guide",
+              "href": "https://cloud.google.com/bigquery/docs/quickstarts/quickstart-web-ui"
+            }
+          ]
+        },
+        {
+          "text": "Microsoft Learn FAQ · training cost",
+          "runs": [
+            {
+              "text": "Microsoft Learn FAQ · training cost",
+              "href": "https://learn.microsoft.com/en-us/training/support/faq"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "YNK Tech Intelligence · Talent Opportunity Radar · Issue 30 November 2026"
+    }
+  ]
+}
