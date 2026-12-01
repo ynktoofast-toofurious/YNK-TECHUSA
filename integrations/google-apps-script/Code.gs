@@ -22,10 +22,10 @@ const CONFIG = {
   repo: 'YNK-TECHUSA',
   baseBranch: 'main',
   contentRoot: 'ynk-react/public/intelligence',
-  // Private IDs live in Private.gs (not committed).
-  get queueSheetId() { return PRIVATE.queueSheetId },
+  // Private IDs live in Private.gs (not committed); Recovery.gs can override them from Script Properties.
+  get queueSheetId() { return override_('QUEUE_SHEET_ID') || PRIVATE.queueSheetId },
   queueTab: 'Editorial_Queue',
-  get registrySheetId() { return PRIVATE.registrySheetId },
+  get registrySheetId() { return override_('REGISTRY_SHEET_ID') || PRIVATE.registrySheetId },
   assetsTab: 'Image_Assets',
   articleImagesTab: 'Article_Images',
   maxImageBytes: 1.5 * 1024 * 1024,

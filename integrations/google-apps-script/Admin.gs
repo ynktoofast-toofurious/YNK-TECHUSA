@@ -13,11 +13,11 @@
 const ADMIN = {
   requestsTab: 'Access_Requests',
   topicsTab: 'Topic_Requests',
-  get driveRootIds() { return PRIVATE.driveRootIds },
+  get driveRootIds() { return override_('DRIVE_ROOT_IDS') ? override_('DRIVE_ROOT_IDS').split(/[\s,]+/).filter(Boolean) : PRIVATE.driveRootIds },
   codeDays: 7,
   siteUrl: 'https://ynk-techusa.com',
   notifyEmail: 'yannicknkongolo7@gmail.com',
-  get opsSheetId() { return PRIVATE.opsSheetId },
+  get opsSheetId() { return override_('OPS_SHEET_ID') || PRIVATE.opsSheetId },
   opsTabs: [['Opportunity_Registry', 'Opportunities'], ['Research_Backlog', 'Research backlog'], ['Prototype_Tasks', 'Prototype tasks'], ['Review_Log', 'Review log']],
   industries: ['Healthcare', 'Finance', 'Education', 'Technology', 'Government', 'Retail', 'Data Engineering'],
 }
@@ -174,8 +174,14 @@ function setupAdmin() {
 
 function adminLoad() {
   assertAdmin_()
+  let ss
+  try {
+    ss = SpreadsheetApp.openById(CONFIG.queueSheetId)
+  } catch (e) {
+    // The Editorial Queue was deleted or is unreachable: offer to rebuild it instead of failing.
+    return { user: Session.getActiveUser().getEmail(), setup: recoveryStatus_(), setupError: String(e.message || e) }
+  }
   try { ensureAutoTrigger_() } catch (e) { console.warn(`Auto-publish trigger: ${e.message || e}`) }
-  const ss = SpreadsheetApp.openById(CONFIG.queueSheetId)
   return {
     user: Session.getActiveUser().getEmail(),
     sheetUrl: ss.getUrl(),

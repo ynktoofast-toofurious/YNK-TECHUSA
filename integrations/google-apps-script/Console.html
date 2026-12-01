@@ -219,6 +219,7 @@
     }, 15000);
     call('adminLoad').then(function (data) {
       clearTimeout(slow);
+      if (data.setup) { setupView(data); return; }
       state.data = data;
       render();
       scan(force);
@@ -242,6 +243,44 @@
 
   function replaceItem(kind, item) {
     state.data[kind] = state.data[kind].map(function (x) { return x.id === item.id ? item : x; });
+  }
+
+  /* ---------- Recovery: the Editorial Queue spreadsheet is missing ---------- */
+  function setupView(data) {
+    var s = data.setup;
+    var line = function (ok, label) {
+      return h('li', {}, [h('span', { class: 'badge' + (ok ? ' done' : ' err'), text: ok ? 'OK' : 'Missing' }), ' ' + label]);
+    };
+    var go = h('button', { class: 'btn primary big', type: 'button', text: 'Rebuild what is missing' });
+    var result = h('div');
+    go.addEventListener('click', function () {
+      call('adminRecover', [], go, 'Rebuilding... (about a minute)').then(function (res) {
+        set(result, [h('div', { class: 'note' }, [h('strong', { text: 'Done. ' }),
+          h('ul', {}, res.done.map(function (d) { return h('li', { text: d }); }))]),
+          h('button', { class: 'btn', type: 'button', text: 'Open Staging', onclick: function () { load(true); } })]);
+        go.disabled = true;
+      });
+    });
+    set(main, [
+      h('div', { class: 'note err', text: 'Staging cannot open its Editorial Queue spreadsheet. It was probably deleted with the Google Drive content. (' + data.setupError + ')' }),
+      h('div', { class: 'card' }, [h('div', { class: 'grow' }, [
+        h('h3', { text: 'Restore first if you can' }),
+        h('p', { class: 'meta', text: 'If the original spreadsheet is still in Google Drive Trash, restore it there and click Refresh: it keeps every access request, booking, ticket and question. Rebuild only if it is gone.' }),
+        h('a', { class: 'btn', href: 'https://drive.google.com/drive/trash', target: '_blank', rel: 'noopener', text: 'Open Drive Trash' })
+      ])]),
+      h('div', { class: 'card' }, [h('div', { class: 'grow' }, [
+        h('h3', { text: 'Rebuild' }),
+        h('ul', { class: 'meta' }, [
+          line(s.queue, 'Editorial Queue (refilled with every article live on ynk-techusa.com, marked published, nothing republished)'),
+          line(s.registry, 'Image registry'),
+          line(s.ops, 'Operations registry'),
+          line(s.drive, s.drive ? 'Watched Google Drive folder' : 'Watched Google Drive folder (will switch to "' + s.restoredFolderName + '"' + (s.restoredFolder ? ')' : ', not found yet)'))
+        ]),
+        h('p', { class: 'meta', text: 'New spreadsheets are created in your My Drive. Old access requests, bookings, idea tickets and questions cannot be rebuilt; their notification emails are in your inbox. New requests are recorded normally from now on.' }),
+        go,
+        result
+      ])])
+    ]);
   }
 
   /* ---------- Lists ---------- */
