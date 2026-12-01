@@ -4,6 +4,7 @@ import vaultCopy from './vaultCopy'
 import communityCopy from './communityCopy'
 import aboutCopy from './aboutCopy'
 import bookCopy from './bookCopy'
+import solutionsCopy from './solutionsCopy'
 
 const translations = {
   en: {
@@ -13,6 +14,7 @@ const translations = {
     ...communityCopy.en,
     ...aboutCopy.en,
     ...bookCopy.en,
+    ...solutionsCopy.en,
     // Disclaimer banner
     disclaimer: {
       text: 'This website is currently under development. Some features and service samples may not be available yet.',
@@ -462,6 +464,7 @@ const translations = {
     ...communityCopy.fr,
     ...aboutCopy.fr,
     ...bookCopy.fr,
+    ...solutionsCopy.fr,
     disclaimer: {
       text: 'Ce site est actuellement en cours de développement. Certaines fonctionnalités et exemples de services ne sont pas encore disponibles.',
       dismiss: 'Compris',
@@ -862,6 +865,7 @@ const translations = {
     ...communityCopy.es,
     ...aboutCopy.es,
     ...bookCopy.es,
+    ...solutionsCopy.es,
     disclaimer: {
       text: 'Este sitio web está actualmente en desarrollo. Algunas funciones y muestras de servicios pueden no estar disponibles todavía.',
       dismiss: 'Entendido',

@@ -3,13 +3,15 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { ArrowRight } from '../components/Icons'
 import LatestCard from '../components/LatestCard'
-import { LATEST, LATEST_TYPES, markLatestSeen, tagLabel } from '../content/latest'
+import { CLASSIFICATIONS, LATEST, LATEST_TYPES, markLatestSeen, tagLabel } from '../content/latest'
 import useReveal from '../hooks/useReveal'
+import '../components/solutions.css'
 
 export default function Latest() {
   const { t, language } = useLanguage()
   const [searchParams] = useSearchParams()
   const [filter, setFilter] = useState(() => (LATEST_TYPES.includes(searchParams.get('type')) ? searchParams.get('type') : 'all'))
+  const [approach, setApproach] = useState(() => (CLASSIFICATIONS.includes(searchParams.get('approach')) ? searchParams.get('approach') : 'all'))
   const [query, setQuery] = useState(() => searchParams.get('q') || '')
   const qParam = searchParams.get('q') || ''
   const [lastParam, setLastParam] = useState(qParam)
@@ -24,19 +26,23 @@ export default function Latest() {
     const q = query.trim().toLowerCase()
     return LATEST.filter((item) => {
       if (filter !== 'all' && item.type !== filter) return false
+      if (approach !== 'all' && !(item.classification || []).includes(approach)) return false
       if (!q) return true
       const haystack = [item.title[language], item.summary[language], item.title.en, ...item.tags.map((tag) => tagLabel(tag, language))].join(' ').toLowerCase()
       return haystack.includes(q)
     })
-  }, [filter, query, language])
+  }, [filter, approach, query, language])
 
   const counts = useMemo(() => {
     const c = { all: LATEST.length }
     LATEST_TYPES.forEach((type) => { c[type] = LATEST.filter((i) => i.type === type).length })
     return c
   }, [])
+  const approaches = useMemo(() => CLASSIFICATIONS
+    .map((key) => [key, LATEST.filter((i) => (i.classification || []).includes(key)).length])
+    .filter(([, n]) => n > 0), [])
 
-  const revealRef = useReveal([filter, query, language])
+  const revealRef = useReveal([filter, approach, query, language])
   const [featured, ...rest] = items
 
   return (
@@ -81,6 +87,23 @@ export default function Latest() {
               />
             </label>
           </div>
+          {approaches.length > 0 && (
+            <div className="lt-filters lt-filters--classes hx-in" style={{ '--d': 4 }} role="tablist" aria-label={t('classUi.label')}>
+              {[['all', LATEST.length], ...approaches].map(([key, n]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={approach === key}
+                  className={`lt-filter${approach === key ? ' active' : ''}`}
+                  onClick={() => setApproach(key)}
+                >
+                  {key === 'all' ? t('classUi.all') : t(`classUi.classes.${key}`)}
+                  {key !== 'all' && <span className="lt-count">{n}</span>}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

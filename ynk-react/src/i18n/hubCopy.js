@@ -35,7 +35,7 @@ const hubCopy = {
       empty: 'Nothing matches "{q}" yet. Try another word.',
       viewAll: 'See everything in The Latest',
       hint: 'opens search anywhere',
-      kinds: { analysis: 'Analysis', study: 'Study', release: 'Release', engineering: 'Engineering', dataset: 'Dataset', prototype: 'Prototype', article: 'Article', page: 'Page' },
+      kinds: { analysis: 'Analysis', study: 'Study', release: 'Release', engineering: 'Engineering', dataset: 'Dataset', prototype: 'Prototype', article: 'Article', solution: 'YNK Solution', page: 'Page' },
     },
     home: {
       eyebrow: 'YNK Tech USA · Intelligence for the Curious',
@@ -115,7 +115,7 @@ const hubCopy = {
       tagline: 'Beyond Information. Into Intelligence.',
       about: 'An independent intelligence platform and technology studio, decoding the forces shaping technology, business, and the economy.',
       explore: 'Explore',
-      solutions: 'Solutions',
+      solutions: 'Services',
       connect: 'Connect',
       links: {
         desk: 'Intelligence Desk',
@@ -125,6 +125,7 @@ const hubCopy = {
         data: 'Data Library',
         lab: 'Scenario Lab',
         engineering: 'Engineering Lab',
+        ynkSolutions: 'YNK Solutions',
         community: 'Community',
         about: 'About & Mission',
         it: 'IT Services',
@@ -187,7 +188,7 @@ const hubCopy = {
       empty: 'Aucun résultat pour « {q} » pour l’instant. Essayez un autre mot.',
       viewAll: 'Tout voir dans les Nouveautés',
       hint: 'ouvre la recherche partout',
-      kinds: { analysis: 'Analyse', study: 'Étude', release: 'Lancement', engineering: 'Ingénierie', dataset: 'Données', prototype: 'Prototype', article: 'Article', page: 'Page' },
+      kinds: { analysis: 'Analyse', study: 'Étude', release: 'Lancement', engineering: 'Ingénierie', dataset: 'Données', prototype: 'Prototype', article: 'Article', solution: 'Solution YNK', page: 'Page' },
     },
     home: {
       eyebrow: 'YNK Tech USA · L’intelligence pour les curieux',
@@ -267,7 +268,7 @@ const hubCopy = {
       tagline: 'Au-delà de l’information. Vers l’intelligence.',
       about: 'Une plateforme d’intelligence indépendante et un studio technologique, qui décode les forces qui façonnent la technologie, les affaires et l’économie.',
       explore: 'Explorer',
-      solutions: 'Solutions',
+      solutions: 'Services',
       connect: 'Contact',
       links: {
         desk: 'Bureau de l’Intelligence',
@@ -277,6 +278,7 @@ const hubCopy = {
         data: 'Bibliothèque de données',
         lab: 'Labo de scénarios',
         engineering: 'Labo d’ingénierie',
+        ynkSolutions: 'Solutions YNK',
         community: 'Communauté',
         about: 'À propos et mission',
         it: 'Services IT',
@@ -339,7 +341,7 @@ const hubCopy = {
       empty: 'Todavía no hay resultados para «{q}». Pruebe otra palabra.',
       viewAll: 'Ver todo en Novedades',
       hint: 'abre la búsqueda en cualquier página',
-      kinds: { analysis: 'Análisis', study: 'Estudio', release: 'Lanzamiento', engineering: 'Ingeniería', dataset: 'Datos', prototype: 'Prototipo', article: 'Artículo', page: 'Página' },
+      kinds: { analysis: 'Análisis', study: 'Estudio', release: 'Lanzamiento', engineering: 'Ingeniería', dataset: 'Datos', prototype: 'Prototipo', article: 'Artículo', solution: 'Solución YNK', page: 'Página' },
     },
     home: {
       eyebrow: 'YNK Tech USA · Inteligencia para los curiosos',
@@ -419,7 +421,7 @@ const hubCopy = {
       tagline: 'Más allá de la información. Hacia la inteligencia.',
       about: 'Una plataforma de inteligencia independiente y un estudio tecnológico, que descifra las fuerzas que moldean la tecnología, los negocios y la economía.',
       explore: 'Explorar',
-      solutions: 'Soluciones',
+      solutions: 'Servicios',
       connect: 'Contacto',
       links: {
         desk: 'Mesa de Inteligencia',
@@ -429,6 +431,7 @@ const hubCopy = {
         data: 'Biblioteca de datos',
         lab: 'Laboratorio de escenarios',
         engineering: 'Laboratorio de ingeniería',
+        ynkSolutions: 'Soluciones YNK',
         community: 'Comunidad',
         about: 'Nosotros y misión',
         it: 'Servicios IT',

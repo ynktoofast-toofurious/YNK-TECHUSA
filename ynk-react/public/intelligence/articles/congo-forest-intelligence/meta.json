@@ -3,6 +3,10 @@
   "slug": "congo-forest-intelligence",
   "status": "published",
   "type": "analysis",
+  "classification": [
+    "diagnostic",
+    "explanatory"
+  ],
   "date": "2026-11-12",
   "tags": [],
   "languages": [

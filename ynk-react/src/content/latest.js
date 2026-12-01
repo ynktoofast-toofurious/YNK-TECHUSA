@@ -63,6 +63,10 @@ export const INTELLIGENCE_ASSETS = intelligence.assets
 export const INTELLIGENCE_DATASETS = intelligence.datasets || {}
 export const INTELLIGENCE_MODELS = intelligence.models || {}
 export const INTELLIGENCE_RELEASES = intelligence.releases || []
+export const INTELLIGENCE_SOLUTIONS = intelligence.solutions || []
+
+// Research approach, independent of the format (type). Order matches the filter row.
+export const CLASSIFICATIONS = ['descriptive', 'explanatory', 'diagnostic', 'impact', 'research', 'forecast', 'career']
 
 // Each weekly release note also appears in The Latest.
 const RELEASE_TAG = { en: 'Engineering Lab', fr: 'Labo d’ingénierie', es: 'Laboratorio de ingeniería' }

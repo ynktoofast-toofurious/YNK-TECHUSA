@@ -3,6 +3,10 @@
   "slug": "america-rural-healthcare-investment",
   "status": "published",
   "type": "analysis",
+  "classification": [
+    "impact",
+    "diagnostic"
+  ],
   "date": "2026-11-14",
   "tags": [],
   "languages": [

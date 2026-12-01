@@ -28,6 +28,10 @@ they may push directly to `main`. Every push to `main` deploys the live site wit
 - Images must be rights-cleared (credit required) or linked to their source, never copied.
 - Editorial notes for staging (asset IDs, registry links, image guidance, test notes) go inside `<aside class="ynk-internal">...</aside>` or HTML comments. Staging drops them; anything else in the body is published.
 - Clearly label proposals and prototypes as proposals; never present them as announced or deployed.
+- Public research must be complete on its own; do not add proprietary YNK solutions to articles.
+- YNK Solutions: only `ynk-react/public/intelligence/solutions/<id>/preview.json` (title, problem, objective, audience,
+  status, related articles) is ever committed. The full solution (framework, architecture, roadmap, costs, models)
+  stays in the private Drive folder and must never be added to this public repository, its history, or any pull request.
 
 ## Apps Script
 Merged changes under `integrations/google-apps-script/` do not go live by themselves. The owner reviews them and

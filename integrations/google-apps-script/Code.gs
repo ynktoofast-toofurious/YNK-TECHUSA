@@ -91,6 +91,8 @@ const ARTICLE_IMAGE_COLS = {
 const LANGS = [['en', 'docEn'], ['fr', 'docFr'], ['es', 'docEs']]
 const REVIEWS = [['languageReview', 'language_review'], ['sourceReview', 'source_review'], ['imageReview', 'image_rights_review']]
 const TYPES = ['analysis', 'study', 'release', 'engineering']
+// Research approach, set in the EN HTML with <meta name="ynk-classification" content="diagnostic, impact">.
+const CLASSIFICATIONS = ['descriptive', 'explanatory', 'diagnostic', 'impact', 'research', 'forecast', 'career']
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{2,80}$/
 const PASSED_RE = /^(pass|passed|approved|ok|yes|true|complete|completed|done|cleared|verified|reviewed|accepted|confirmed|n\/?a|not applicable)$/i
@@ -231,6 +233,9 @@ function buildArticle_(row, assets, imageLinks, opts) {
   const rawType = str_(row.get('type')).toLowerCase()
   // An explicit <meta name="ynk-type"> in the EN file is the author's choice and wins over the inferred queue type.
   const type = fromHtml.type || (TYPES.indexOf(rawType) >= 0 ? rawType : 'analysis')
+  // Without the HTML tag the field is left out (the validator only warns), except studies, which are research by definition.
+  const classification = (fromHtml.classification && fromHtml.classification.length) ? fromHtml.classification
+    : type === 'study' ? ['research'] : undefined
   const rawDate = row.get('date')
   const parsedDate = rawDate instanceof Date ? rawDate : (str_(rawDate) ? new Date(str_(rawDate)) : new Date())
   const date = Utilities.formatDate(isNaN(parsedDate) ? new Date() : parsedDate, sheetTz_(), 'yyyy-MM-dd')
@@ -259,6 +264,7 @@ function buildArticle_(row, assets, imageLinks, opts) {
     slug,
     status: 'published',
     type,
+    classification,
     date,
     tags,
     languages: LANGS.map(([l]) => l),
@@ -335,6 +341,8 @@ function parseHtml_(html, ctx, fileName) {
   const metaDesc = attr_((html.match(/<meta[^>]+name\s*=\s*["']description["'][^>]*>/i) || [''])[0], 'content')
   const metaKeywords = attr_((html.match(/<meta[^>]+name\s*=\s*["']keywords["'][^>]*>/i) || [''])[0], 'content')
   const metaType = attr_((html.match(/<meta[^>]+name\s*=\s*["']ynk-type["'][^>]*>/i) || [''])[0], 'content').trim().toLowerCase()
+  const metaClass = attr_((html.match(/<meta[^>]+name\s*=\s*["']ynk-classification["'][^>]*>/i) || [''])[0], 'content')
+    .toLowerCase().split(/[\s,]+/).filter((c, i, all) => CLASSIFICATIONS.indexOf(c) >= 0 && all.indexOf(c) === i).slice(0, 3)
   const rich = richBlocks_()
   const bodyMatch = html.match(/<body[^>]*>([\s\S]*)<\/body>/i)
   const src = (bodyMatch ? bodyMatch[1] : html)
@@ -529,7 +537,7 @@ function parseHtml_(html, ctx, fileName) {
   if (summary.length > 600) summary = `${summary.slice(0, 590).replace(/\s+\S*$/, '')}\u2026`
   if (!blocks.length) throw new Error(`"${fileName}" has no readable content.`)
   const keywords = metaKeywords.split(',').map((k) => clean_(k, counter)).filter((k) => k && k.length <= 40)
-  return { title, summary, blocks, _meta: { keywords, type: TYPES.indexOf(metaType) >= 0 ? metaType : '' } }
+  return { title, summary, blocks, _meta: { keywords, type: TYPES.indexOf(metaType) >= 0 ? metaType : '', classification: metaClass } }
 }
 
 function htmlImage_(attrs, ctx, wrapHref) {

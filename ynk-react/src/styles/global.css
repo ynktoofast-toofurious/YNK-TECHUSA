@@ -10556,11 +10556,6 @@ img {
     font-weight: 600;
 }
 
-.ar-body--preview {
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
-    mask-image: linear-gradient(180deg, #000 55%, transparent);
-}
-
 .ar-gate {
     position: relative;
     margin-top: -24px;

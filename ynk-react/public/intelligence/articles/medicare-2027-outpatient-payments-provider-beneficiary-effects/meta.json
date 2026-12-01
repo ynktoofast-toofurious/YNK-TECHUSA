@@ -3,6 +3,10 @@
   "slug": "medicare-2027-outpatient-payments-provider-beneficiary-effects",
   "status": "published",
   "type": "analysis",
+  "classification": [
+    "impact",
+    "explanatory"
+  ],
   "date": "2026-11-22",
   "tags": [],
   "languages": [

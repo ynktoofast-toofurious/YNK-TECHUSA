@@ -1,41 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
-import { INTELLIGENCE, INTELLIGENCE_ASSETS, INTELLIGENCE_DATASETS, formatDate, tagLabel } from '../content/latest'
-import { useFullAccess } from '../utils/fullAccess'
-import RequestAccess from '../components/RequestAccess'
+import { INTELLIGENCE, INTELLIGENCE_ASSETS, INTELLIGENCE_DATASETS, INTELLIGENCE_SOLUTIONS, formatDate, tagLabel } from '../content/latest'
+import SolutionCard from '../components/SolutionCard'
 import { ArrowLeft, ArrowRight } from '../components/Icons'
 import Chart from '../components/viz/Chart'
 import DataTable from '../components/viz/DataTable'
 import { Callout, DatasetCard, Methodology } from '../components/viz/ResearchBlocks'
 import '../components/viz/viz.css'
-
-const blockText = (b) => {
-  if (b.type === 'ul' || b.type === 'ol') return b.items.map((i) => (typeof i === 'string' ? i : i.text)).join(' ')
-  if (b.type === 'table') return b.rows.flat().join(' ')
-  if (b.type === 'img') return b.caption || b.alt || ''
-  if (b.type === 'chart') return `${b.title} ${b.caption || ''}`
-  if (b.type === 'methodology') return [b.text, ...(b.items || [])].join(' ')
-  if (b.type === 'dataset') return ''
-  return b.text || ''
-}
-
-// Readers without full access see about 10 percent of the piece (by text length), never more than 15.
-const PREVIEW_SHARE = 0.1
-const PREVIEW_MAX = 0.15
-
-function previewCount(blocks) {
-  const lens = blocks.map((b) => blockText(b).length)
-  const total = lens.reduce((a, n) => a + n, 0)
-  let shown = 0
-  let count = 0
-  for (const len of lens) {
-    if (count > 0 && (shown >= total * PREVIEW_SHARE || shown + len > total * PREVIEW_MAX)) break
-    shown += len
-    count += 1
-  }
-  return Math.min(count, Math.max(blocks.length - 1, 1))
-}
+import '../components/solutions.css'
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -154,7 +127,6 @@ export default function Article() {
   const { slug } = useParams()
   const { t, language } = useLanguage()
   const meta = INTELLIGENCE.find((a) => a.slug === slug)
-  const access = useFullAccess(slug)
   const [reload, setReload] = useState(0)
   const key = `${slug}:${language}:${reload}`
   const [result, setResult] = useState({ key: null, doc: null, error: false })
@@ -174,10 +146,9 @@ export default function Article() {
   const doc = loading ? null : result.doc
   const title = doc?.title || meta.title[language] || meta.title.en
   const sources = meta.source_references.map(safeHttps).filter(Boolean)
-  const isMember = access.unlocked
-  const visible = doc ? (isMember ? doc.blocks : doc.blocks.slice(0, previewCount(doc.blocks))) : []
-  const gated = doc && !isMember
-  const g = t('accessUi')
+  const solutions = (meta.solutions || []).map((id) => INTELLIGENCE_SOLUTIONS.find((s) => s.solution_id === id)).filter(Boolean)
+  const classes = meta.classification || []
+  const sol = t('solutionsUi')
 
   return (
     <div className="hub ar-page">
@@ -191,6 +162,11 @@ export default function Article() {
         <div className="lt-meta">
           <span className={`lt-type lt-type--${meta.type}`}>{t(`latestUi.types.${meta.type}`)}</span>
           <time dateTime={meta.date}>{formatDate(meta.date, language)}</time>
+          {classes.length > 0 && (
+            <span className="lt-classes" aria-label={t('classUi.label')}>
+              {classes.map((c) => <span key={c} className="lt-class">{t(`classUi.classes.${c}`)}</span>)}
+            </span>
+          )}
         </div>
         <h1 className="ar-title">{title}</h1>
         {meta.tags.length > 0 && (
@@ -209,21 +185,10 @@ export default function Article() {
           </div>
         )}
         {doc && (
-          <div className={`ar-body${gated ? ' ar-body--preview' : ''}`}>
+          <div className="ar-body">
             <p className="ar-summary">{doc.summary}</p>
-            {visible.map((block, i) => <Block key={i} block={block} t={t} language={language} />)}
+            {doc.blocks.map((block, i) => <Block key={i} block={block} t={t} language={language} />)}
           </div>
-        )}
-
-        {access.checking && <p className="ar-status" role="status">{g.checking}</p>}
-        {gated && (
-          <section className="ar-gate" aria-labelledby="ar-gate-title">
-            {access.invalid && <p className="sp-error" role="alert">{g.invalid}</p>}
-            <span className="section-tag">{g.tag}</span>
-            <h2 id="ar-gate-title">{g.title}</h2>
-            <p>{g.text}</p>
-            <RequestAccess item={{ type: meta.type === 'study' ? 'study' : 'article', id: meta.slug, title, path: `/latest/${meta.slug}` }} />
-          </section>
         )}
 
         {meta.datasets?.length > 0 && (
@@ -240,6 +205,14 @@ export default function Article() {
                 <li key={url}><a href={url} target="_blank" rel="noopener noreferrer nofollow">{hostOf(url)}</a></li>
               ))}
             </ol>
+          </section>
+        )}
+
+        {solutions.length > 0 && (
+          <section className="ar-solutions" aria-labelledby="ar-solutions-title">
+            <h2 id="ar-solutions-title">{sol.fromResearch}</h2>
+            <p>{sol.fromResearchNote}</p>
+            {solutions.map((s) => <SolutionCard key={s.solution_id} solution={s} compact />)}
           </section>
         )}
 

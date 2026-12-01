@@ -1,0 +1,30 @@
+{
+  "solution_id": "health-funding-accountability",
+  "status": "concept",
+  "access": "request",
+  "version": "0.1",
+  "updated": "2026-11-30",
+  "related_articles": [
+    "ebola-funding-frontline-delivery-evidence"
+  ],
+  "title": {
+    "en": "YNK Health Funding Accountability Framework",
+    "fr": "Cadre YNK de redevabilité du financement de la santé",
+    "es": "Marco YNK de rendición de cuentas del financiamiento sanitario"
+  },
+  "problem": {
+    "en": "Health funding is announced, committed and reported in different places, which makes it hard to see whether money reached frontline care and changed outcomes.",
+    "fr": "Le financement de la santé est annoncé, engagé et déclaré à différents endroits, ce qui rend difficile de vérifier si l'argent a atteint les soins de première ligne et amélioré les résultats.",
+    "es": "El financiamiento sanitario se anuncia, se compromete y se reporta en lugares distintos, lo que dificulta saber si el dinero llegó a la atención de primera línea y mejoró los resultados."
+  },
+  "objective": {
+    "en": "A proposed approach to connect funding commitments with verified frontline delivery and measurable health outcomes.",
+    "fr": "Une approche proposée pour relier les engagements de financement à une prestation vérifiée sur le terrain et à des résultats de santé mesurables.",
+    "es": "Un enfoque propuesto para vincular los compromisos de financiamiento con una prestación verificada en primera línea y resultados de salud medibles."
+  },
+  "audience": {
+    "en": "Funders, ministries of health, implementing partners and oversight bodies",
+    "fr": "Bailleurs, ministères de la santé, partenaires de mise en oeuvre et organes de contrôle",
+    "es": "Financiadores, ministerios de salud, socios ejecutores y organismos de control"
+  }
+}

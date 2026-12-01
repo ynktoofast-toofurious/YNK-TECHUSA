@@ -3,6 +3,10 @@
   "slug": "ebola-funding-frontline-delivery-evidence",
   "status": "published",
   "type": "study",
+  "classification": [
+    "research",
+    "diagnostic"
+  ],
   "date": "2026-11-24",
   "tags": [],
   "languages": [

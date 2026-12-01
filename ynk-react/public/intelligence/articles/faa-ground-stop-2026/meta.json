@@ -3,6 +3,10 @@
   "slug": "faa-ground-stop-2026",
   "status": "published",
   "type": "analysis",
+  "classification": [
+    "diagnostic",
+    "explanatory"
+  ],
   "date": "2026-11-15",
   "tags": [],
   "languages": [

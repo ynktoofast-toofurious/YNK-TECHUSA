@@ -30,8 +30,8 @@ const TOPIC_STATUS = ['NEW', 'PLANNED', 'ARCHIVED']
 const FULL_TAB = 'Full_Access_Requests'
 const FULL_HEADERS = ['request_id', 'submitted_at', 'item_type', 'item_id', 'item_title', 'item_path', 'name', 'email', 'organization',
   'purpose', 'language', 'status', 'decided_at', 'decided_by', 'note', 'access_expires_at']
-const FULL_TYPES = ['article', 'study', 'dataset', 'prototype']
-const FULL_PATH_RE = /^\/(?:latest|vault)(?:\/[a-z0-9-]{1,80})?$/
+const FULL_TYPES = ['article', 'study', 'dataset', 'prototype', 'solution']
+const FULL_PATH_RE = /^\/(?:latest|vault|solutions)(?:\/[a-z0-9-]{1,80})?$/
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
 /* ---------------- Web entry points ---------------- */
