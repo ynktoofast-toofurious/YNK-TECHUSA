@@ -15,5 +15,16 @@
     "es"
   ],
   "hero_asset_id": null,
-  "source_references": []
+  "source_references": [
+    "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026/",
+    "https://fred.stlouisfed.org/data/A191RL1Q225SBEA",
+    "https://fred.stlouisfed.org/data/B985RL1Q225SBEA",
+    "https://fred.stlouisfed.org/data/DPNPRX1A020NBEA",
+    "https://www.bls.gov/news.release/prod2.nr0.htm",
+    "https://www.cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet",
+    "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+    "https://www.reuters.com/business/finance/us-third-quarter-gdp-growth-revised-sharply-higher-2026-11-25/",
+    "https://fred.stlouisfed.org/",
+    "https://support.microsoft.com/en-us/office/introduction-to-what-if-analysis-22bffa5f-e891-4acc-bf7a-e4645c446fb4"
+  ]
 }
