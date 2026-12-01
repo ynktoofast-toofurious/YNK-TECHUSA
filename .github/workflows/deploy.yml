@@ -20,6 +20,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Assistants may push to main, but owner-only paths (see AGENTS.md) must come from the owner.
+      - name: Owner-only paths
+        if: github.event_name == 'push' && github.actor != github.repository_owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          FORBIDDEN='^\.github/|^AGENTS\.md$|^CLAUDE\.md$|^ynk-react/vite\.config\.js$|^ynk-react/src/main\.jsx$|^ynk-react/src/config/|(^|/)appsscript\.json$|(^|/)\.clasp(rc)?\.json$|(^|/)\.claspignore$|(^|/)Private\.gs$|^Admin/|(^|/)CNAME$|^lambda/|\.ps1$|(^|/)package(-lock)?\.json$|(^|/)\.env|(^|/)\.gitignore$|\.code-workspace$'
+          if [[ "$BEFORE" =~ ^0+$ ]]; then echo "New branch push; nothing to compare."; exit 0; fi
+          mapfile -t files < <(gh api "repos/$REPO/compare/$BEFORE...$AFTER" --jq '.files[] | .filename, (.previous_filename // empty)' | sort -u)
+          blocked=()
+          for f in "${files[@]}"; do [[ "$f" =~ $FORBIDDEN ]] && blocked+=("$f"); done
+          if (( ${#blocked[@]} )); then
+            echo "::error::'$GITHUB_ACTOR' changed owner-only paths; the site was not deployed. The owner must revert or redo these from VS Code:"
+            printf '  - %s\n' "${blocked[@]}"
+            exit 1
+          fi
+          echo "${#files[@]} changed file(s), none owner-only."
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -29,6 +51,10 @@ jobs:
       - name: Install dependencies
         working-directory: ynk-react
         run: npm ci
+
+      - name: Check Intelligence content
+        working-directory: ynk-react
+        run: npm run validate:intelligence
 
       - name: Build
         working-directory: ynk-react
