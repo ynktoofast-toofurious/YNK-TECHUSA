@@ -293,7 +293,7 @@ function mergeArticlePr_(queue, row) {
   queue.set(row, 'error', '')
 }
 
-function mergePr_(token, number) {
+function mergePr_(token, number, options) {
   let lastError = null
   // GitHub needs a moment to compute mergeability for a brand-new pull request.
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -301,7 +301,7 @@ function mergePr_(token, number) {
     if (pr.merged_at) break
     if (pr.state !== 'open') throw new Error('This version was withdrawn. Approve again to send a fresh copy.')
     try {
-      gh_(token, 'PUT', `/pulls/${number}/merge`, { merge_method: 'squash' })
+      gh_(token, 'PUT', `/pulls/${number}/merge`, Object.assign({ merge_method: 'squash' }, options))
       lastError = null
       break
     } catch (e) {

@@ -5,7 +5,8 @@ they may push directly to `main`. Every push to `main` deploys the live site wit
 
 ## How to contribute
 1. Push small, finished changes directly to `main`. For larger or uncertain work, use a branch named
-   `claude/<short-topic>` or `chatgpt/<short-topic>` and open a pull request so the owner can review it first.
+   `claude/<short-topic>`, `chatgpt/<short-topic>` or `codex/<short-topic>`. The owner pushes those live (or reverts
+   any change on `main`) from the Site changes tab in YNK Staging, so a pull request is optional.
 2. One topic per commit or pull request. Explain what changed and why in the message.
 3. Never force-push, rewrite or delete `main`, and never re-run checks to get around a failure.
 4. Never put tokens, keys, passwords, sheet IDs of private data, or personal data in code, commits or pull requests.

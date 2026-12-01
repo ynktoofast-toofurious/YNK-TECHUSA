@@ -141,8 +141,8 @@
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  var TABS = [['review', 'To review'], ['published', 'Published'], ['bookings', 'Bookings'], ['full', 'Full access'], ['tickets', 'Idea tickets'], ['questions', 'Questions'], ['rejected', 'Backlog'], ['ops', 'Operations'], ['topics', 'Topic ideas'], ['requests', 'Access requests']];
-  var state = { tab: 'review', data: null, preview: null, lang: 'en', live: null, ops: null, opsTab: 'Opportunity_Registry', opsShowDone: false, opsOpen: {}, questions: null, qOnlyOpen: false, tickets: null, bookings: null };
+  var TABS = [['review', 'To review'], ['published', 'Published'], ['changes', 'Site changes'], ['bookings', 'Bookings'], ['full', 'Full access'], ['tickets', 'Idea tickets'], ['questions', 'Questions'], ['rejected', 'Backlog'], ['ops', 'Operations'], ['topics', 'Topic ideas'], ['requests', 'Access requests']];
+  var state = { tab: 'review', data: null, preview: null, lang: 'en', live: null, ops: null, opsTab: 'Opportunity_Registry', opsShowDone: false, opsOpen: {}, questions: null, qOnlyOpen: false, tickets: null, bookings: null, changes: null };
   var main = document.getElementById('main');
   var bar = document.getElementById('bar');
 
@@ -209,6 +209,7 @@
     state.questions = null;
     state.tickets = null;
     state.bookings = null;
+    state.changes = null;
     state.opsError = '';
     set(bar, []);
     set(main, [h('p', { class: 'loading', text: 'Loading...' })]);
@@ -250,6 +251,7 @@
     var counts = {
       review: d.articles.filter(function (a) { return a.stage === 'review'; }).length,
       published: state.live && state.live !== 'loading' ? state.live.items.length : 0,
+      changes: state.changes && state.changes.pending ? state.changes.pending.length : 0,
       ops: state.ops && state.ops !== 'loading' ? state.ops.tabs.reduce(function (n, t) { return n + (t.readOnly ? 0 : t.rows.filter(function (r) { return !r.done; }).length); }, 0) : 0,
       topics: d.topics.suggestions.filter(function (s) { return s.status === 'NEW'; }).length,
       full: (d.fullAccess || []).filter(function (r) { return r.status === 'PENDING'; }).length,
@@ -268,6 +270,10 @@
     }
     if (state.tab === 'published') {
       set(main, [tabs].concat(liveView()));
+      return;
+    }
+    if (state.tab === 'changes') {
+      set(main, [tabs].concat(lazyView('changes', 'adminChanges', 'Reading recent site changes from GitHub...', changesView)));
       return;
     }
     if (state.tab === 'questions') {
@@ -501,6 +507,88 @@
       toast(f.label + ' saved.');
       render();
     }).catch(function () { render(); });
+  }
+
+  /* ---------- Site changes: push assistant branches, revert changes on main ---------- */
+  function when(iso) {
+    var d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function changesView(d) {
+    var out = [h('p', { class: 'meta', text: 'Push sends a waiting Claude or ChatGPT branch live. Revert undoes one change by adding a new change, so nothing is lost and a revert can itself be reverted. ynk-techusa.com redeploys about 2 minutes after either. Owner-only files (workflows, CSP, config, packages) are changed from VS Code, not here.' })];
+    out.push(h('h3', { class: 'meta', text: 'Waiting to go live (' + d.pending.length + ')' }));
+    out = out.concat(d.pending.length ? d.pending.map(pendingCard)
+      : [h('div', { class: 'empty', text: 'No claude/, chatgpt/ or codex/ branches are waiting. Changes pushed straight to main appear below.' })]);
+    out.push(h('h3', { class: 'meta', text: 'Recent changes on the site, newest first' }));
+    return out.concat(d.history.map(historyCard));
+  }
+
+  function changeDone(btn, fn, arg, busy, msg) {
+    return call(fn, [arg], btn, busy).then(function (res) {
+      state.changes = res;
+      toast(msg);
+      render();
+    });
+  }
+
+  function pendingCard(p) {
+    var blocked = p.ownerOnly.length ? 'Changes owner-only files: merge it from VS Code.' : p.tooMany ? 'Too many files to check here: merge it from VS Code.' : '';
+    var push = h('button', { class: 'btn primary', type: 'button', text: 'Push live', title: blocked, onclick: function () {
+      ask('Push this live?', [
+        h('p', { text: p.title }),
+        h('p', { class: 'meta', text: p.by + ', ' + p.commits + ' commit(s), ' + p.files + ' file(s)' + (p.behind ? ', ' + p.behind + ' change(s) behind the site' : '') }),
+        h('ul', { class: 'meta' }, p.sample.map(function (f) { return h('li', { text: f }); }).concat(p.files > p.sample.length ? [h('li', { text: '...and ' + (p.files - p.sample.length) + ' more' })] : [])),
+        h('p', { class: 'meta', text: 'It merges into main and ynk-techusa.com updates in about 2 minutes. You can revert it afterwards from this tab.' })
+      ], 'Push live').then(function (ok) {
+        if (ok) changeDone(push, 'adminPushChange', p.branch, 'Pushing...', 'Pushed. The site updates in about 2 minutes.');
+      });
+    } });
+    if (blocked) push.disabled = true;
+    return h('div', { class: 'card' }, [
+      h('div', { class: 'grow' }, [
+        h('h3', { text: p.title }),
+        h('div', { class: 'meta' }, [
+          h('span', { class: 'badge', text: p.by }),
+          h('span', { text: p.branch }),
+          h('span', { text: p.commits + ' commit(s), ' + p.files + ' file(s)' }),
+          h('span', { text: when(p.date) }),
+          p.behind ? h('span', { class: 'badge', title: 'main has moved on since this branch started; it may need updating if it conflicts.', text: p.behind + ' behind' }) : null,
+          blocked ? h('span', { class: 'badge err', text: blocked }) : null
+        ])
+      ]),
+      h('a', { class: 'btn', href: p.url, target: '_blank', rel: 'noopener', text: 'View' }),
+      push
+    ]);
+  }
+
+  var DEPLOY_BADGE = { deploying: ['badge', 'Deploying'], failed: ['badge err', 'Deploy failed'], skipped: ['badge', 'Not deployed'] };
+
+  function historyCard(c) {
+    var deploy = c.live ? ['badge done', 'Live now'] : DEPLOY_BADGE[c.deploy];
+    var revert = c.reverted ? null : h('button', { class: 'btn danger', type: 'button', text: 'Revert', onclick: function () {
+      ask('Revert this change?', [
+        h('p', { text: c.title }),
+        h('p', { class: 'meta', text: c.by + ', ' + c.short + ', ' + when(c.date) }),
+        h('p', { class: 'meta', text: 'A new change puts the files back the way they were before this one. ynk-techusa.com updates in about 2 minutes. To undo several changes, revert the newest first.' })
+      ], 'Revert').then(function (ok) {
+        if (ok) changeDone(revert, 'adminRevertChange', c.sha, 'Reverting...', 'Reverted. The site updates in about 2 minutes.');
+      });
+    } });
+    return h('div', { class: 'card' }, [
+      h('div', { class: 'grow' }, [
+        h('h3', { text: c.title }),
+        h('div', { class: 'meta' }, [
+          h('span', { class: 'badge', text: c.by }),
+          h('span', { text: c.short }),
+          h('span', { text: when(c.date) }),
+          deploy ? h('span', { class: deploy[0], text: deploy[1] }) : null,
+          c.reverted ? h('span', { class: 'badge err', text: 'Reverted' }) : null
+        ])
+      ]),
+      h('a', { class: 'btn', href: c.url, target: '_blank', rel: 'noopener', text: 'View' }),
+      revert
+    ]);
   }
 
   /* ---------- Questions and idea tickets ---------- */
