@@ -3,6 +3,10 @@
   "slug": "drc-e-service-delivery-test",
   "status": "published",
   "type": "analysis",
+  "classification": [
+    "diagnostic",
+    "explanatory"
+  ],
   "date": "2026-11-21",
   "tags": [],
   "languages": [

@@ -3,6 +3,10 @@
   "slug": "beyond-gdp-growth-software-investment-and-pharmaceutical-spending",
   "status": "published",
   "type": "analysis",
+  "classification": [
+    "explanatory",
+    "impact"
+  ],
   "date": "2026-11-26",
   "tags": [],
   "languages": [

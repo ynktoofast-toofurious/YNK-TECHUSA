@@ -22,6 +22,8 @@ const ARGS = process.argv.slice(2)
 
 const LANGS = ['en', 'fr', 'es']
 const TYPES = ['analysis', 'study', 'release', 'engineering']
+// What a piece does for the reader, independent of its format (`type`). The first one is the primary classification.
+const CLASSIFICATIONS = ['descriptive', 'explanatory', 'diagnostic', 'impact', 'research', 'forecast', 'career']
 const BLOCK_TEXT = ['p', 'h2', 'h3', 'quote']
 const IMAGE_EXT = ['.jpg', '.jpeg', '.png', '.webp']
 const MAX_IMAGE_BYTES = 1.5 * 1024 * 1024
@@ -64,6 +66,12 @@ const RELEASE_TARGETS = ['site', 'apps-script', 'none']
 const WEEK_RE = /^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$/
 const RUN_URL_RE = /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/actions\/runs\/\d+$/
 const SITE_ORIGIN = 'https://ynk-techusa.com'
+
+// YNK Solutions: only a short public preview lives in this (public) repository, in solutions/<solution_id>/preview.json.
+// The solution itself (framework, architecture, roadmap, costs, models) stays private and is never committed.
+const SOLUTION_STATUSES = ['concept', 'under-research', 'prototype', 'under-validation', 'available']
+const SOLUTION_KEYS = ['solution_id', 'status', 'access', 'version', 'updated', 'related_articles', 'title', 'problem', 'objective', 'audience']
+const SOLUTION_TEXT = { title: 120, problem: 400, objective: 400, audience: 200 }
 
 // Editorial safety: text a reader should never see. Warnings by default, errors with --strict.
 const EDITORIAL_NOTE_RE = /\b(requires? (an? )?(editorial|legal|source|fact)[\w ,]{0,30}review|before publication|do not publish|not for publication|editor'?s note|internal note|note to (the )?editor|placeholder|lorem ipsum|\[insert[^\]]*\])/i
@@ -304,6 +312,12 @@ export function validateContent(contentRoot) {
     if (meta.status !== 'published') fail(`${where}/meta.json`, 'status must be "published" (only approved content belongs in the repo)')
     if (!DATE_RE.test(meta.date || '') || Number.isNaN(Date.parse(meta.date))) fail(`${where}/meta.json`, 'date must be YYYY-MM-DD')
     if (!TYPES.includes(meta.type)) fail(`${where}/meta.json`, `type must be one of ${TYPES.join(', ')}`)
+    // Optional so a Staging republish without the HTML meta tag never blocks a deploy.
+    if (meta.classification == null) warn(`${where}/meta.json`, `no classification; add <meta name="ynk-classification" content="..."> to the Drive HTML (${CLASSIFICATIONS.join(', ')})`)
+    else if (!Array.isArray(meta.classification) || !meta.classification.length || meta.classification.length > 3 ||
+      new Set(meta.classification).size !== meta.classification.length || !meta.classification.every((c) => CLASSIFICATIONS.includes(c))) {
+      fail(`${where}/meta.json`, `classification must be 1-3 of ${CLASSIFICATIONS.join(', ')}`)
+    }
     if (!Array.isArray(meta.tags) || meta.tags.length > 6 || !meta.tags.every((t) => nonEmpty(t, 40))) fail(`${where}/meta.json`, 'tags must be up to 6 short strings')
     else if (!meta.tags.length) warn(`${where}/meta.json`, 'no tags; readers cannot find it by topic')
     if (!Array.isArray(meta.source_references) || !meta.source_references.every(isHttps)) fail(`${where}/meta.json`, 'source_references must be https URLs')
@@ -388,6 +402,7 @@ export function validateContent(contentRoot) {
       id: meta.article_id,
       slug,
       type: meta.type,
+      classification: Array.isArray(meta.classification) ? meta.classification.filter((c) => CLASSIFICATIONS.includes(c)) : [],
       date: meta.date,
       tags: meta.tags || [],
       hero_asset_id: meta.hero_asset_id || null,
@@ -401,6 +416,9 @@ export function validateContent(contentRoot) {
   const slugs = new Set(articles.map((a) => a.slug))
   const models = validateModels(contentRoot, { fail, warn, readJson, checkStrings, datasets, datasetParams, slugs })
   const releases = validateReleases(contentRoot, { fail, readJson, checkStrings })
+  const solutions = validateSolutions(contentRoot, { fail, warn, readJson, checkStrings, slugs })
+  // The article-to-solution link lives only in the preview, so a Staging republish of the article cannot drop it.
+  articles.forEach((a) => { a.solutions = solutions.filter((s) => s.related_articles.includes(a.slug)).map((s) => s.solution_id) })
   blockRefs.forEach(([where, id]) => { if (!datasets[id]) fail(where, `dataset ${id} has no datasets/${id}/dataset.json`) })
   // A link to an article that was taken down must not break the build: warn and drop the link.
   datasetPubs.forEach(([where, id, pubs]) => {
@@ -411,7 +429,44 @@ export function validateContent(contentRoot) {
   articles.sort((a, b) => b.date.localeCompare(a.date))
   // A paragraph's text and its runs carry the same words: report each block once.
   const uniqueWarnings = [...new Set(warnings.map((w) => w.replace(/\.runs\[\d+\]\.text:/, '.text:')))]
-  return { errors, warnings: uniqueWarnings, articles, assets, datasets, models, releases }
+  return { errors, warnings: uniqueWarnings, articles, assets, datasets, models, releases, solutions }
+}
+
+// Solution previews: the only solution content allowed in this public repository.
+function validateSolutions(contentRoot, { fail, warn, readJson, checkStrings, slugs }) {
+  const root = join(contentRoot, 'solutions')
+  const solutions = []
+  if (!existsSync(root)) return solutions
+  const leak = 'only preview.json belongs here; the full solution stays private in Drive and is never committed'
+  readdirSync(root).filter((n) => !statSync(join(root, n)).isDirectory()).forEach((n) => fail(`solutions/${n}`, leak))
+  for (const id of listDirs(root)) {
+    const where = `solutions/${id}`
+    if (!SLUG_RE.test(id) || id.length > 80) fail(where, 'folder name must be a lowercase-hyphen slug')
+    readdirSync(join(root, id)).filter((n) => n !== 'preview.json').forEach((n) => fail(`${where}/${n}`, leak))
+    const pw = `${where}/preview.json`
+    const p = readJson(join(root, id, 'preview.json'), pw)
+    if (!p) continue
+    checkStrings(p, pw)
+    const extra = Object.keys(p).filter((k) => !SOLUTION_KEYS.includes(k))
+    if (extra.length) fail(pw, `unknown field(s) ${extra.join(', ')}; a public preview may only contain ${SOLUTION_KEYS.join(', ')}`)
+    if (p.solution_id !== id) fail(pw, 'solution_id must match the folder name')
+    if (!SOLUTION_STATUSES.includes(p.status)) fail(pw, `status must be one of ${SOLUTION_STATUSES.join(', ')}`)
+    if (p.access !== 'request') fail(pw, 'access must be "request" (solutions are shared only on approval)')
+    if (!VERSION_RE.test(p.version || '')) fail(pw, 'version must look like 0.1 or 1.2.3')
+    if (!DATE_RE.test(p.updated || '') || Number.isNaN(Date.parse(p.updated))) fail(pw, 'updated must be YYYY-MM-DD')
+    Object.entries(SOLUTION_TEXT).forEach(([k, max]) => {
+      if (!trilingual(p[k], max)) fail(pw, `${k} needs en, fr, es (max ${max} chars each); keep previews short and high-level`)
+    })
+    const related = Array.isArray(p.related_articles) ? p.related_articles : null
+    if (!related || !related.every((s) => SLUG_RE.test(s))) fail(pw, 'related_articles must be a list of article slugs')
+    const live = (related || []).filter((s) => slugs.has(s))
+    ;(related || []).filter((s) => !slugs.has(s)).forEach((s) => warn(pw, `related article ${s} is not published (taken down?); the link is dropped`))
+    solutions.push({
+      solution_id: id, status: p.status, access: p.access, version: p.version, updated: p.updated,
+      related_articles: live, title: p.title, problem: p.problem, objective: p.objective, audience: p.audience,
+    })
+  }
+  return solutions.sort((a, b) => b.updated.localeCompare(a.updated))
 }
 
 // ISO 8601 week ("2026-W48") of a YYYY-MM-DD date.
@@ -747,7 +802,7 @@ function validateModels(contentRoot, { fail, warn, readJson, checkStrings, datas
 
 async function main() {
   const strict = ARGS.includes('--strict')
-  const { errors, warnings, articles, assets, datasets, models, releases } = validateContent(CONTENT)
+  const { errors, warnings, articles, assets, datasets, models, releases, solutions } = validateContent(CONTENT)
   const all = strict ? errors.concat(warnings) : errors
 
   if (warnings.length && !strict) {
@@ -759,10 +814,10 @@ async function main() {
     all.forEach((e) => console.error(`  - ${e}`))
     process.exit(1)
   }
-  console.log(`Intelligence content OK: ${articles.length} article(s), ${Object.keys(assets).length} asset(s), ${Object.keys(datasets).length} dataset(s), ${Object.keys(models).length} model(s), ${releases.length} release week(s).`)
+  console.log(`Intelligence content OK: ${articles.length} article(s), ${Object.keys(assets).length} asset(s), ${Object.keys(datasets).length} dataset(s), ${Object.keys(models).length} model(s), ${releases.length} release week(s), ${solutions.length} solution preview(s).`)
 
   if (ARGS.includes('--check')) return
-  writeFileSync(OUT, `${JSON.stringify({ articles, assets, datasets, models, releases }, null, 2)}\n`)
+  writeFileSync(OUT, `${JSON.stringify({ articles, assets, datasets, models, releases, solutions }, null, 2)}\n`)
 
   // Public catalog read by the Ask the Hub service (Apps Script) to know what exists on the site.
   const { LIBRARY } = await import('../src/content/vault.js')
@@ -770,7 +825,8 @@ async function main() {
   const { default: hubCopy } = await import('../src/i18n/hubCopy.js')
   const lookup = (lang, key) => key.split('.').reduce((o, k) => (o ? o[k] : undefined), hubCopy[lang]) || key
   const catalog = {
-    articles: articles.map(({ slug, type, date, title, summary }) => ({ slug, type, date, title, summary, href: `/latest/${slug}` })),
+    articles: articles.map(({ slug, type, classification, date, title, summary }) => ({ slug, type, classification, date, title, summary, href: `/latest/${slug}` })),
+    solutions: solutions.map(({ solution_id, status, title, problem, objective }) => ({ solution_id, status, title, problem, objective, href: `/solutions/${solution_id}` })),
     library: LIBRARY.map(({ id, kind, status, href, title, summary }) => ({ id, kind, status, title, summary, href: href || `/vault?request=${id}#request` })),
     datasets: Object.values(datasets).map(({ dataset_id, kind, title, description, source, date, version, files }) => ({ dataset_id, kind, title, description, source, date, version, files })),
     models: Object.values(models).map(({ model_id, title, summary }) => ({ model_id, title, summary, href: `/lab/${model_id}` })),
@@ -795,7 +851,7 @@ async function selfTest() {
   })
   const edition = (blocks) => ({ title: 'A title', summary: 'A summary.', blocks })
   const meta = (slug, over = {}) => ({
-    article_id: `YNK-${slug}`, slug, status: 'published', type: 'analysis', date: '2026-11-17', tags: ['Health'],
+    article_id: `YNK-${slug}`, slug, status: 'published', type: 'analysis', classification: ['descriptive'], date: '2026-11-17', tags: ['Health'],
     source_references: ['https://example.org/source'], ...over,
   })
   const dataset = (id, over = {}) => ({
@@ -919,6 +975,47 @@ async function selfTest() {
   test('callouts need a known claim', () => {
     const r = fixture(({ article }) => article('good-piece', [{ type: 'callout', claim: 'rumor', text: 'x' }]))
     assert.ok(has(r.errors, 'callout claim must be one of'))
+  })
+
+  // Classification and solution previews
+  const preview = (id, over = {}) => ({
+    solution_id: id, status: 'concept', access: 'request', version: '0.1', updated: '2026-11-30', related_articles: ['good-piece'],
+    title: tri('Accountability framework'), problem: tri('Funding is hard to trace.'), objective: tri('Link funds to outcomes.'), audience: tri('Funders'), ...over,
+  })
+  test('classification is optional (warned) but must use known values', () => {
+    const missing = fixture(({ article }) => article('good-piece', [{ type: 'p', text: 'x' }], { classification: undefined }))
+    assert.deepEqual(missing.errors, [])
+    assert.ok(has(missing.warnings, 'no classification'))
+    const bad = fixture(({ article }) => article('good-piece', [{ type: 'p', text: 'x' }], { classification: ['opinion', 'career'] }))
+    assert.ok(has(bad.errors, 'classification must be 1-3 of'))
+  })
+  test('a solution preview passes and links back to its article', () => {
+    const r = fixture(({ put, article }) => { article('good-piece', [{ type: 'p', text: 'x' }]); put('solutions/health-funding/preview.json', preview('health-funding')) })
+    assert.deepEqual(r.errors, [])
+    assert.equal(r.solutions.length, 1)
+    assert.deepEqual(r.articles[0].solutions, ['health-funding'])
+  })
+  test('solution folders reject any file but preview.json, and previews reject private fields', () => {
+    const r = fixture(({ put, article }) => {
+      article('good-piece', [{ type: 'p', text: 'x' }])
+      put('solutions/health-funding/preview.json', preview('health-funding', { architecture: 'secret', status: 'launched', access: 'public' }))
+      put('solutions/health-funding/framework.pdf', 'secret')
+      put('solutions/roadmap.json', {})
+    })
+    assert.ok(has(r.errors, 'unknown field(s) architecture'))
+    assert.ok(has(r.errors, 'status must be one of'))
+    assert.ok(has(r.errors, 'access must be "request"'))
+    assert.ok(has(r.errors, 'solutions/health-funding/framework.pdf: only preview.json belongs here'))
+    assert.ok(has(r.errors, 'solutions/roadmap.json: only preview.json belongs here'))
+  })
+  test('solution previews stay short and drop links to taken-down articles', () => {
+    const r = fixture(({ put, article }) => {
+      article('good-piece', [{ type: 'p', text: 'x' }])
+      put('solutions/health-funding/preview.json', preview('health-funding', { problem: tri('x'.repeat(401)), related_articles: ['good-piece', 'gone-piece'] }))
+    })
+    assert.ok(has(r.errors, 'problem needs en, fr, es (max 400'))
+    assert.ok(has(r.warnings, 'related article gone-piece is not published'))
+    assert.deepEqual(r.solutions[0].related_articles, ['good-piece'])
   })
   test('CSV parser handles quotes, commas and CRLF', () => {
     assert.deepEqual(parseCsv('a,b\r\n"x, y","say ""hi"""\r\n'), [['a', 'b'], ['x, y', 'say "hi"']])

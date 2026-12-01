@@ -24,6 +24,7 @@ import Article from './pages/Article'
 import Lab from './pages/Lab'
 import Data from './pages/Data'
 import Engineering from './pages/Engineering'
+import Solutions from './pages/Solutions'
 import NotFound from './pages/NotFound'
 
 const PAGE_MAP = {
@@ -83,6 +84,8 @@ function App() {
         <Route path="/data" element={<Data />} />
         <Route path="/data/:id" element={<Data />} />
         <Route path="/engineering" element={<Engineering />} />
+        <Route path="/solutions" element={<Solutions />} />
+        <Route path="/solutions/:id" element={<Solutions />} />
         <Route path="/vault" element={<Vault />} />
         <Route path="/vault/drc-government" element={<DrcStudy />} />
         <Route path="/about" element={<About />} />
