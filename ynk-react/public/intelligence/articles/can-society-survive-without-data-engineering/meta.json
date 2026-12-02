@@ -1,0 +1,41 @@
+{
+  "article_id": "YNK-20261202-DATAENGINEERING",
+  "slug": "can-society-survive-without-data-engineering",
+  "status": "published",
+  "type": "analysis",
+  "classification": [
+    "research"
+  ],
+  "date": "2026-12-02",
+  "tags": [
+    "Data engineering",
+    "Artificial intelligence",
+    "Africa",
+    "DRC",
+    "Public services",
+    "Outsourcing"
+  ],
+  "languages": [
+    "en",
+    "fr",
+    "es"
+  ],
+  "hero_asset_id": null,
+  "source_references": [
+    "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/",
+    "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access",
+    "https://www.unicef.org/drcongo/media/12811/file/RDC-EDS-III.pdf#page=550",
+    "https://africacdc.org/news-item/communique-dafrica-cdc-sur-le-financement-de-la-riposte-a-lepidemie-debola-en-rdc/",
+    "https://www.worldbank.org/en/news/factsheet/2024/06/27/inclusive-digitalization-in-eastern-and-southern-africa-program-democratic-republic-of-congo-afe-drc",
+    "https://www.worldbank.org/en/news/press-release/2025/06/06/drc-afe-communities-set-to-benefit-as-country-receives-19-47-million-for-reducing-deforestation-emissions",
+    "https://www.worldbank.org/en/publication/wdr2026",
+    "https://id4d.worldbank.org/guide/4-procurement",
+    "https://assets.publishing.service.gov.uk/media/688b20e6ff8c05468cb7b120/summary_of_final_decision.pdf",
+    "https://www.au.int/sites/default/files/documents/42078-doc-DATA-POLICY-FRAMEWORKS-2024-ENG-V2.pdf",
+    "https://www.unicef.org/drcongo/recits/rapprocher-les-services-detat-civil-des-populations",
+    "https://www.risa.gov.rw/services/e-services",
+    "https://wdr2021.worldbank.org/stories/the-social-contract-for-data/",
+    "https://africacdc.org/news-item/six-months-on-accessing-hard-to-reach-communities-key-to-halting-ebola-outbreak/",
+    "https://www.gov.uk/government/publications/annual-report-on-concurrency-2026/annual-report-on-concurrency-for-2026"
+  ]
+}

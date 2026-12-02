@@ -1,0 +1,707 @@
+{
+  "title": "Can a society survive without data engineering?",
+  "summary": "A parent needs a birth certificate. A nurse needs to know whether supplies have arrived. A finance ministry needs to distinguish money promised from money received and services delivered. AI can help process information about each task. Someone still has to establish what happened, maintain the record and make it available to the people responsible for acting.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "AI raises the stakes for reliable records. Evidence from the DRC shows why investment and outsourcing can help, and why neither removes the need for accountable institutions."
+    },
+    {
+      "type": "h2",
+      "text": "Survival is a low bar"
+    },
+    {
+      "type": "p",
+      "text": "Societies existed long before the job title “data engineer.” They organized information through oral knowledge, registers, ledgers and other institutions. A small organization may still work adequately with paper or a carefully maintained spreadsheet. Modern data engineering is a particular technical discipline; the wider need for reliable information is much older."
+    },
+    {
+      "type": "p",
+      "text": "The demanding question is whether a society can provide reliable, inclusive services at national scale while the information behind those services remains incomplete, incompatible or inaccessible. Hospitals, schools, tax systems, utilities and businesses all face this problem in different forms."
+    },
+    {
+      "type": "p",
+      "text": "Data engineering builds and maintains the systems that collect, move, validate, connect, protect and deliver usable data. It works alongside registrars, statisticians, frontline workers, subject experts and public officials. Those people establish facts and decide what the records mean. Engineering makes the information usable across time and systems; it cannot assume all those other responsibilities."
+    },
+    {
+      "type": "p",
+      "text": "Weak systems can keep functioning through repeated visits, personal contacts and manual reconciliation. The analytical concern is the burden those workarounds impose, especially on people with little money, time or influence. “The service exists” and “people can reliably obtain it” are different standards."
+    },
+    {
+      "type": "h2",
+      "text": "AI increases the value of dependable records"
+    },
+    {
+      "type": "p",
+      "text": "A model may help extract fields from a form, propose code, classify a document or identify an unusual transaction. These capabilities can reduce parts of the processing burden. They do not establish that a reported delivery occurred, that two similar names identify the same person, or that a missing transaction represents zero activity."
+    },
+    {
+      "type": "p",
+      "text": "An AI forecast built from hospital attendance records may describe the people who reached a hospital. It may say much less about people prevented from travelling there. That is a possible selection problem to test, rather than a defect that a larger model automatically removes. Similarly, an AI assistant can explain the steps for an application while the issuing office remains unable to verify its supporting record."
+    },
+    {
+      "type": "p",
+      "text": "The World Bank’s World Development Report 2026 makes a relevant distinction: developing countries can benefit from existing and locally adapted AI without building frontier models. It also identifies infrastructure, institutions, skills and locally relevant data as complements to useful adoption. [07]",
+      "runs": [
+        {
+          "text": "The World Bank’s "
+        },
+        {
+          "text": "World Development Report 2026",
+          "italic": true
+        },
+        {
+          "text": " makes a relevant distinction: developing countries can benefit from existing and locally adapted AI without building frontier models. It also identifies infrastructure, institutions, skills and locally relevant data as complements to useful adoption. [07]"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Our inference is that AI changes the work involved in managing data; it does not remove responsibility for its quality, permitted uses or consequences. Faster automation can spread an error through more decisions. Conversely, modest AI tools may already help with well-defined tasks while broader systems improve. Progress need not wait for a perfect national database."
+    },
+    {
+      "type": "h2",
+      "text": "Unequal access can become unequal visibility"
+    },
+    {
+      "type": "p",
+      "text": "ITU estimates Internet use in 2026 at 42% in its Africa region, compared with 76% globally. The difference is 34 percentage points. This regional grouping is not the entire continent, and an Internet-use estimate is neither a measure of government database quality nor a count of people absent from all administrative records. [01]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Population",
+          "Internet use"
+        ],
+        [
+          "ITU Africa region",
+          "42"
+        ],
+        [
+          "World",
+          "76"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Individuals using the Internet, 2026. Regional and global populations overlap. The ITU Africa region is not the entire continent."
+    },
+    {
+      "type": "p",
+      "text": "Energy adds another constraint. The 2026 Tracking SDG 7 release reports more than 560 million people without electricity in Sub-Saharan Africa, using recent access data including 2024. Household access and reliable power for an office or clinic are different measures; both matter to system design. [02]"
+    },
+    {
+      "type": "p",
+      "text": "Moving a server to a professionally managed facility can improve that server’s availability. A clinic still needs a way to record an event during an outage and synchronize it safely later. A citizen may still need assistance, a basic-phone channel or an in-person route. These are practical design implications, not reasons to delay every digital service."
+    },
+    {
+      "type": "p",
+      "text": "Africa also contains different starting points and established capabilities. Rwanda’s information-society authority, for example, directs citizens to the Irembo government-service portal. Its existence does not establish universal access or a completion rate, but it makes a simple continent-wide story of technological absence untenable. The useful unit of analysis is a particular country, service and population. [12]"
+    },
+    {
+      "type": "h2",
+      "text": "Three DRC cases expose different parts of the same problem"
+    },
+    {
+      "type": "h3",
+      "text": "Birth registration: the source event has to enter a usable system"
+    },
+    {
+      "type": "p",
+      "text": "The DRC’s 2023–2024 demographic and health survey records birth registration among children under five at 33.5% nationally: 55.4% in urban areas and 24.3% in rural areas. The urban–rural gap is 31.1 percentage points. These are population estimates from before the recent e-service initiative, not a platform performance score. [03]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Population",
+          "Birth registration"
+        ],
+        [
+          "DRC national",
+          "33.5"
+        ],
+        [
+          "Urban",
+          "55.4"
+        ],
+        [
+          "Rural",
+          "24.3"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Usual residents under five. Registration includes children with and without a certificate; national and subgroup summaries are not additive."
+    },
+    {
+      "type": "p",
+      "text": "Digitizing an application screen does not register the underlying birth. The workflow must connect a declaration, verification and issuance, with a way to resolve mistakes. There are useful organizational precedents: UNICEF described a Katana arrangement in 2022 through which maternity staff and civil-registration agents handled declarations and returned certificates at the maternity facility. This programme account is not a national impact evaluation. It illustrates how moving information between institutions can reduce a family’s coordination burden. [11]"
+    },
+    {
+      "type": "h3",
+      "text": "Ebola financing: reported money needs a consistent trail"
+    },
+    {
+      "type": "p",
+      "text": "In its 15 October 2026 clarification, Africa CDC reported approximately US$962 million disbursed directly to implementing partners. Organizations participating in the relevant meeting declared US$220 million received: US$120 million spent and US$100 million available. [04]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Snapshot",
+          "Reported spent",
+          "Reported available",
+          "Outside reporting view"
+        ],
+        [
+          "15 October 2026",
+          "120",
+          "100",
+          "742"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Historical agency report. YNK arithmetic: 962 - 120 - 100 = 742. Declarations covered 22.9% of reported disbursements. The remainder is a reporting gap, not evidence of theft, zero delivery or the December position."
+    },
+    {
+      "type": "p",
+      "text": "The engineering task is to reconcile dates, recipients, payment status and supporting records without counting successive transfers as new resources. The institutional task is to obtain truthful, timely reporting and investigate unresolved differences. A model can help flag inconsistencies; it cannot independently certify a facility receipt from an aggregate announcement."
+    },
+    {
+      "type": "p",
+      "text": "Nor does a better ledger remove every delivery constraint. The joint response statement of 15 November documented operational progress alongside attacks, displacement and restricted access. This is direct evidence that information and safe service delivery face different bottlenecks. [14]"
+    },
+    {
+      "type": "h3",
+      "text": "Forest-carbon finance: evidence can be a condition for payment"
+    },
+    {
+      "type": "p",
+      "text": "The World Bank’s June 2025 announcement reported a US$19.47 million payment to the DRC for 3.89 million tonnes of reduced carbon emissions in Mai-Ndombe. It describes independent verification in the crediting process and a benefit-sharing plan. [06]"
+    },
+    {
+      "type": "p",
+      "text": "This provides a concrete link between documenting a result and accessing finance. Maintaining comparable observations, methods and traceable evidence matters to that process. It does not establish the marginal financial return from data engineering, the validity of every future credit or receipt of funds by each intended community. Environmental measurement and the distribution of benefits require their own checks."
+    },
+    {
+      "type": "h2",
+      "text": "Why substantial effort can coexist with fragile results"
+    },
+    {
+      "type": "p",
+      "text": "There is documented investment. The World Bank’s 2024 DRC project factsheet describes a US$400 million IDA credit and €100 million in AFD co-financing for digital transformation. These are separately denominated financing amounts, not an expenditure total or proof of completed services. They show why the explanation cannot simply be “nobody is trying.” [05]"
+    },
+    {
+      "type": "p",
+      "text": "A new platform addresses only part of a service. The table below is our diagnostic synthesis of constraints that can persist. Their importance must be established locally; it is not a measured ranking of African countries."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Bottleneck",
+          "Contribution from data engineering",
+          "Constraint that can remain"
+        ],
+        [
+          "Incomplete source records",
+          "Validate fields, preserve provenance and identify coverage gaps.",
+          "Staff must reach people and record real events; missing facts need verification."
+        ],
+        [
+          "Separate agency systems",
+          "Exchange necessary records using agreed formats and definitions.",
+          "Agencies must agree on authority, permitted uses and responsibility for correction."
+        ],
+        [
+          "Unreliable reporting",
+          "Expose missing submissions, conflicting figures and revision histories.",
+          "Officials and partners must report honestly and face credible review."
+        ],
+        [
+          "Maintenance and skills",
+          "Automate checks and document operations.",
+          "Recurring budgets, staff retention and management continuity are still needed."
+        ],
+        [
+          "Physical delivery barriers",
+          "Improve visibility of stock, queues and disruptions.",
+          "Funding, transport, safety, medicines and frontline capacity can remain binding."
+        ],
+        [
+          "Trust and unequal access",
+          "Limit access, record changes and support assisted channels.",
+          "People need understandable rules, meaningful redress and protection from misuse."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "What engineering can improve, and what still needs an institutional response"
+    },
+    {
+      "type": "p",
+      "text": "Some bottlenecks can also move. Once records become faster to verify, issuance or transport may become the limiting step. That does not make the information investment useless. It means the next constraint needs attention. Equally, technically correct records can support harmful policies. Reliability is a necessary consideration in many services; it is not a substitute for public accountability."
+    },
+    {
+      "type": "h2",
+      "text": "Outsourcing can accelerate delivery and deepen dependence"
+    },
+    {
+      "type": "p",
+      "text": "Buying expertise can be sensible. A specialist team may supply scarce skills, operating experience and capacity that would take time to assemble internally. Shared or commercial infrastructure may also offer scale and resilience. The comparison should include the realistic quality and cost of the internal alternative."
+    },
+    {
+      "type": "p",
+      "text": "The procurement trap is that an institution with little technical capacity may also struggle to judge the supplier it needs. The World Bank’s ID4D procurement guidance explicitly connects limited internal expertise with higher-cost and lock-in risks. It emphasizes data control, transferable systems, support arrangements and access to source code in its identification-system context. Extending these concerns to broader public data systems is an analytical inference. [08]"
+    },
+    {
+      "type": "p",
+      "text": "Lock-in is not peculiar to Africa. The UK competition authority’s July 2025 cloud investigation identified commercial and technical barriers to switching providers, including data-transfer charges and incompatible interfaces. Its 2026 report describes subsequent work to improve choice. Those findings identify mechanisms to examine; they do not quantify an African institution’s costs or establish that every cloud contract has the same terms. [09] [15]"
+    },
+    {
+      "type": "p",
+      "text": "Outsourcing can backfire when rapid delivery leaves nobody on the client side able to explain a transformation, verify a result, change an access rule or operate through a supplier transition. A low initial price may conceal integration, continuing support and exit costs. These are risks to test in a particular arrangement, rather than inevitable consequences of contracting."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Model",
+          "Potential advantage",
+          "Condition that can undermine it"
+        ],
+        [
+          "Predominantly in-house",
+          "Institutional knowledge and direct control over changes.",
+          "Underfunding, skill gaps, weak security or dependence on a few individuals."
+        ],
+        [
+          "Broad supplier operation",
+          "Access to specialist capacity and a more complete operating service.",
+          "Weak independent oversight, opaque dependencies or an unaffordable transition."
+        ],
+        [
+          "Shared delivery",
+          "External execution combined with a capable institutional team.",
+          "Unclear responsibilities or knowledge transfer that never becomes practical competence."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Delivery options: an analytical comparison, not a universal ranking"
+    },
+    {
+      "type": "p",
+      "text": "A domestic supplier can create dependence. An international or regional partner can help build local competence. Nationality alone is an inadequate quality test. A more useful question is what the institution can independently understand, verify and continue doing after the engagement."
+    },
+    {
+      "type": "h2",
+      "text": "Control has to be practical, and accountable to people"
+    },
+    {
+      "type": "p",
+      "text": "Server location matters to jurisdiction, continuity and security. It does not by itself establish effective control. An institution can host data domestically while remaining unable to interpret the schema or recover a service without one contractor. A cross-border arrangement raises different questions about enforceable safeguards and continuity; it is not automatically either appropriate or inappropriate."
+    },
+    {
+      "type": "p",
+      "text": "The African Union’s Data Policy Framework distinguishes sovereignty from localisation and calls for consideration of capacity, costs and rights. It also supports beneficial data flows. This is a policy framework, not a uniform law applying identically in every member state. [10]"
+    },
+    {
+      "type": "p",
+      "text": "Our practical test is whether authorized institutional staff can trace a result to its source, review changes, correct errors and demonstrate a workable transition. Ownership language on paper is weaker evidence than an independently witnessed restoration or migration exercise. That capability does not require every component to be written or hosted nationally."
+    },
+    {
+      "type": "p",
+      "text": "Institutional control must also have limits. Collecting more information and connecting more databases can increase surveillance and exclusion risks. Public value depends on appropriate purposes, restricted access, independent oversight and a way for affected people to challenge errors. The World Bank’s social-contract approach makes trust and equitable benefit part of the data question. [13]"
+    },
+    {
+      "type": "h2",
+      "text": "Measure the service result as well as the system"
+    },
+    {
+      "type": "p",
+      "text": "Counts of platforms, training sessions and models are useful activity measures. They do not establish that a family obtained a document or a clinic received supplies. The indicators below are proposed analytical measures, not reported improvements or contractual targets. A comparable project-level baseline has not been established in this review."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Measure",
+          "What to establish"
+        ],
+        [
+          "Completeness and timeliness",
+          "Expected records received and validated by an agreed cutoff, with exclusions and missing submissions visible."
+        ],
+        [
+          "Completed service and user burden",
+          "Valid outcomes, pending and abandoned cases, time from first attempt, visits and total user costs."
+        ],
+        [
+          "Equitable access",
+          "Comparable results by location and assistance needs; use independent population information to examine people absent from the service database."
+        ],
+        [
+          "Correction and continuity",
+          "Time to resolve an error, tested recovery and whether authorized staff can operate through a supplier change."
+        ],
+        [
+          "Cost of sustained operation",
+          "Build, integration, hosting, field support, staff, security, maintenance and transition costs over the same service scope and period."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Evidence that would distinguish technical progress from public benefit"
+    },
+    {
+      "type": "p",
+      "text": "Three outcomes are possible. Information may improve while service delivery stays unchanged. Both may improve while outside factors explain some of the gain. Or automation may increase speed while widening exclusion. These are conditional evaluation paths, not quantified forecasts. Comparisons need consistent definitions, case mix and a credible design before any change is attributed to engineering or AI."
+    },
+    {
+      "type": "h2",
+      "text": "The stakes extend beyond keeping systems online"
+    },
+    {
+      "type": "p",
+      "text": "A society can survive without the modern profession of data engineering. Delivering dependable services at scale nevertheless requires the capabilities it contributes, alongside people who establish facts, govern their use and act on them."
+    },
+    {
+      "type": "p",
+      "text": "For African countries pursuing AI, the durable question is whether institutions can turn local events into trustworthy, usable evidence and then deliver a service people can obtain and contest. External expertise may accelerate that work. It becomes a source of fragility when the institution loses the ability to understand, verify or continue it."
+    },
+    {
+      "type": "p",
+      "text": "The decisive test arrives after a launch: a record is wrong, a connection fails, a supplier changes or a citizen needs help. Who can resolve the problem, and who remains accountable for the result?"
+    },
+    {
+      "type": "h2",
+      "text": "Method and evidence boundaries"
+    },
+    {
+      "type": "p",
+      "text": "This diagnostic article combines the evidence threads used in YNK’s DRC e-service and Ebola-financing studies with primary-source checks completed on 2 December 2026. It examines mechanisms; it does not estimate the causal contribution of data engineering to national development."
+    },
+    {
+      "type": "p",
+      "text": "The charts preserve different dates, geographic boundaries and denominators. ITU figures are regional estimates; birth registration is a household-survey estimate; financing figures are attributed agency reports from a historical meeting. They are not combined into a readiness score. The national survey table was available through indexed primary-source text although direct full-PDF retrieval failed during this review."
+    },
+    {
+      "type": "p",
+      "text": "Arithmetic differences and shares are labelled as YNK calculations. No GDP gain, corruption-loss estimate, outsourcing return, staffing forecast or service-impact projection is supported by the material reviewed. The outsourcing comparisons and evaluation paths are analytical judgments. No transaction-level records, private contracts, citizen identifiers or field interviews were accessed."
+    },
+    {
+      "type": "h2",
+      "text": "Sources and data dates"
+    },
+    {
+      "type": "ol",
+      "items": [
+        {
+          "text": "S01 · International Telecommunication Union Facts and Figures 2026: Internet use 2026 estimates; released November 2026",
+          "runs": [
+            {
+              "text": "S01 · International Telecommunication Union",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Facts and Figures 2026: Internet use",
+              "href": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/"
+            },
+            {
+              "text": " 2026 estimates; released November 2026"
+            }
+          ]
+        },
+        {
+          "text": "S02 · World Bank / Tracking SDG 7 partner agencies 655 Million People Still Without Electricity Underscore Urgent Need to Deliver Universal Energy Access 24 June 2026; includes 2024 access data",
+          "runs": [
+            {
+              "text": "S02 · World Bank / Tracking SDG 7 partner agencies",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "655 Million People Still Without Electricity Underscore Urgent Need to Deliver Universal Energy Access",
+              "href": "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access"
+            },
+            {
+              "text": " 24 June 2026; includes 2024 access data"
+            }
+          ]
+        },
+        {
+          "text": "S03 · INS / ESP Kinshasa / ICF EDS-RDC III 2023–2024, table 20.2, printed page 506 2023–2024 survey; report 2025",
+          "runs": [
+            {
+              "text": "S03 · INS / ESP Kinshasa / ICF",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "EDS-RDC III 2023–2024, table 20.2, printed page 506",
+              "href": "https://www.unicef.org/drcongo/media/12811/file/RDC-EDS-III.pdf#page=550"
+            },
+            {
+              "text": " 2023–2024 survey; report 2025"
+            }
+          ]
+        },
+        {
+          "text": "S04 · Africa CDC Communiqué on financing of the Ebola response in the DRC 15 October 2026; historical meeting snapshot",
+          "runs": [
+            {
+              "text": "S04 · Africa CDC",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Communiqué on financing of the Ebola response in the DRC",
+              "href": "https://africacdc.org/news-item/communique-dafrica-cdc-sur-le-financement-de-la-riposte-a-lepidemie-debola-en-rdc/"
+            },
+            {
+              "text": " 15 October 2026; historical meeting snapshot"
+            }
+          ]
+        },
+        {
+          "text": "S05 · World Bank Inclusive Digitalization in Eastern and Southern Africa Program: Democratic Republic of Congo 27 June 2024",
+          "runs": [
+            {
+              "text": "S05 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Inclusive Digitalization in Eastern and Southern Africa Program: Democratic Republic of Congo",
+              "href": "https://www.worldbank.org/en/news/factsheet/2024/06/27/inclusive-digitalization-in-eastern-and-southern-africa-program-democratic-republic-of-congo-afe-drc"
+            },
+            {
+              "text": " 27 June 2024"
+            }
+          ]
+        },
+        {
+          "text": "S06 · World Bank DRC Communities Set to Benefit as Country Receives $19.47 Million for Reducing Deforestation Emissions 6 June 2025",
+          "runs": [
+            {
+              "text": "S06 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "DRC Communities Set to Benefit as Country Receives $19.47 Million for Reducing Deforestation Emissions",
+              "href": "https://www.worldbank.org/en/news/press-release/2025/06/06/drc-afe-communities-set-to-benefit-as-country-receives-19-47-million-for-reducing-deforestation-emissions"
+            },
+            {
+              "text": " 6 June 2025"
+            }
+          ]
+        },
+        {
+          "text": "S07 · World Bank World Development Report 2026: The Promise of Artificial Intelligence 2026; reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S07 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "World Development Report 2026: The Promise of Artificial Intelligence",
+              "href": "https://www.worldbank.org/en/publication/wdr2026"
+            },
+            {
+              "text": " 2026; reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S08 · World Bank ID4D Practitioner’s Guide: Procurement Undated guidance; reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S08 · World Bank ID4D",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Practitioner’s Guide: Procurement",
+              "href": "https://id4d.worldbank.org/guide/4-procurement"
+            },
+            {
+              "text": " Undated guidance; reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S09 · UK Competition and Markets Authority Cloud services market investigation: summary of final decision 31 July 2025; especially paragraphs 23–28",
+          "runs": [
+            {
+              "text": "S09 · UK Competition and Markets Authority",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Cloud services market investigation: summary of final decision",
+              "href": "https://assets.publishing.service.gov.uk/media/688b20e6ff8c05468cb7b120/summary_of_final_decision.pdf"
+            },
+            {
+              "text": " 31 July 2025; especially paragraphs 23–28"
+            }
+          ]
+        },
+        {
+          "text": "S10 · African Union AU Data Policy Framework Adopted 2022; current linked English edition reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S10 · African Union",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "AU Data Policy Framework",
+              "href": "https://www.au.int/sites/default/files/documents/42078-doc-DATA-POLICY-FRAMEWORKS-2024-ENG-V2.pdf"
+            },
+            {
+              "text": " Adopted 2022; current linked English edition reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S11 · UNICEF DRC Rapprocher les services d’Etat-civil des populations 15 February 2022",
+          "runs": [
+            {
+              "text": "S11 · UNICEF DRC",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Rapprocher les services d’Etat-civil des populations",
+              "href": "https://www.unicef.org/drcongo/recits/rapprocher-les-services-detat-civil-des-populations"
+            },
+            {
+              "text": " 15 February 2022"
+            }
+          ]
+        },
+        {
+          "text": "S12 · Rwanda Information Society Authority e-Services Reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S12 · Rwanda Information Society Authority",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "e-Services",
+              "href": "https://www.risa.gov.rw/services/e-services"
+            },
+            {
+              "text": " Reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S13 · World Bank World Development Report 2021: The social contract for data 2021",
+          "runs": [
+            {
+              "text": "S13 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "World Development Report 2021: The social contract for data",
+              "href": "https://wdr2021.worldbank.org/stories/the-social-contract-for-data/"
+            },
+            {
+              "text": " 2021"
+            }
+          ]
+        },
+        {
+          "text": "S14 · Africa CDC / UNFPA / UNICEF / WFP / WHO Six months on, accessing hard-to-reach communities key to halting Ebola outbreak 15 November 2026",
+          "runs": [
+            {
+              "text": "S14 · Africa CDC / UNFPA / UNICEF / WFP / WHO",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Six months on, accessing hard-to-reach communities key to halting Ebola outbreak",
+              "href": "https://africacdc.org/news-item/six-months-on-accessing-hard-to-reach-communities-key-to-halting-ebola-outbreak/"
+            },
+            {
+              "text": " 15 November 2026"
+            }
+          ]
+        },
+        {
+          "text": "S15 · UK Competition and Markets Authority Annual report on concurrency for 2026 2026; cloud-services section",
+          "runs": [
+            {
+              "text": "S15 · UK Competition and Markets Authority",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Annual report on concurrency for 2026",
+              "href": "https://www.gov.uk/government/publications/annual-report-on-concurrency-2026/annual-report-on-concurrency-for-2026"
+            },
+            {
+              "text": " 2026; cloud-services section"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Independent YNK Tech analysis. Source reports remain the responsibility of their publishers. No endorsement is implied."
+    }
+  ]
+}
