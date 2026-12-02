@@ -71,17 +71,19 @@ export default function StudioAccess({ children }) {
         </>
       ) : (
         <section className="is-shield" aria-labelledby="studio-access-title">
-          <span className="section-tag">{c.tag}</span>
-          <span className="is-shield-icon" aria-hidden="true">
-            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M24 3 6 10v12c0 12 18 23 18 23s18-11 18-23V10z" />
-              <rect x="17" y="21" width="14" height="12" rx="2" /><path d="M20 21v-4a4 4 0 0 1 8 0v4" />
-            </svg>
-          </span>
-          <h2 className="hub-title" id="studio-access-title"><span className="text-gradient">{c.access.title}</span></h2>
-          <p>{c.access.text}</p>
+          <div className="is-shield-copy">
+            <span className="is-shield-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M24 3 6 10v12c0 12 18 23 18 23s18-11 18-23V10z" />
+                <rect x="17" y="21" width="14" height="12" rx="2" /><path d="M20 21v-4a4 4 0 0 1 8 0v4" />
+              </svg>
+            </span>
+            <span className="section-tag">{c.tag}</span>
+            <h2 className="hub-title" id="studio-access-title"><span className="text-gradient">{c.access.title}</span></h2>
+            <p>{c.access.text}</p>
+          </div>
           {restoring ? <p role="status">{c.access.restoring}</p> : <GoogleSignIn />}
-          <a className="hub-link" href="#project-brief">{c.access.brief}</a>
+          <a className="hub-link is-shield-brief" href="#project-brief">{c.access.brief}</a>
         </section>
       )}
     </div>

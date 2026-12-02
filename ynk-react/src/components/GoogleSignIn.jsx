@@ -53,13 +53,13 @@ export default function GoogleSignIn() {
         let lastWidth = 0
         const renderButton = () => {
           if (!active || !buttonRef.current) return
-          const width = Math.floor(Math.min(320, buttonRef.current.clientWidth))
+          const width = Math.floor(Math.min(360, buttonRef.current.clientWidth))
           if (!width || width === lastWidth) return
           lastWidth = width
           buttonRef.current.replaceChildren()
           google.renderButton(buttonRef.current, {
-            type: 'standard', theme: 'filled_black', shape: 'pill', size: 'large',
-            text: 'signin_with', width: String(width), locale: language,
+            type: 'standard', theme: 'outline', shape: 'pill', size: 'large',
+            text: 'continue_with', width: String(width), locale: language,
           })
         }
         renderButton()
@@ -76,11 +76,11 @@ export default function GoogleSignIn() {
   }, [attempt, language, signIn])
 
   return (
-    <div className="is-signin-panel">
+    <div className="is-signin-panel" aria-busy={restoring || verifying || status === 'loading'}>
       <div className="is-google-button" ref={buttonRef} hidden={status === 'unavailable' || verifying || restoring} />
-      <p role="status" aria-live="polite">
-        {restoring ? c.restoring : verifying ? c.verifying : status === 'ready' ? c.privacy : c[status]}
-      </p>
+      {(restoring || verifying || status !== 'ready') && <p className="is-signin-status" role="status" aria-live="polite">
+        {restoring ? c.restoring : verifying ? c.verifying : c[status]}
+      </p>}
       {error && <p className="sp-error" role="alert">{c[error]}</p>}
       {storageWarning && <p role="status">{c.storageWarning}</p>}
       {status === 'unavailable' && <button type="button" className="btn btn-ghost hub-btn-round" onClick={() => {
@@ -88,7 +88,11 @@ export default function GoogleSignIn() {
         setStatus('loading')
         setAttempt((n) => n + 1)
       }}>{c.retry}</button>}
-      <p>{c.remember}</p>
+      <p className="is-signin-privacy">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
+        <span>{c.privacy}</span>
+      </p>
+      <p className="is-signin-remember">{c.remember}</p>
     </div>
   )
 }

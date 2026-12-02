@@ -3214,6 +3214,11 @@ img {
 
 .is-demo,
 .is-shield {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+    align-items: center;
+    gap: 24px 32px;
+    text-align: left;
     padding: clamp(20px, 4vw, 36px);
     margin-bottom: 24px;
     border: 1px solid rgba(41, 181, 232, 0.3);
@@ -3252,36 +3257,70 @@ img {
 }
 
 .is-shield-icon {
-    display: grid;
+    display: inline-grid;
     place-items: center;
-    width: 88px;
-    height: 88px;
-    margin: 24px auto;
+    width: 56px;
+    height: 56px;
+    margin: 0 12px 20px 0;
+    vertical-align: middle;
     border: 1px solid rgba(41, 181, 232, 0.4);
-    border-radius: 24px;
+    border-radius: 16px;
     background: linear-gradient(135deg, rgba(41, 181, 232, 0.2), rgba(6, 182, 212, 0.05));
     box-shadow: 0 0 36px rgba(41, 181, 232, 0.16);
     color: var(--color-accent);
 }
 
 .is-shield .hub-title {
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin: 0 0 12px;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.2;
+}
+
+.is-shield-copy p {
+    margin: 0;
+    line-height: 1.7;
 }
 
 .is-signin-panel {
     width: 100%;
-    max-width: 360px;
-    margin: 24px auto 0;
-    padding: 18px;
-    border: 1px solid rgba(41, 181, 232, 0.4);
-    border-radius: 24px;
-    background: rgba(11, 17, 32, 0.65);
-    box-shadow: 0 8px 32px rgba(41, 181, 232, 0.12);
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 24px;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 20px;
+    background: rgba(5, 12, 24, 0.4);
+    text-align: center;
 }
 
 .is-signin-panel p {
-    margin-bottom: 0;
+    margin: 16px 0 0;
     font-size: 0.8rem;
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+}
+
+.is-signin-panel .sp-error {
+    color: var(--color-error, #fca5a5);
+}
+
+.is-signin-privacy {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+}
+
+.is-signin-privacy svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: var(--color-accent);
+}
+
+.is-signin-panel .is-signin-remember {
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
 }
 
 .is-google-button:not([hidden]) {
@@ -3289,13 +3328,26 @@ img {
     justify-content: center;
     min-height: 44px;
     width: 100%;
-    max-width: 320px;
+    max-width: 360px;
     margin-inline: auto;
 }
 
-.is-shield .hub-link {
-    display: block;
-    margin-top: 20px;
+.is-shield-brief {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+    .is-shield {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .is-shield .is-signin-panel {
+        max-width: none;
+        padding: 20px 16px;
+    }
 }
 
 .is-account {
@@ -3311,15 +3363,16 @@ img {
     position: fixed;
     inset: 0;
     margin: auto;
-    width: min(440px, calc(100% - 32px));
+    width: min(480px, calc(100% - 32px));
     max-height: calc(100dvh - 48px);
     overflow-y: auto;
-    padding: 48px 24px 28px;
-    border: 1px solid rgba(41, 181, 232, 0.4);
+    padding: 32px;
+    border: 1px solid rgba(41, 181, 232, 0.3);
     border-radius: 24px;
-    background: linear-gradient(145deg, #131c31, #0b1120);
+    background: radial-gradient(ellipse at 0 0, rgba(41, 181, 232, 0.14), transparent 65%),
+        linear-gradient(145deg, #131c31, #0b1120);
     color: var(--color-text-primary);
-    text-align: center;
+    text-align: left;
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
 }
 
@@ -3328,19 +3381,97 @@ img {
     backdrop-filter: blur(8px);
 }
 
+.account-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.account-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(41, 181, 232, 0.4);
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(41, 181, 232, 0.2), rgba(41, 181, 232, 0.03));
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+
+.account-brand-label {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
 .account-dialog h2 {
-    margin: 20px 0;
+    max-width: 350px;
+    margin: 0 0 12px;
+    font-size: clamp(1.6rem, 5vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
 }
 
-.account-dialog > .btn {
-    margin: 8px;
+.account-intro {
+    margin: 0 0 28px;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.7;
 }
 
-.account-dialog-close {
+.account-dialog .is-signin-panel {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+.account-actions {
+    display: grid;
+    gap: 12px;
+}
+
+.account-brief {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.account-brief svg {
+    flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+    .account-dialog {
+        padding: 28px 24px;
+    }
+}
+
+.account-dialog-close.btn {
     position: absolute;
-    top: 8px;
-    right: 8px;
-    padding: 8px;
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 0;
+    border-radius: 50%;
 }
 
 .nav-account-item {
