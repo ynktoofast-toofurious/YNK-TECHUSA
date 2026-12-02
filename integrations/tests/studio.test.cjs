@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 const { readFileSync } = require('node:fs')
 const { join } = require('node:path')
 const vm = require('node:vm')
-const { createHash } = require('node:crypto')
+const { createHash, randomUUID } = require('node:crypto')
 
 const source = readFileSync(join(__dirname, '..', 'google-apps-script', 'Studio.gs'), 'utf8')
 const token = 'header.payload.signature'
@@ -12,10 +12,17 @@ const clientId = 'test.apps.googleusercontent.com'
 function studio(overrides = {}) {
   const cache = new Map()
   const properties = { STUDIO_GOOGLE_CLIENT_ID: clientId, STUDIO_ASSET_FOLDER_ID: 'test-folder' }
-  const claims = { aud: clientId, iss: 'https://accounts.google.com', sub: '123456789', exp: Math.floor(Date.now() / 1000) + 3600, email_verified: 'true' }
+  const claims = { aud: clientId, iss: 'https://accounts.google.com', sub: '123456789', exp: Math.floor(Date.now() / 1000) + 3600, email_verified: 'true', email: 'snow@example.test' }
   const context = vm.createContext({
     console: { error() {}, warn() {} },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: (key) => properties[key] || '' }) },
+    PropertiesService: { getScriptProperties: () => ({
+      getProperty: (key) => properties[key] || '',
+      getProperties: () => ({ ...properties }),
+      setProperty: (key, value) => { properties[key] = value },
+      deleteProperty: (key) => { delete properties[key] },
+    }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    Utilities: { getUuid: randomUUID },
     CacheService: { getScriptCache: () => ({ get: (key) => cache.get(key), put: (key, value) => cache.set(key, value) }) },
     UrlFetchApp: { fetch: () => ({ getResponseCode: () => 200, getContentText: () => JSON.stringify(claims) }) },
     sha256_: (value) => createHash('sha256').update(value).digest('hex'),
@@ -67,6 +74,73 @@ test('a signed-in user cannot poll another user’s generation job', () => {
   const { context } = studio()
   context.studioJobRead_ = () => ({ u: 'different-user' })
   assert.equal(context.studioStatus_({ token, job: 'valid-signed-job' }).error, 'invalid')
+})
+
+test('Google sign-in issues a 30-day opaque session and email-derived greeting', () => {
+  const { context, claims, properties, cache } = studio()
+  const before = Date.now()
+  const result = context.studioSignIn_(token)
+  assert.equal(result.ok, true)
+  assert.match(result.token, /^YNK-SESSION-[a-f0-9]{64}$/)
+  assert.equal(result.greeting, 'Snow')
+  assert.ok(result.expires >= before + 30 * 86400000)
+  const key = Object.keys(properties).find((key) => key.startsWith('STUDIO_SESSION_'))
+  assert.ok(key)
+  assert.equal(JSON.stringify(properties).includes(result.token), false)
+  assert.equal(properties[key].includes(claims.email), false)
+  assert.equal(properties[key].includes(claims.sub), false)
+  claims.exp = 1
+  cache.clear()
+  assert.equal(context.studioUser_(result.token).greeting, 'Snow')
+})
+
+test('remembered sessions reject tampering, expiry and changed OAuth audience', () => {
+  for (const change of ['token', 'expiry', 'audience']) {
+    const { context, properties } = studio()
+    const result = context.studioSignIn_(token)
+    let value = result.token
+    if (change === 'token') value = value.slice(0, -1) + (value.endsWith('0') ? '1' : '0')
+    if (change === 'audience') properties.STUDIO_GOOGLE_CLIENT_ID = 'other.apps.googleusercontent.com'
+    if (change === 'expiry') {
+      const key = Object.keys(properties).find((key) => key.startsWith('STUDIO_SESSION_'))
+      const saved = JSON.parse(properties[key])
+      saved.expires = Date.now() - 1
+      properties[key] = JSON.stringify(saved)
+    }
+    assert.equal(context.studioSessionRead_(value).error, 'auth_required', change)
+  }
+})
+
+test('sign-in refreshes legacy cached verification before persisting the greeting', () => {
+  const { context, cache } = studio()
+  context.studioUser_(token)
+  for (const [key, value] of cache) {
+    const saved = JSON.parse(value)
+    delete saved.greeting
+    cache.set(key, JSON.stringify(saved))
+  }
+  assert.equal(context.studioSignIn_(token).greeting, 'Snow')
+})
+
+test('sign-out revokes sessions immediately and sessions cannot mint new sessions', () => {
+  const { context } = studio()
+  const result = context.studioSignIn_(token)
+  assert.equal(context.studioSignIn_(result.token).error, 'auth_required')
+  assert.equal(context.studioSignOut_(result.token).ok, true)
+  assert.equal(context.studioUser_(result.token).error, 'auth_required')
+  assert.equal(context.studioSignOut_(result.token).ok, true)
+  assert.equal(context.studioSignIn_('invalid').error, 'auth_required')
+})
+
+test('sign-in cleans up only expired session records and enforces storage capacity', () => {
+  const { context, properties } = studio()
+  properties.UNRELATED_SETTING = 'keep'
+  properties.STUDIO_SESSION_expired = JSON.stringify({ expires: 1 })
+  assert.equal(context.studioSignIn_(token).ok, true)
+  assert.equal(properties.STUDIO_SESSION_expired, undefined)
+  assert.equal(properties.UNRELATED_SETTING, 'keep')
+  for (let i = 0; i < 499; i++) properties[`STUDIO_SESSION_fixture${i}`] = JSON.stringify({ expires: Date.now() + 86400000 })
+  assert.equal(context.studioSignIn_(token).error, 'auth_unavailable')
 })
 
 function files(names) {

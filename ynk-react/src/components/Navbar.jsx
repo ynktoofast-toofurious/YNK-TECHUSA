@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useAccess } from '../context/AccessContext'
+import { useIdentity } from '../context/IdentityContext'
 import { LANGUAGES } from '../i18n/languages'
 import { hasUnseenLatest } from '../content/latest'
 import { ArrowRight, ChevronDown, Globe } from './Icons'
@@ -18,6 +19,9 @@ export default function Navbar() {
   const location = useLocation()
   const { t, language, setLanguage } = useLanguage()
   const { isUnlocked, lock } = useAccess()
+  const { session, restoring, signingOut, openSignIn, signOut, error } = useIdentity()
+  const account = t('project.studio.access')
+  const greeting = session?.greeting ? account.greeting.replace('{name}', session.greeting) : account.signedIn
   const showLatestDot = location.pathname !== '/latest' && hasUnseenLatest()
 
   useEffect(() => {
@@ -83,6 +87,15 @@ export default function Navbar() {
               {t('hubNav.startProject')}
               <ArrowRight size={13} />
             </Link>
+          </li>
+          <li className="nav-account-item">
+            {session ? (
+              <>
+                <span className="nav-account-greeting">{greeting}</span>
+                <button type="button" className="nav-link" disabled={signingOut} onClick={signOut}>{signingOut ? account.signingOut : account.signOut}</button>
+                {error && <p className="sp-error" role="alert">{account[error]}</p>}
+              </>
+            ) : <button type="button" className="nav-link nav-cta" disabled={restoring} onClick={() => { setMenuOpen(false); openSignIn() }}>{restoring ? account.restoring : account.signUp}</button>}
           </li>
         </ul>
 

@@ -3230,6 +3230,12 @@ img {
     margin: 0 auto 24px;
     border-radius: 16px;
     background: linear-gradient(135deg, rgba(41, 181, 232, 0.16), rgba(41, 181, 232, 0.02));
+    cursor: pointer;
+}
+
+.is-demo-screen:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
 }
 
 .is-demo p,
@@ -3299,6 +3305,61 @@ img {
     flex-wrap: wrap;
     gap: 12px;
     margin-bottom: 16px;
+}
+
+.account-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(440px, calc(100% - 32px));
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    padding: 48px 24px 28px;
+    border: 1px solid rgba(41, 181, 232, 0.4);
+    border-radius: 24px;
+    background: linear-gradient(145deg, #131c31, #0b1120);
+    color: var(--color-text-primary);
+    text-align: center;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.account-dialog::backdrop {
+    background: rgba(3, 8, 18, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+.account-dialog h2 {
+    margin: 20px 0;
+}
+
+.account-dialog > .btn {
+    margin: 8px;
+}
+
+.account-dialog-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 8px;
+}
+
+.nav-account-item {
+    display: none;
+}
+
+.nav-account-greeting {
+    display: block;
+    padding: 14px 16px;
+    color: var(--color-accent);
+}
+
+@media (max-width: 1180px) {
+    .nav-account-item {
+        display: block;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--color-border);
+    }
 }
 
 #project-brief {

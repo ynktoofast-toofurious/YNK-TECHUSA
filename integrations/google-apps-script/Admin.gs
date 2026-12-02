@@ -80,10 +80,12 @@ function doPost(e) {
     if (body.action === 'unlock') return json_(verifyUnlock_(body))
     if (body.action === 'ask') return json_(askHub_(body))
     if (body.action === 'studioConfig') return json_(studioConfig_())
-    if (body.action === 'studioSignIn') {
-      const user = studioUser_(body.token)
-      return json_(user.error ? { ok: false, error: user.error } : { ok: true, expires: user.expires })
+    if (body.action === 'studioSignIn') return json_(studioSignIn_(body.token))
+    if (body.action === 'studioSession') {
+      const user = studioSessionRead_(body.token)
+      return json_(user.error ? { ok: false, error: user.error } : { ok: true, expires: user.expires, greeting: user.greeting })
     }
+    if (body.action === 'studioSignOut') return json_(studioSignOut_(body.token))
     if (body.action === 'prototype') return json_(studioPrototype_(body))
     if (body.action === 'prototypeStatus') return json_(studioStatus_(body))
     if (body.action === 'brief') return json_(intakeBrief_(body))

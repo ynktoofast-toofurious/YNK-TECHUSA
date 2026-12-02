@@ -2,10 +2,11 @@
 
 ## Idea Studio: Google sign-in and Drive templates
 
-Prototype creation and refinement require a server-verified Google ID token.
+Prototype creation and refinement require a server-verified sign-in session.
 The project brief remains public. A silent demo video above the sign-in shield
 is served from `public/assets/idea-studio-demo.mp4`, with muted inline autoplay,
-looping and native pause/fullscreen controls. The 1200 x 1080 edit removes the
+looping and no visible playback controls. Click/tap or focus the video and press
+Space/Enter to pause or resume. The 1200 x 1080 edit removes the
 original recording's empty side margins and fills the demo card for readability.
 Keep that 10:9 framing when replacing the walkthrough.
 
@@ -43,11 +44,27 @@ Owner setup (required before this feature can be used):
    and update the existing web-app deployment). Deploy the frontend with the
    owner-applied CSP change. Test with an authorized Google account.
 
-Sign-in fails closed when setup is missing or the widget cannot load. Tokens
-stay in React memory, not browser storage or URLs; Google verifies audience,
-issuer, expiration and verified-email status on the server. Polling jobs are
-bound to the verified account. Signing out or token expiration closes the editor;
-the existing browser-session prototype draft can be restored after sign-in.
+Google sign-up/sign-in is available from the hamburger menu and Start a Project.
+Both entry points share one account session, so signed-in
+visitors can create immediately without signing in again. The greeting uses the
+verified email prefix, not a visitor-supplied name.
+
+The server verifies Google's audience, issuer, expiration and verified-email
+status, then issues an opaque 30-day session token. Only that token is saved in
+this device's localStorage; Google ID tokens and profile details are not persisted
+in the browser. Script Properties hold the session token hash, hashed account ID,
+email-derived greeting, OAuth audience and expiration. No raw session token or
+full email address is stored server-side. Expired records are removed at sign-in;
+storage is capped at 500 active device sessions. Sign-out revokes the server record
+and clears this device's stored token. Other open tabs synchronize through storage
+events, and every returning session is verified before showing the signed-in UI.
+Signing out or expiration closes the editor; existing browser-session drafts remain.
+
+Persistent bearer tokens in this static frontend are readable by same-origin
+JavaScript, so maintain the strict CSP and never add untrusted scripts. The UI
+warns visitors to sign out on shared devices. Google OAuth origin errors must
+still be corrected in Google Cloud; persistence does not bypass Google's checks.
+Deploy the new Apps Script session endpoints before publishing this frontend.
 Missing or inaccessible templates produce an explicit error, not a silent
 generation-from-scratch fallback. Source templates are sent to the configured
 OpenAI service, so this folder must never contain private solutions or other

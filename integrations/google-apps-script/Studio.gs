@@ -164,7 +164,70 @@ function studioConfig_() {
   return { ok: true, clientId, ready: Boolean(clientId && props.getProperty('STUDIO_ASSET_FOLDER_ID')) }
 }
 
+const STUDIO_SESSION_PREFIX = 'STUDIO_SESSION_'
+const STUDIO_SESSION_RE = /^YNK-SESSION-[a-f0-9]{64}$/
+const STUDIO_SESSION_MS = 30 * 86400000
+
+function studioSessionData_(raw) {
+  try { return JSON.parse(raw) } catch (err) {
+    console.warn('Invalid stored studio session record.')
+    return null
+  }
+}
+
+function studioSessionRead_(token) {
+  const value = str_(token)
+  if (!STUDIO_SESSION_RE.test(value)) return { error: 'auth_required' }
+  const props = PropertiesService.getScriptProperties()
+  const key = `${STUDIO_SESSION_PREFIX}${sha256_(value)}`
+  const raw = props.getProperty(key)
+  const data = raw ? studioSessionData_(raw) : null
+  const clientId = str_(props.getProperty('STUDIO_GOOGLE_CLIENT_ID'))
+  if (!data || !clientId || data.audience !== clientId || !(data.expires > Date.now())) return { error: 'auth_required' }
+  return { id: data.id, greeting: data.greeting, expires: data.expires }
+}
+
+function studioSignIn_(token) {
+  const user = studioGoogleUser_(token)
+  if (user.error) return { ok: false, error: user.error }
+  const props = PropertiesService.getScriptProperties()
+  const lock = LockService.getScriptLock()
+  lock.waitLock(10000)
+  try {
+    let active = 0
+    const saved = props.getProperties()
+    Object.keys(saved).filter((key) => key.startsWith(STUDIO_SESSION_PREFIX)).forEach((key) => {
+      const session = studioSessionData_(saved[key])
+      if (!session || !(session.expires > Date.now())) props.deleteProperty(key)
+      else active++
+    })
+    if (active >= 500) {
+      console.warn('Studio session storage capacity reached.')
+      return { ok: false, error: 'auth_unavailable' }
+    }
+    const sessionToken = `YNK-SESSION-${Utilities.getUuid().replace(/-/g, '')}${Utilities.getUuid().replace(/-/g, '')}`
+    const expires = Date.now() + STUDIO_SESSION_MS
+    props.setProperty(`${STUDIO_SESSION_PREFIX}${sha256_(sessionToken)}`, JSON.stringify({
+      id: user.id, greeting: user.greeting, expires, audience: props.getProperty('STUDIO_GOOGLE_CLIENT_ID'),
+    }))
+    return { ok: true, token: sessionToken, expires, greeting: user.greeting }
+  } finally {
+    lock.releaseLock()
+  }
+}
+
+function studioSignOut_(token) {
+  const value = str_(token)
+  if (!STUDIO_SESSION_RE.test(value)) return { ok: false, error: 'auth_required' }
+  PropertiesService.getScriptProperties().deleteProperty(`${STUDIO_SESSION_PREFIX}${sha256_(value)}`)
+  return { ok: true }
+}
+
 function studioUser_(token) {
+  return STUDIO_SESSION_RE.test(str_(token)) ? studioSessionRead_(token) : studioGoogleUser_(token)
+}
+
+function studioGoogleUser_(token) {
   const clientId = str_(PropertiesService.getScriptProperties().getProperty('STUDIO_GOOGLE_CLIENT_ID'))
   if (!clientId) return { error: 'auth_unavailable' }
   const value = str_(token)
@@ -174,7 +237,7 @@ function studioUser_(token) {
   const saved = cache.get(cacheKey)
   if (saved) {
     const user = JSON.parse(saved)
-    if (user.expires > Date.now()) return user
+    if (user.expires > Date.now() && typeof user.greeting === 'string') return user
   }
   const res = UrlFetchApp.fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(value)}`, { muteHttpExceptions: true })
   if (res.getResponseCode() !== 200) return { error: res.getResponseCode() >= 500 ? 'auth_unavailable' : 'auth_required' }
@@ -183,7 +246,8 @@ function studioUser_(token) {
   if (claims.aud !== clientId || !['accounts.google.com', 'https://accounts.google.com'].includes(claims.iss) ||
       !/^\d{1,255}$/.test(str_(claims.sub)) || !(expires > Date.now()) ||
       ![true, 'true'].includes(claims.email_verified)) return { error: 'auth_required' }
-  const user = { id: sha256_(`studio-user|${claims.sub}`), expires }
+  const localName = str_(claims.email).split('@')[0].split('+')[0].replace(/[._-]+/g, ' ').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 40)
+  const user = { id: sha256_(`studio-user|${claims.sub}`), expires, greeting: localName.charAt(0).toUpperCase() + localName.slice(1) }
   cache.put(cacheKey, JSON.stringify(user), Math.min(300, Math.max(1, Math.floor((expires - Date.now()) / 1000))))
   return user
 }

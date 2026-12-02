@@ -83,6 +83,14 @@ export function studioSignIn(token) {
   return post({ action: 'studioSignIn', token })
 }
 
+export function studioSession(token) {
+  return post({ action: 'studioSession', token })
+}
+
+export function studioSignOut(token) {
+  return post({ action: 'studioSignOut', token })
+}
+
 export function prototypeStatus(job, token) {
   return post({ action: 'prototypeStatus', job, token })
 }
