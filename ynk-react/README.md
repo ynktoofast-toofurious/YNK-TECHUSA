@@ -4,8 +4,13 @@
 
 Prototype creation and refinement require a server-verified Google ID token.
 The project brief remains public. A silent demo video above the sign-in shield
-is served from `public/assets/idea-studio-demo.mp4`, with native playback controls
-and no autoplay. Replace that file to update the walkthrough.
+is served from `public/assets/idea-studio-demo.mp4`, with muted inline autoplay,
+looping and native pause/fullscreen controls. The 1200 x 1080 edit removes the
+original recording's empty side margins and fills the demo card for readability.
+Keep that 10:9 framing when replacing the walkthrough.
+
+The sign-in panel uses the YNK cyan/glass treatment around Google's official
+dark, pill-shaped button; the Google-rendered branding remains unchanged.
 
 Owner setup (required before this feature can be used):
 

@@ -3225,9 +3225,8 @@ img {
 .is-demo-screen {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 10 / 9;
     object-fit: contain;
-    max-width: 720px;
     margin: 0 auto 24px;
     border-radius: 16px;
     background: linear-gradient(135deg, rgba(41, 181, 232, 0.16), rgba(41, 181, 232, 0.02));
@@ -3240,15 +3239,52 @@ img {
     max-width: 620px;
 }
 
-.is-shield > svg {
+.is-shield {
+    background: radial-gradient(ellipse at 50% 0, rgba(41, 181, 232, 0.18), transparent 65%),
+        linear-gradient(145deg, rgba(19, 28, 49, 0.96), rgba(11, 17, 32, 0.96));
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(92, 206, 245, 0.12);
+}
+
+.is-shield-icon {
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin: 24px auto;
+    border: 1px solid rgba(41, 181, 232, 0.4);
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(41, 181, 232, 0.2), rgba(6, 182, 212, 0.05));
+    box-shadow: 0 0 36px rgba(41, 181, 232, 0.16);
     color: var(--color-accent);
-    margin-bottom: 16px;
+}
+
+.is-shield .hub-title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.is-signin-panel {
+    width: 100%;
+    max-width: 360px;
+    margin: 24px auto 0;
+    padding: 18px;
+    border: 1px solid rgba(41, 181, 232, 0.4);
+    border-radius: 24px;
+    background: rgba(11, 17, 32, 0.65);
+    box-shadow: 0 8px 32px rgba(41, 181, 232, 0.12);
+}
+
+.is-signin-panel p {
+    margin-bottom: 0;
+    font-size: 0.8rem;
 }
 
 .is-google-button:not([hidden]) {
     display: flex;
     justify-content: center;
     min-height: 44px;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
 }
 
 .is-shield .hub-link {

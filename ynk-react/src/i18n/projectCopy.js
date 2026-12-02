@@ -34,7 +34,7 @@ const projectCopy = {
         tag: 'Idea Studio',
         access: {
           videoTitle: 'See how Idea Studio works',
-          videoText: 'A silent walkthrough of Idea Studio. Use the player controls to pause, replay or view fullscreen.',
+          videoText: 'A closer look at Idea Studio. This silent demo plays automatically and loops. Use the controls to pause or view fullscreen.',
           videoUnavailable: 'This video could not be played in your browser.',
           videoDownload: 'Open the demo video',
           title: 'Sign in to start creating',
@@ -262,7 +262,7 @@ const projectCopy = {
         tag: 'Studio d’idées',
         access: {
           videoTitle: 'Découvrez le fonctionnement du Studio',
-          videoText: 'Une démonstration sans son du Studio. Utilisez les commandes pour mettre en pause, revoir la vidéo ou passer en plein écran.',
+          videoText: 'Découvrez le Studio de plus près. Cette démonstration sans son démarre automatiquement et tourne en boucle. Utilisez les commandes pour mettre en pause ou passer en plein écran.',
           videoUnavailable: 'Cette vidéo ne peut pas être lue dans votre navigateur.',
           videoDownload: 'Ouvrir la vidéo de démonstration',
           title: 'Connectez-vous pour commencer à créer',
@@ -490,7 +490,7 @@ const projectCopy = {
         tag: 'Estudio de ideas',
         access: {
           videoTitle: 'Descubra cómo funciona el Estudio',
-          videoText: 'Una demostración sin sonido del Estudio. Use los controles para pausar, repetir o ver a pantalla completa.',
+          videoText: 'Vea el Estudio más de cerca. Esta demostración sin sonido se reproduce automáticamente y en bucle. Use los controles para pausar o ver a pantalla completa.',
           videoUnavailable: 'No se pudo reproducir este vídeo en su navegador.',
           videoDownload: 'Abrir el vídeo de demostración',
           title: 'Inicie sesión para empezar a crear',

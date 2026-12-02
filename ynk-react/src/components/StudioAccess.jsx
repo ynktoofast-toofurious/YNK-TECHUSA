@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { intakeEnabled, studioConfig, studioSignIn } from '../utils/intake'
 
+const DEMO_URL = '/assets/idea-studio-demo.mp4?v=zoomed'
+
 let googleScript
 function loadGoogle() {
   if (window.google?.accounts?.id) return Promise.resolve(window.google.accounts.id)
@@ -35,6 +37,7 @@ export default function StudioAccess({ children }) {
   useEffect(() => {
     if (!intakeEnabled || session) return
     let active = true
+    let buttonObserver
     async function setup() {
       try {
         const config = await studioConfig()
@@ -59,8 +62,26 @@ export default function StudioAccess({ children }) {
             }
           },
         })
-        buttonRef.current.replaceChildren()
-        google.renderButton(buttonRef.current, { type: 'standard', theme: 'outline', size: 'large', text: 'signin_with', locale: language })
+        let lastWidth = 0
+        const renderButton = () => {
+          if (!active || !buttonRef.current) return
+          const width = Math.floor(Math.min(320, buttonRef.current.clientWidth))
+          if (!width || width === lastWidth) return
+          lastWidth = width
+          buttonRef.current.replaceChildren()
+          google.renderButton(buttonRef.current, {
+            type: 'standard',
+            theme: 'filled_black',
+            shape: 'pill',
+            size: 'large',
+            text: 'signin_with',
+            width: String(width),
+            locale: language,
+          })
+        }
+        renderButton()
+        buttonObserver = new ResizeObserver(renderButton)
+        buttonObserver.observe(buttonRef.current)
         setStatus('ready')
       } catch (err) {
         console.error('Studio sign-in setup:', err)
@@ -68,7 +89,7 @@ export default function StudioAccess({ children }) {
       }
     }
     setup()
-    return () => { active = false }
+    return () => { active = false; buttonObserver?.disconnect() }
   }, [attempt, language, session])
 
   useEffect(() => {
@@ -84,8 +105,10 @@ export default function StudioAccess({ children }) {
       <section className="is-demo" aria-labelledby="studio-demo-title">
         <video
           className="is-demo-screen"
-          src="/assets/idea-studio-demo.mp4"
+          src={DEMO_URL}
           controls
+          autoPlay
+          loop
           playsInline
           muted
           preload="metadata"
@@ -96,11 +119,11 @@ export default function StudioAccess({ children }) {
             setVideoError(true)
           }}
         >
-          {c.access.videoUnavailable} <a href="/assets/idea-studio-demo.mp4">{c.access.videoDownload}</a>
+          {c.access.videoUnavailable} <a href={DEMO_URL}>{c.access.videoDownload}</a>
         </video>
         <h2 id="studio-demo-title">{c.access.videoTitle}</h2>
         <p id="studio-demo-description">{c.access.videoText}</p>
-        {videoError && <p role="alert">{c.access.videoUnavailable} <a className="hub-link" href="/assets/idea-studio-demo.mp4">{c.access.videoDownload}</a></p>}
+        {videoError && <p role="alert">{c.access.videoUnavailable} <a className="hub-link" href={DEMO_URL}>{c.access.videoDownload}</a></p>}
       </section>
       {session ? (
         <>
@@ -116,21 +139,26 @@ export default function StudioAccess({ children }) {
         </>
       ) : (
         <section className="is-shield" aria-labelledby="studio-access-title">
-          <svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-            <path d="M24 3 6 10v12c0 12 18 23 18 23s18-11 18-23V10z" />
-            <rect x="17" y="21" width="14" height="12" rx="2" /><path d="M20 21v-4a4 4 0 0 1 8 0v4" />
-          </svg>
-          <h2 id="studio-access-title">{c.access.title}</h2>
+          <span className="section-tag">{c.tag}</span>
+          <span className="is-shield-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M24 3 6 10v12c0 12 18 23 18 23s18-11 18-23V10z" />
+              <rect x="17" y="21" width="14" height="12" rx="2" /><path d="M20 21v-4a4 4 0 0 1 8 0v4" />
+            </svg>
+          </span>
+          <h2 className="hub-title" id="studio-access-title"><span className="text-gradient">{c.access.title}</span></h2>
           <p>{c.access.text}</p>
-          <div className="is-google-button" ref={buttonRef} hidden={status === 'unavailable' || status === 'verifying'} />
-          <p role="status" aria-live="polite">
-            {status === 'ready' ? c.access.privacy : c.access[status]}
-          </p>
-          {(status === 'unavailable' || status === 'failed') && <button type="button" className="btn btn-ghost hub-btn-round" onClick={() => {
-            buttonRef.current?.replaceChildren()
-            setStatus('loading')
-            setAttempt((n) => n + 1)
-          }}>{c.access.retry}</button>}
+          <div className="is-signin-panel">
+            <div className="is-google-button" ref={buttonRef} hidden={status === 'unavailable' || status === 'verifying'} />
+            <p role="status" aria-live="polite">
+              {status === 'ready' ? c.access.privacy : c.access[status]}
+            </p>
+            {(status === 'unavailable' || status === 'failed') && <button type="button" className="btn btn-ghost hub-btn-round" onClick={() => {
+              buttonRef.current?.replaceChildren()
+              setStatus('loading')
+              setAttempt((n) => n + 1)
+            }}>{c.access.retry}</button>}
+          </div>
           <a className="hub-link" href="#project-brief">{c.access.brief}</a>
         </section>
       )}
