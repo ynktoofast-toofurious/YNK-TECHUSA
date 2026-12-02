@@ -243,7 +243,7 @@ export default function StartProject() {
 
       <section className="sp-body">
         <div className="container sp-layout">
-          <form ref={wizardRef} className="sp-wizard hx-in" style={{ '--d': 3 }} onSubmit={submit} onKeyDown={onKeyDown} noValidate>
+          <form id="project-brief" ref={wizardRef} className="sp-wizard hx-in" style={{ '--d': 3 }} onSubmit={submit} onKeyDown={onKeyDown} noValidate>
             <ol className="sp-steps">
               {p.steps.map((label, i) => (
                 <li key={label}>

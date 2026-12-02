@@ -3,13 +3,12 @@ import react from '@vitejs/plugin-react'
 
 const CSP = [
   "default-src 'self'",
-  "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "script-src 'self' https://accounts.google.com/gsi/client",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
   "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data: blob:",
-  "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.execute-api.us-east-1.amazonaws.com https://ipapi.co",
-  "worker-src 'self' blob:",
-  "frame-src 'self'",
+   "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.execute-api.us-east-1.amazonaws.com https://ipapi.co https://accounts.google.com/gsi/",  "worker-src 'self' blob:",
+  "frame-src 'self' https://accounts.google.com/gsi/",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

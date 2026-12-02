@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext'
 import { checkBuildPass, generatePrototype, intakeEnabled, isBusy, prototypeStatus, requestBuildPass, serviceStatus, submitIdeaTicket } from '../utils/intake'
 import { ArrowRight } from './Icons'
+import StudioAccess from './StudioAccess'
 
 const SESSION_KEY = 'ynk-idea-studio'
 const TRIAL_KEY = 'ynk-studio-trial'
@@ -89,7 +90,11 @@ const passFromHash = () => {
   return PASS_RE.test(code) ? code : ''
 }
 
-export default function IdeaStudio({ initialIdea = '', onBrief }) {
+export default function IdeaStudio(props) {
+  return <StudioAccess>{(token) => <IdeaStudioEditor {...props} token={token} />}</StudioAccess>
+}
+
+function IdeaStudioEditor({ initialIdea = '', onBrief, token }) {
   const { t, language } = useLanguage()
   const c = t('project.studio')
   const saved = readSession()
@@ -111,7 +116,10 @@ export default function IdeaStudio({ initialIdea = '', onBrief }) {
   const frameRef = useRef(null)
   const wrapRef = useRef(null)
   const aliveRef = useRef(true)
-  useEffect(() => () => { aliveRef.current = false }, [])
+  useEffect(() => {
+    aliveRef.current = true
+    return () => { aliveRef.current = false }
+  }, [])
   useEffect(() => {
     serviceStatus().then((s) => { if (aliveRef.current) setPaused(Boolean(s.paused.studio)) })
   }, [])
@@ -157,7 +165,7 @@ export default function IdeaStudio({ initialIdea = '', onBrief }) {
     while (Date.now() - started < MAX_WAIT_MS) {
       await wait(POLL_MS)
       if (!aliveRef.current) return null
-      const res = await prototypeStatus(job).catch(() => ({ ok: true, pending: true }))
+      const res = await prototypeStatus(job, token).catch(() => ({ ok: true, pending: true }))
       if (!res.pending) return res
     }
     return { ok: false, error: 'timeout' }
@@ -171,6 +179,7 @@ export default function IdeaStudio({ initialIdea = '', onBrief }) {
     setStatus('working')
     try {
       let res = await generatePrototype({
+        token,
         idea: idea.trim(),
         language,
         ...(pass ? { pass: pass.code } : { trial: trial?.token || '' }),

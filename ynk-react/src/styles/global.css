@@ -3212,6 +3212,63 @@ img {
     margin: 0 0 20px;
 }
 
+.is-demo,
+.is-shield {
+    padding: clamp(20px, 4vw, 36px);
+    margin-bottom: 24px;
+    border: 1px solid rgba(41, 181, 232, 0.3);
+    border-radius: 24px;
+    background: rgba(41, 181, 232, 0.05);
+    text-align: center;
+}
+
+.is-demo-screen {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    max-width: 720px;
+    margin: 0 auto 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(41, 181, 232, 0.16), rgba(41, 181, 232, 0.02));
+}
+
+.is-demo p,
+.is-shield p {
+    color: var(--color-text-muted);
+    margin: 12px auto 20px;
+    max-width: 620px;
+}
+
+.is-shield > svg {
+    color: var(--color-accent);
+    margin-bottom: 16px;
+}
+
+.is-google-button:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.is-shield .hub-link {
+    display: block;
+    margin-top: 20px;
+}
+
+.is-account {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+#project-brief {
+    scroll-margin-top: calc(var(--nav-height) + 20px);
+}
+
 .is-idea {
     width: 100%;
     min-height: 110px;

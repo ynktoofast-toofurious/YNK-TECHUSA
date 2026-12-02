@@ -75,8 +75,16 @@ export function generatePrototype(data) {
   return post({ action: 'prototype', ...data })
 }
 
-export function prototypeStatus(job) {
-  return post({ action: 'prototypeStatus', job })
+export function studioConfig() {
+  return post({ action: 'studioConfig' })
+}
+
+export function studioSignIn(token) {
+  return post({ action: 'studioSignIn', token })
+}
+
+export function prototypeStatus(job, token) {
+  return post({ action: 'prototypeStatus', job, token })
 }
 
 // { ok, ref } ; the server emails the team and the visitor.
