@@ -71,22 +71,20 @@
       "text": "L’UIT estime l’utilisation d’Internet en 2026 à 42 % dans sa région Afrique, contre 76 % dans le monde, soit un écart de 34 points de pourcentage. Cette région ne correspond pas à tout le continent. Une estimation de l’utilisation d’Internet ne mesure ni la qualité des bases publiques ni le nombre de personnes absentes de tout registre administratif. [01]"
     },
     {
-      "type": "table",
-      "rows": [
-        [
-          "Population",
-          "Utilisation d’Internet"
-        ],
-        [
-          "Région Afrique de l’UIT",
-          "42"
-        ],
-        [
-          "Monde",
-          "76"
-        ]
+      "type": "chart",
+      "kind": "bar",
+      "title": "Utilisation d’Internet, 2026",
+      "claim": "estimate",
+      "labels": ["Afrique (UIT)", "Monde"],
+      "series": [
+        { "name": "Utilisation d’Internet", "values": [42, 76] }
       ],
-      "head": true
+      "x": { "label": "Population", "type": "category" },
+      "y": { "label": "Personnes utilisant Internet", "unit": "%" },
+      "source": {
+        "text": "UIT, Facts and Figures 2026",
+        "href": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/"
+      }
     },
     {
       "type": "p",
@@ -117,26 +115,20 @@
       "text": "L’enquête démographique et de santé 2023–2024 en RDC estime l’enregistrement des naissances des enfants de moins de cinq ans à 33,5 % au niveau national : 55,4 % en milieu urbain et 24,3 % en milieu rural. L’écart est de 31,1 points. Ces estimations précèdent la récente initiative de services en ligne ; elles ne constituent pas une note de performance de la plateforme. [03]"
     },
     {
-      "type": "table",
-      "rows": [
-        [
-          "Population",
-          "Naissance enregistrée"
-        ],
-        [
-          "RDC, ensemble",
-          "33.5"
-        ],
-        [
-          "Milieu urbain",
-          "55.4"
-        ],
-        [
-          "Milieu rural",
-          "24.3"
-        ]
+      "type": "chart",
+      "kind": "bar",
+      "title": "Enregistrement des naissances en RDC, 2023–2024",
+      "claim": "estimate",
+      "labels": ["National", "Urbain", "Rural"],
+      "series": [
+        { "name": "Naissance enregistrée", "values": [33.5, 55.4, 24.3] }
       ],
-      "head": true
+      "x": { "label": "Population", "type": "category" },
+      "y": { "label": "Enfants de moins de cinq ans", "unit": "%" },
+      "source": {
+        "text": "Enquête démographique et de santé, RDC 2023–2024",
+        "href": "https://www.unicef.org/drcongo/media/12811/file/RDC-EDS-III.pdf#page=550"
+      }
     },
     {
       "type": "p",
@@ -155,22 +147,21 @@
       "text": "Dans sa clarification du 15 octobre 2026, Africa CDC indiquait qu’environ 962 millions USD avaient été décaissés directement aux partenaires de mise en œuvre. Les organisations présentes à la réunion concernée déclaraient avoir reçu 220 millions USD : 120 millions dépensés et 100 millions disponibles. [04]"
     },
     {
-      "type": "table",
-      "rows": [
-        [
-          "Situation",
-          "Dépenses déclarées",
-          "Solde disponible déclaré",
-          "Hors du périmètre déclaré"
-        ],
-        [
-          "15 octobre 2026",
-          "120",
-          "100",
-          "742"
-        ]
+      "type": "chart",
+      "kind": "stacked-bar",
+      "title": "Financement d’Ebola : un état historique des déclarations",
+      "labels": ["15 oct. 2026"],
+      "series": [
+        { "name": "Dépenses déclarées", "values": [120] },
+        { "name": "Solde disponible déclaré", "values": [100] },
+        { "name": "Hors du périmètre déclaré", "values": [742] }
       ],
-      "head": true
+      "x": { "label": "Situation", "type": "category" },
+      "y": { "label": "Décaissements rapportés", "unit": "millions USD" },
+      "source": {
+        "text": "Africa CDC, 15 octobre 2026 ; écart calculé par YNK",
+        "href": "https://africacdc.org/news-item/communique-dafrica-cdc-sur-le-financement-de-la-riposte-a-lepidemie-debola-en-rdc/"
+      }
     },
     {
       "type": "p",

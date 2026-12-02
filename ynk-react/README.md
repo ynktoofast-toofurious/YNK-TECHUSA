@@ -73,6 +73,16 @@ confidential material.
 Backend regression tests, from the repository root:
 `node --test integrations\tests\studio.test.cjs`.
 
+## Article charts
+
+The article renderer draws native charts only for `type: "chart"` blocks, not
+ordinary tables. Drive HTML exports need the Interactive charts setting enabled
+in YNK Staging (`RICH_BLOCKS`) and tables with supported `data-ynk-chart`,
+`data-title`, and `data-source` attributes. Inspect the exported EN/FR/ES JSON
+before publishing: all editions must contain the intended chart blocks.
+Enabling the setting does not change already-published JSON; re-export the same
+article slug to update it. Redeploying unchanged table blocks cannot restore charts.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

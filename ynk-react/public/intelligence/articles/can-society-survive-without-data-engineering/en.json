@@ -67,22 +67,20 @@
       "text": "ITU estimates Internet use in 2026 at 42% in its Africa region, compared with 76% globally. The difference is 34 percentage points. This regional grouping is not the entire continent, and an Internet-use estimate is neither a measure of government database quality nor a count of people absent from all administrative records. [01]"
     },
     {
-      "type": "table",
-      "rows": [
-        [
-          "Population",
-          "Internet use"
-        ],
-        [
-          "ITU Africa region",
-          "42"
-        ],
-        [
-          "World",
-          "76"
-        ]
+      "type": "chart",
+      "kind": "bar",
+      "title": "Internet use, 2026",
+      "claim": "estimate",
+      "labels": ["Africa (ITU)", "World"],
+      "series": [
+        { "name": "Internet use", "values": [42, 76] }
       ],
-      "head": true
+      "x": { "label": "Population", "type": "category" },
+      "y": { "label": "Individuals using the Internet", "unit": "%" },
+      "source": {
+        "text": "ITU, Facts and Figures 2026",
+        "href": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/"
+      }
     },
     {
       "type": "p",
@@ -113,26 +111,20 @@
       "text": "The DRC’s 2023–2024 demographic and health survey records birth registration among children under five at 33.5% nationally: 55.4% in urban areas and 24.3% in rural areas. The urban–rural gap is 31.1 percentage points. These are population estimates from before the recent e-service initiative, not a platform performance score. [03]"
     },
     {
-      "type": "table",
-      "rows": [
-        [
-          "Population",
-          "Birth registration"
-        ],
-        [
-          "DRC national",
-          "33.5"
-        ],
-        [
-          "Urban",
-          "55.4"
-        ],
-        [
-          "Rural",
-          "24.3"
-        ]
+      "type": "chart",
+      "kind": "bar",
+      "title": "Birth registration in the DRC, 2023–2024",
+      "claim": "estimate",
+      "labels": ["National", "Urban", "Rural"],
+      "series": [
+        { "name": "Birth registration", "values": [33.5, 55.4, 24.3] }
       ],
-      "head": true
+      "x": { "label": "Population", "type": "category" },
+      "y": { "label": "Children under five", "unit": "%" },
+      "source": {
+        "text": "DRC Demographic and Health Survey 2023–2024",
+        "href": "https://www.unicef.org/drcongo/media/12811/file/RDC-EDS-III.pdf#page=550"
+      }
     },
     {
       "type": "p",
@@ -151,22 +143,21 @@
       "text": "In its 15 October 2026 clarification, Africa CDC reported approximately US$962 million disbursed directly to implementing partners. Organizations participating in the relevant meeting declared US$220 million received: US$120 million spent and US$100 million available. [04]"
     },
     {
-      "type": "table",
-      "rows": [
-        [
-          "Snapshot",
-          "Reported spent",
-          "Reported available",
-          "Outside reporting view"
-        ],
-        [
-          "15 October 2026",
-          "120",
-          "100",
-          "742"
-        ]
+      "type": "chart",
+      "kind": "stacked-bar",
+      "title": "Ebola response financing: a historical reporting snapshot",
+      "labels": ["15 Oct 2026"],
+      "series": [
+        { "name": "Reported spent", "values": [120] },
+        { "name": "Reported available", "values": [100] },
+        { "name": "Outside reporting view", "values": [742] }
       ],
-      "head": true
+      "x": { "label": "Snapshot", "type": "category" },
+      "y": { "label": "Reported disbursements", "unit": "USD million" },
+      "source": {
+        "text": "Africa CDC, 15 October 2026; reporting gap calculated by YNK",
+        "href": "https://africacdc.org/news-item/communique-dafrica-cdc-sur-le-financement-de-la-riposte-a-lepidemie-debola-en-rdc/"
+      }
     },
     {
       "type": "p",
