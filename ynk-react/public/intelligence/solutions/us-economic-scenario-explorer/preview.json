@@ -1,0 +1,28 @@
+{
+  "solution_id": "us-economic-scenario-explorer",
+  "status": "prototype",
+  "access": "request",
+  "version": "0.2.0",
+  "updated": "2026-12-02",
+  "related_articles": [],
+  "title": {
+    "en": "US Economic Scenario Explorer",
+    "fr": "Explorateur de scénarios économiques américains",
+    "es": "Explorador de escenarios económicos de EE. UU."
+  },
+  "problem": {
+    "en": "Decision-makers need to compare illustrative economic assumptions without confusing conditional results with forecasts.",
+    "fr": "Les décideurs doivent comparer des hypothèses économiques illustratives sans confondre résultats conditionnels et prévisions.",
+    "es": "Los responsables necesitan comparar supuestos económicos ilustrativos sin confundir resultados condicionales con pronósticos."
+  },
+  "objective": {
+    "en": "Provide a private prototype for comparing scenarios and reviewing assumptions, sources and limitations. Access requires owner approval.",
+    "fr": "Proposer un prototype privé pour comparer des scénarios et examiner hypothèses, sources et limites. Accès sur approbation du propriétaire.",
+    "es": "Ofrecer un prototipo privado para comparar escenarios y revisar supuestos, fuentes y limitaciones. Acceso sujeto a aprobación."
+  },
+  "audience": {
+    "en": "Approved reviewers and planning teams evaluating illustrative scenarios.",
+    "fr": "Évaluateurs autorisés et équipes de planification examinant des scénarios illustratifs.",
+    "es": "Revisores autorizados y equipos de planificación que evalúan escenarios ilustrativos."
+  }
+}
