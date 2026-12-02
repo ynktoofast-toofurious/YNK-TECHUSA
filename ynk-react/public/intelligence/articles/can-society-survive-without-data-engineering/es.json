@@ -1,0 +1,711 @@
+{
+  "title": "¿Puede una sociedad sobrevivir sin ingeniería de datos?",
+  "summary": "La IA aumenta la importancia de los registros fiables. La evidencia de la RDC muestra por qué la inversión y la externalización pueden ayudar y por qué ninguna sustituye a unas instituciones responsables.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "La IA aumenta la importancia de los registros fiables. La evidencia de la RDC muestra por qué la inversión y la externalización pueden ayudar y por qué ninguna sustituye a unas instituciones responsables."
+    },
+    {
+      "type": "p",
+      "text": "Una familia necesita un certificado de nacimiento. Una enfermera debe saber si han llegado los suministros. Un ministerio de Finanzas necesita distinguir entre el dinero prometido, los recursos recibidos y los servicios prestados. La IA puede ayudar a procesar la información de cada tarea. Sigue siendo necesario establecer qué ocurrió, mantener el registro y ponerlo a disposición de quienes deben actuar."
+    },
+    {
+      "type": "h2",
+      "text": "Sobrevivir es un criterio poco exigente"
+    },
+    {
+      "type": "p",
+      "text": "Las sociedades existían mucho antes de la profesión de ingeniería de datos. Organizaban la información mediante conocimientos orales, registros, libros contables y otras instituciones. Una organización pequeña puede funcionar adecuadamente con documentos en papel o una hoja de cálculo bien mantenida. La ingeniería de datos moderna es una disciplina técnica concreta; la necesidad de información fiable es mucho más antigua."
+    },
+    {
+      "type": "p",
+      "text": "La pregunta exigente es si una sociedad puede prestar servicios fiables e inclusivos a escala nacional cuando la información que los sostiene sigue siendo incompleta, incompatible o inaccesible. Los hospitales, las escuelas, los sistemas tributarios, los servicios públicos y las empresas afrontan este problema de distintas formas."
+    },
+    {
+      "type": "p",
+      "text": "La ingeniería de datos construye y mantiene los sistemas que recopilan, trasladan, validan, conectan, protegen y facilitan datos utilizables. Trabaja junto a registradores, estadísticos, profesionales de primera línea, especialistas y responsables públicos. Estas personas establecen los hechos y determinan qué significan los registros. La ingeniería permite utilizar la información a lo largo del tiempo y entre sistemas; no puede asumir todas esas otras responsabilidades."
+    },
+    {
+      "type": "p",
+      "text": "Los sistemas débiles pueden seguir funcionando mediante visitas repetidas, contactos personales y conciliaciones manuales. La preocupación analítica es la carga de esas soluciones informales, especialmente para quienes tienen poco dinero, tiempo o influencia. Que un servicio exista y que las personas puedan obtenerlo de forma fiable son criterios diferentes."
+    },
+    {
+      "type": "h2",
+      "text": "La IA aumenta el valor de los registros fiables"
+    },
+    {
+      "type": "p",
+      "text": "Un modelo puede ayudar a extraer campos de un formulario, proponer código, clasificar un documento o detectar una transacción inusual. Estas capacidades pueden reducir parte de la carga de procesamiento. No establecen que una entrega declarada ocurrió, que dos nombres similares corresponden a la misma persona o que la ausencia de una transacción significa actividad nula."
+    },
+    {
+      "type": "p",
+      "text": "Una previsión construida con los registros de asistencia hospitalaria puede describir a quienes llegaron al hospital. Puede informar mucho menos sobre quienes no pudieron desplazarse. Es un posible problema de selección que debe examinarse, no un defecto que desaparezca automáticamente con un modelo mayor. Del mismo modo, un asistente puede explicar una solicitud mientras la oficina emisora sigue sin poder verificar el registro que la respalda."
+    },
+    {
+      "type": "p",
+      "text": "El Informe sobre el desarrollo mundial 2026 del Banco Mundial establece una distinción pertinente: los países en desarrollo pueden beneficiarse de herramientas existentes y adaptadas localmente sin construir modelos de frontera. También identifica la infraestructura, las instituciones, las competencias y los datos pertinentes para el contexto local como complementos de una adopción útil. [07]",
+      "runs": [
+        {
+          "text": "El "
+        },
+        {
+          "text": "Informe sobre el desarrollo mundial 2026",
+          "italic": true
+        },
+        {
+          "text": " del Banco Mundial establece una distinción pertinente: los países en desarrollo pueden beneficiarse de herramientas existentes y adaptadas localmente sin construir modelos de frontera. También identifica la infraestructura, las instituciones, las competencias y los datos pertinentes para el contexto local como complementos de una adopción útil. [07]"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Nuestra inferencia es que la IA transforma el trabajo de gestión de datos, pero no elimina la responsabilidad por su calidad, sus usos permitidos o sus consecuencias. Una automatización más rápida puede propagar un error a más decisiones. A la vez, herramientas modestas pueden ayudar con tareas bien delimitadas mientras mejoran los sistemas generales. El progreso no tiene por qué esperar a una base de datos nacional perfecta."
+    },
+    {
+      "type": "h2",
+      "text": "El acceso desigual puede convertirse en visibilidad desigual"
+    },
+    {
+      "type": "p",
+      "text": "La UIT estima que en 2026 utiliza Internet el 42 % de la población de su región África, frente al 76 % mundial. La diferencia es de 34 puntos porcentuales. Esa región no equivale a todo el continente. Una estimación del uso de Internet no mide la calidad de las bases administrativas ni cuenta a las personas ausentes de todos los registros públicos. [01]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Población",
+          "Uso de Internet"
+        ],
+        [
+          "Región África de la UIT",
+          "42"
+        ],
+        [
+          "Mundo",
+          "76"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Personas que usan Internet, estimaciones de 2026. Las poblaciones regional y mundial se solapan. La región África de la UIT no equivale a todo el continente."
+    },
+    {
+      "type": "p",
+      "text": "La energía añade otra limitación. La publicación de 2026 sobre el seguimiento del ODS 7 señala que más de 560 millones de personas carecen de acceso a la electricidad en África subsahariana, utilizando datos recientes que incluyen 2024. El acceso doméstico y el suministro fiable para una oficina o una clínica son medidas distintas; ambas importan al diseñar los sistemas. [02]"
+    },
+    {
+      "type": "p",
+      "text": "Trasladar un servidor a una instalación profesional puede mejorar su disponibilidad. Una clínica sigue necesitando registrar los acontecimientos durante un corte y sincronizarlos de forma segura después. Un ciudadano puede seguir necesitando asistencia, un canal para teléfonos básicos o atención presencial. Son implicaciones prácticas para el diseño, no razones para retrasar todos los servicios digitales."
+    },
+    {
+      "type": "p",
+      "text": "Los países africanos también parten de situaciones y capacidades diferentes. Por ejemplo, la autoridad de la sociedad de la información de Rwanda dirige a los ciudadanos al portal público Irembo. Su existencia no establece acceso universal ni una tasa de trámites completados, pero contradice una interpretación continental de simple ausencia tecnológica. La unidad útil de análisis es un país, un servicio y una población concretos. [12]"
+    },
+    {
+      "type": "h2",
+      "text": "Tres casos de la RDC muestran distintas partes del mismo problema"
+    },
+    {
+      "type": "h3",
+      "text": "Registro civil: el acontecimiento debe incorporarse a un sistema utilizable"
+    },
+    {
+      "type": "p",
+      "text": "La encuesta demográfica y de salud de la RDC de 2023–2024 estima el registro de nacimientos entre los menores de cinco años en un 33,5 % nacional: 55,4 % en las zonas urbanas y 24,3 % en las rurales. La brecha es de 31,1 puntos porcentuales. Son estimaciones poblacionales anteriores a la reciente iniciativa de servicios electrónicos, no una puntuación de rendimiento de su plataforma. [03]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Población",
+          "Nacimiento registrado"
+        ],
+        [
+          "RDC, nacional",
+          "33.5"
+        ],
+        [
+          "Urbana",
+          "55.4"
+        ],
+        [
+          "Rural",
+          "24.3"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Menores de cinco años que residen habitualmente en el hogar. El registro incluye a quienes tienen y no tienen certificado. El total nacional y los subgrupos no se suman."
+    },
+    {
+      "type": "p",
+      "text": "Digitalizar la pantalla de una solicitud no registra el nacimiento. El proceso debe conectar declaración, verificación y expedición, con una vía para resolver errores. Hay precedentes organizativos útiles: UNICEF describió en 2022 un mecanismo en Katana por el que personal de maternidad y agentes del registro civil tramitaban declaraciones y devolvían certificados en la maternidad. Este relato de un programa no es una evaluación nacional de impacto. Ilustra cómo trasladar información entre instituciones puede reducir la carga de coordinación de una familia. [11]"
+    },
+    {
+      "type": "h3",
+      "text": "Financiación del ébola: los importes comunicados necesitan una trazabilidad coherente"
+    },
+    {
+      "type": "p",
+      "text": "En su aclaración del 15 de octubre de 2026, Africa CDC informó de aproximadamente 962 millones de USD desembolsados directamente a socios ejecutores. Las organizaciones presentes en la reunión correspondiente declararon haber recibido 220 millones: 120 millones gastados y 100 millones disponibles. [04]"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Situación",
+          "Gasto declarado",
+          "Saldo disponible declarado",
+          "Fuera de la información declarada"
+        ],
+        [
+          "15 de octubre de 2026",
+          "120",
+          "100",
+          "742"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Información histórica de la agencia. Cálculo YNK: 962 - 120 - 100 = 742. Las declaraciones cubrían el 22,9 % de los desembolsos comunicados. El resto es una brecha informativa, no una prueba de robo, ausencia de entregas ni del saldo en diciembre."
+    },
+    {
+      "type": "p",
+      "text": "La tarea técnica consiste en conciliar fechas, destinatarios, estados de pago y documentos justificativos sin contar cada transferencia sucesiva como un recurso nuevo. La tarea institucional consiste en obtener información veraz y oportuna e investigar las diferencias pendientes. Un modelo puede señalar incoherencias; no puede certificar de manera independiente la recepción de suministros en un centro basándose en un anuncio agregado."
+    },
+    {
+      "type": "p",
+      "text": "Un registro mejor tampoco elimina todos los obstáculos a la prestación. La declaración conjunta del 15 de noviembre documentó avances operativos junto con ataques, desplazamientos y restricciones de acceso. Es evidencia directa de que la información y la prestación segura de servicios se enfrentan a limitaciones distintas. [14]"
+    },
+    {
+      "type": "h3",
+      "text": "Financiación del carbono: la evidencia puede ser una condición para cobrar"
+    },
+    {
+      "type": "p",
+      "text": "El anuncio del Banco Mundial de junio de 2025 informó de un pago de 19,47 millones de USD a la RDC por 3,89 millones de toneladas de emisiones reducidas en Mai-Ndombe. Describe una verificación independiente en el proceso de emisión de créditos y un plan para compartir los beneficios. [06]"
+    },
+    {
+      "type": "p",
+      "text": "Es un vínculo concreto entre documentar un resultado y acceder a financiación. Mantener observaciones comparables, métodos y evidencia trazable importa en ese proceso. No establece el rendimiento financiero marginal de la ingeniería de datos, la validez de cada crédito futuro ni la recepción de fondos por cada comunidad destinataria. La medición ambiental y la distribución de los beneficios requieren comprobaciones propias."
+    },
+    {
+      "type": "h2",
+      "text": "Por qué un esfuerzo considerable puede coexistir con resultados frágiles"
+    },
+    {
+      "type": "p",
+      "text": "Hay inversión documentada. La ficha del Banco Mundial de 2024 sobre la transformación digital de la RDC describe un crédito de la AIF de 400 millones de USD y cofinanciación de la AFD por 100 millones de euros. Son importes de financiación expresados en monedas diferentes, no un total de gasto ni prueba de servicios completados. Muestran por qué la explicación no puede limitarse a que nadie lo está intentando. [05]"
+    },
+    {
+      "type": "p",
+      "text": "Una plataforma nueva aborda solo parte de un servicio. El siguiente cuadro es nuestra síntesis diagnóstica de las limitaciones que pueden persistir. Su importancia debe establecerse localmente; no es una clasificación medida de países africanos."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Cuello de botella",
+          "Aportación de la ingeniería de datos",
+          "Limitación que puede persistir"
+        ],
+        [
+          "Registros de origen incompletos",
+          "Validar campos, preservar la procedencia e identificar brechas de cobertura.",
+          "El personal debe llegar a las personas y registrar acontecimientos reales; los hechos ausentes necesitan verificación."
+        ],
+        [
+          "Sistemas de organismos separados",
+          "Intercambiar los registros necesarios con formatos y definiciones acordados.",
+          "Los organismos deben acordar la autoridad, los usos permitidos y quién corrige los errores."
+        ],
+        [
+          "Información poco fiable",
+          "Exponer omisiones, contradicciones e historiales de revisión.",
+          "Responsables y socios deben informar con honestidad y someterse a controles creíbles."
+        ],
+        [
+          "Mantenimiento y competencias",
+          "Automatizar comprobaciones y documentar las operaciones.",
+          "Siguen haciendo falta presupuestos recurrentes, retención del personal y continuidad de gestión."
+        ],
+        [
+          "Barreras físicas de prestación",
+          "Mejorar la visibilidad de existencias, colas e interrupciones.",
+          "La financiación, el transporte, la seguridad, los medicamentos y la capacidad de primera línea pueden seguir siendo determinantes."
+        ],
+        [
+          "Confianza y acceso desigual",
+          "Limitar accesos, registrar cambios y facilitar canales asistidos.",
+          "Las personas necesitan reglas comprensibles, vías de recurso efectivas y protección frente al uso indebido."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Lo que puede mejorar la ingeniería y lo que exige una respuesta institucional"
+    },
+    {
+      "type": "p",
+      "text": "Algunos cuellos de botella también pueden desplazarse. Cuando los registros se verifican con mayor rapidez, la expedición o el transporte pueden convertirse en la etapa limitante. Eso no vuelve inútil la inversión informativa: significa que la siguiente restricción necesita atención. A la vez, registros técnicamente correctos pueden respaldar políticas perjudiciales. La fiabilidad es importante en muchos servicios, pero no sustituye la rendición de cuentas."
+    },
+    {
+      "type": "h2",
+      "text": "Externalizar puede acelerar la ejecución y profundizar la dependencia"
+    },
+    {
+      "type": "p",
+      "text": "Contratar conocimientos especializados puede ser sensato. Un equipo experto puede aportar competencias escasas, experiencia operativa y una capacidad que tardaría en reunirse internamente. La infraestructura compartida o comercial también puede ofrecer escala y resiliencia. La comparación debe incluir la calidad y el coste realistas de la alternativa interna."
+    },
+    {
+      "type": "p",
+      "text": "La trampa de la contratación es que una institución con poca capacidad técnica puede tener dificultades para evaluar al proveedor que necesita. La guía de contratación ID4D del Banco Mundial vincula explícitamente la falta de conocimientos internos con mayores costes y dependencia de proveedores. En el contexto de los sistemas de identificación, destaca el control de los datos, los sistemas transferibles, los acuerdos de soporte y el acceso al código fuente. Aplicar esas preocupaciones a sistemas públicos más amplios es una inferencia analítica. [08]"
+    },
+    {
+      "type": "p",
+      "text": "La dependencia no es exclusiva de África. La investigación británica sobre servicios en la nube de julio de 2025 identificó obstáculos comerciales y técnicos al cambio de proveedor, entre ellos cargos por transferir datos e interfaces incompatibles. Su informe de 2026 describe iniciativas posteriores para mejorar las opciones. Estos hallazgos identifican mecanismos que deben examinarse; no cuantifican los costes de una institución africana ni establecen que todos los contratos tengan las mismas condiciones. [09] [15]"
+    },
+    {
+      "type": "p",
+      "text": "La externalización puede volverse contraproducente cuando la rapidez inicial deja al cliente sin nadie capaz de explicar una transformación, verificar un resultado, cambiar una regla de acceso o mantener las operaciones durante una transición. Un precio inicial bajo puede ocultar costes de integración, soporte y salida. Son riesgos que deben comprobarse en cada acuerdo, no consecuencias inevitables de contratar."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Modelo",
+          "Ventaja potencial",
+          "Condición que puede debilitarlo"
+        ],
+        [
+          "Principalmente interno",
+          "Conocimiento institucional y control directo de los cambios.",
+          "Financiación insuficiente, carencias de competencias, seguridad débil o dependencia de pocas personas."
+        ],
+        [
+          "Operación amplia a cargo de un proveedor",
+          "Acceso a capacidad especializada y a un servicio operativo más completo.",
+          "Supervisión independiente débil, dependencias opacas o una transición inasequible."
+        ],
+        [
+          "Ejecución compartida",
+          "Ejecución externa combinada con un equipo institucional competente.",
+          "Responsabilidades poco claras o transferencia de conocimientos que nunca se convierte en competencia práctica."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Opciones de ejecución: comparación analítica, no clasificación universal"
+    },
+    {
+      "type": "p",
+      "text": "Un proveedor nacional puede crear dependencia. Un socio internacional o regional puede ayudar a desarrollar capacidades locales. La nacionalidad, por sí sola, es una prueba de calidad insuficiente. Es más útil preguntar qué puede comprender, verificar y seguir haciendo la institución de manera independiente cuando termine la colaboración."
+    },
+    {
+      "type": "h2",
+      "text": "El control debe ser práctico y responder ante las personas"
+    },
+    {
+      "type": "p",
+      "text": "La ubicación del servidor importa para la jurisdicción, la continuidad y la seguridad. Por sí sola no establece un control efectivo. Una institución puede alojar los datos dentro del país y seguir sin poder interpretar su estructura o recuperar un servicio sin un único contratista. Un acuerdo transfronterizo plantea otras preguntas sobre garantías exigibles y continuidad; no es automáticamente adecuado ni inadecuado."
+    },
+    {
+      "type": "p",
+      "text": "El Marco de Política de Datos de la Unión Africana distingue soberanía y localización, y pide considerar capacidades, costes y derechos. También respalda los flujos de datos beneficiosos. Es un marco de política pública, no una ley continental uniforme que se aplique igual en cada Estado miembro. [10]"
+    },
+    {
+      "type": "p",
+      "text": "Nuestra prueba práctica es si el personal institucional autorizado puede rastrear un resultado hasta su origen, revisar cambios, corregir errores y demostrar una transición viable. Una cláusula de propiedad en papel ofrece menos evidencia que un ejercicio de recuperación o migración observado de forma independiente. Esa capacidad no exige escribir o alojar nacionalmente todos los componentes."
+    },
+    {
+      "type": "p",
+      "text": "El control institucional también debe tener límites. Recopilar más información y conectar más bases puede aumentar los riesgos de vigilancia y exclusión. El valor público depende de finalidades adecuadas, acceso restringido, supervisión independiente y una vía para impugnar errores. El enfoque de contrato social del Banco Mundial incorpora la confianza y el beneficio equitativo a la cuestión de los datos. [13]"
+    },
+    {
+      "type": "h2",
+      "text": "Medir el resultado del servicio además del sistema"
+    },
+    {
+      "type": "p",
+      "text": "El número de plataformas, formaciones y modelos es útil para medir actividades. No establece que una familia obtuvo un documento o que una clínica recibió suministros. Los siguientes indicadores son propuestas analíticas, no mejoras observadas ni objetivos contractuales. Esta revisión no ha establecido una línea de base comparable para un proyecto concreto."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Medida",
+          "Qué debe establecerse"
+        ],
+        [
+          "Integridad y puntualidad",
+          "Registros esperados recibidos y validados antes de una fecha acordada, con exclusiones y omisiones visibles."
+        ],
+        [
+          "Servicio completado y carga del usuario",
+          "Resultados válidos, casos pendientes o abandonados, tiempo desde el primer intento, visitas y costes totales."
+        ],
+        [
+          "Acceso equitativo",
+          "Resultados comparables según ubicación y necesidad de asistencia; información poblacional independiente para examinar a quienes no aparecen en la base del servicio."
+        ],
+        [
+          "Corrección y continuidad",
+          "Tiempo para resolver un error, recuperación probada y capacidad del personal autorizado para operar durante un cambio de proveedor."
+        ],
+        [
+          "Coste de una operación sostenible",
+          "Desarrollo, integración, alojamiento, soporte de campo, personal, seguridad, mantenimiento y transición para el mismo alcance y período."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Evidencia para distinguir el progreso técnico del beneficio público"
+    },
+    {
+      "type": "p",
+      "text": "Hay tres resultados posibles. La información puede mejorar mientras la prestación permanece igual. Ambas pueden mejorar mientras factores externos explican parte del avance. O la automatización puede acelerar los procesos y ampliar la exclusión. Son vías condicionales de evaluación, no previsiones cuantificadas. Antes de atribuir un cambio a la ingeniería o la IA, hacen falta definiciones coherentes, consideración de las diferencias entre casos y un diseño de comparación creíble."
+    },
+    {
+      "type": "h2",
+      "text": "Lo que está en juego va más allá de mantener los sistemas conectados"
+    },
+    {
+      "type": "p",
+      "text": "Una sociedad puede sobrevivir sin la profesión moderna de ingeniería de datos. Prestar servicios fiables a gran escala requiere, sin embargo, las capacidades que aporta, junto con personas que establezcan los hechos, gobiernen sus usos y actúen sobre ellos."
+    },
+    {
+      "type": "p",
+      "text": "Para los países africanos que avanzan en IA, la cuestión duradera es si sus instituciones pueden convertir los acontecimientos locales en evidencia fiable y utilizable, y después prestar un servicio que las personas puedan obtener e impugnar. La experiencia externa puede acelerar ese trabajo. Se convierte en una fuente de fragilidad cuando la institución pierde la capacidad de comprenderlo, verificarlo o continuarlo."
+    },
+    {
+      "type": "p",
+      "text": "La prueba decisiva llega después del lanzamiento: un registro es incorrecto, falla una conexión, cambia un proveedor o un ciudadano necesita ayuda. ¿Quién puede resolver el problema y quién sigue siendo responsable del resultado?"
+    },
+    {
+      "type": "h2",
+      "text": "Método y límites de la evidencia"
+    },
+    {
+      "type": "p",
+      "text": "Este artículo diagnóstico combina la evidencia de los estudios de YNK sobre servicios electrónicos y financiación del ébola en la RDC con comprobaciones de fuentes primarias completadas el 2 de diciembre de 2026. Examina mecanismos; no estima la contribución causal de la ingeniería de datos al desarrollo nacional."
+    },
+    {
+      "type": "p",
+      "text": "Los gráficos conservan fechas, límites geográficos y denominadores diferentes. Las cifras de la UIT son estimaciones regionales; el registro de nacimientos es una estimación de una encuesta de hogares; las cifras financieras son información atribuida a una agencia en una reunión histórica. No se combinan en un índice de preparación. El cuadro nacional estaba disponible mediante texto indexado de la fuente primaria, aunque durante esta revisión falló la recuperación directa del PDF completo."
+    },
+    {
+      "type": "p",
+      "text": "Las diferencias y proporciones calculadas se identifican como cálculos de YNK. El material revisado no permite sostener una ganancia de PIB, una estimación de pérdidas por corrupción, un rendimiento de la externalización, una previsión de personal ni una proyección de impacto del servicio. Las comparaciones y vías de evaluación son juicios analíticos. No se accedió a registros transaccionales, contratos privados, identificadores personales ni entrevistas de campo."
+    },
+    {
+      "type": "h2",
+      "text": "Fuentes y fechas de los datos"
+    },
+    {
+      "type": "ol",
+      "items": [
+        {
+          "text": "S01 · International Telecommunication Union Facts and Figures 2026: Internet use 2026 estimates; released November 2026",
+          "runs": [
+            {
+              "text": "S01 · International Telecommunication Union",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Facts and Figures 2026: Internet use",
+              "href": "https://www.itu.int/itu-d/reports/statistics/2026/10/13/ff26-internet-use/"
+            },
+            {
+              "text": " 2026 estimates; released November 2026"
+            }
+          ]
+        },
+        {
+          "text": "S02 · World Bank / Tracking SDG 7 partner agencies 655 Million People Still Without Electricity Underscore Urgent Need to Deliver Universal Energy Access 24 June 2026; includes 2024 access data",
+          "runs": [
+            {
+              "text": "S02 · World Bank / Tracking SDG 7 partner agencies",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "655 Million People Still Without Electricity Underscore Urgent Need to Deliver Universal Energy Access",
+              "href": "https://www.worldbank.org/en/news/press-release/2026/06/16/accelerating-universal-energy-access"
+            },
+            {
+              "text": " 24 June 2026; includes 2024 access data"
+            }
+          ]
+        },
+        {
+          "text": "S03 · INS / ESP Kinshasa / ICF EDS-RDC III 2023–2024, table 20.2, printed page 506 2023–2024 survey; report 2025",
+          "runs": [
+            {
+              "text": "S03 · INS / ESP Kinshasa / ICF",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "EDS-RDC III 2023–2024, table 20.2, printed page 506",
+              "href": "https://www.unicef.org/drcongo/media/12811/file/RDC-EDS-III.pdf#page=550"
+            },
+            {
+              "text": " 2023–2024 survey; report 2025"
+            }
+          ]
+        },
+        {
+          "text": "S04 · Africa CDC Communiqué on financing of the Ebola response in the DRC 15 October 2026; historical meeting snapshot",
+          "runs": [
+            {
+              "text": "S04 · Africa CDC",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Communiqué on financing of the Ebola response in the DRC",
+              "href": "https://africacdc.org/news-item/communique-dafrica-cdc-sur-le-financement-de-la-riposte-a-lepidemie-debola-en-rdc/"
+            },
+            {
+              "text": " 15 October 2026; historical meeting snapshot"
+            }
+          ]
+        },
+        {
+          "text": "S05 · World Bank Inclusive Digitalization in Eastern and Southern Africa Program: Democratic Republic of Congo 27 June 2024",
+          "runs": [
+            {
+              "text": "S05 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Inclusive Digitalization in Eastern and Southern Africa Program: Democratic Republic of Congo",
+              "href": "https://www.worldbank.org/en/news/factsheet/2024/06/27/inclusive-digitalization-in-eastern-and-southern-africa-program-democratic-republic-of-congo-afe-drc"
+            },
+            {
+              "text": " 27 June 2024"
+            }
+          ]
+        },
+        {
+          "text": "S06 · World Bank DRC Communities Set to Benefit as Country Receives $19.47 Million for Reducing Deforestation Emissions 6 June 2025",
+          "runs": [
+            {
+              "text": "S06 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "DRC Communities Set to Benefit as Country Receives $19.47 Million for Reducing Deforestation Emissions",
+              "href": "https://www.worldbank.org/en/news/press-release/2025/06/06/drc-afe-communities-set-to-benefit-as-country-receives-19-47-million-for-reducing-deforestation-emissions"
+            },
+            {
+              "text": " 6 June 2025"
+            }
+          ]
+        },
+        {
+          "text": "S07 · World Bank World Development Report 2026: The Promise of Artificial Intelligence 2026; reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S07 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "World Development Report 2026: The Promise of Artificial Intelligence",
+              "href": "https://www.worldbank.org/en/publication/wdr2026"
+            },
+            {
+              "text": " 2026; reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S08 · World Bank ID4D Practitioner’s Guide: Procurement Undated guidance; reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S08 · World Bank ID4D",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Practitioner’s Guide: Procurement",
+              "href": "https://id4d.worldbank.org/guide/4-procurement"
+            },
+            {
+              "text": " Undated guidance; reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S09 · UK Competition and Markets Authority Cloud services market investigation: summary of final decision 31 July 2025; especially paragraphs 23–28",
+          "runs": [
+            {
+              "text": "S09 · UK Competition and Markets Authority",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Cloud services market investigation: summary of final decision",
+              "href": "https://assets.publishing.service.gov.uk/media/688b20e6ff8c05468cb7b120/summary_of_final_decision.pdf"
+            },
+            {
+              "text": " 31 July 2025; especially paragraphs 23–28"
+            }
+          ]
+        },
+        {
+          "text": "S10 · African Union AU Data Policy Framework Adopted 2022; current linked English edition reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S10 · African Union",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "AU Data Policy Framework",
+              "href": "https://www.au.int/sites/default/files/documents/42078-doc-DATA-POLICY-FRAMEWORKS-2024-ENG-V2.pdf"
+            },
+            {
+              "text": " Adopted 2022; current linked English edition reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S11 · UNICEF DRC Rapprocher les services d’Etat-civil des populations 15 February 2022",
+          "runs": [
+            {
+              "text": "S11 · UNICEF DRC",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Rapprocher les services d’Etat-civil des populations",
+              "href": "https://www.unicef.org/drcongo/recits/rapprocher-les-services-detat-civil-des-populations"
+            },
+            {
+              "text": " 15 February 2022"
+            }
+          ]
+        },
+        {
+          "text": "S12 · Rwanda Information Society Authority e-Services Reviewed 2 December 2026",
+          "runs": [
+            {
+              "text": "S12 · Rwanda Information Society Authority",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "e-Services",
+              "href": "https://www.risa.gov.rw/services/e-services"
+            },
+            {
+              "text": " Reviewed 2 December 2026"
+            }
+          ]
+        },
+        {
+          "text": "S13 · World Bank World Development Report 2021: The social contract for data 2021",
+          "runs": [
+            {
+              "text": "S13 · World Bank",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "World Development Report 2021: The social contract for data",
+              "href": "https://wdr2021.worldbank.org/stories/the-social-contract-for-data/"
+            },
+            {
+              "text": " 2021"
+            }
+          ]
+        },
+        {
+          "text": "S14 · Africa CDC / UNFPA / UNICEF / WFP / WHO Six months on, accessing hard-to-reach communities key to halting Ebola outbreak 15 November 2026",
+          "runs": [
+            {
+              "text": "S14 · Africa CDC / UNFPA / UNICEF / WFP / WHO",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Six months on, accessing hard-to-reach communities key to halting Ebola outbreak",
+              "href": "https://africacdc.org/news-item/six-months-on-accessing-hard-to-reach-communities-key-to-halting-ebola-outbreak/"
+            },
+            {
+              "text": " 15 November 2026"
+            }
+          ]
+        },
+        {
+          "text": "S15 · UK Competition and Markets Authority Annual report on concurrency for 2026 2026; cloud-services section",
+          "runs": [
+            {
+              "text": "S15 · UK Competition and Markets Authority",
+              "bold": true
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "Annual report on concurrency for 2026",
+              "href": "https://www.gov.uk/government/publications/annual-report-on-concurrency-2026/annual-report-on-concurrency-for-2026"
+            },
+            {
+              "text": " 2026; cloud-services section"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Análisis independiente de YNK Tech. Los informes citados son responsabilidad de sus editores. No se implica su respaldo."
+    }
+  ]
+}
