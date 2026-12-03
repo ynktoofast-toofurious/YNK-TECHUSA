@@ -1,0 +1,584 @@
+{
+  "title": "One Portfolio Project for Data and BI Applications",
+  "summary": "Turn an order-delivery question into a tested SQL model, a decision-ready dashboard and an honest application story, with current role links in the U.S., Europe and Africa.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "YNK TECH INTELLIGENCE · TALENT OPPORTUNITY RADAR"
+    },
+    {
+      "type": "p",
+      "text": "Wednesday, 2 December 2026. Employer and resource checks: 2 December 2026, America/Chicago."
+    },
+    {
+      "type": "p",
+      "text": "A portfolio can make your reasoning visible before an interview. For data and BI roles, show how you turn ambiguous records into a defined metric, prove that the metric is reliable and explain the decision it supports. A polished screenshot alone leaves those questions unanswered."
+    },
+    {
+      "type": "p",
+      "text": "This practical companion to the 30 November Hiring Radar develops one small order-delivery project. It connects to three of that roundup’s roles, rechecked below. The project is a YNK learning exercise, not an employer assessment, a substitute for required experience or a promise of an interview. All example records and results are synthetic."
+    },
+    {
+      "type": "h2",
+      "text": "Three current roles and the evidence to prepare"
+    },
+    {
+      "type": "p",
+      "text": "These three selected postings are examples, not a representative hiring survey. Availability can change. Pay is not disclosed in their reviewed descriptions; no currency or salary is inferred. Work authorization and sponsorship policies are not stated for these three roles. A sponsorship question on an application form is not an offer of sponsorship. No closing date was stated; each role was checked on 2 December 2026."
+    },
+    {
+      "type": "h3",
+      "text": "U.S. · Credible"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Field",
+          "Verified detail"
+        ],
+        [
+          "Exact role / posting ID",
+          "BI Analyst III / 8267115"
+        ],
+        [
+          "Location and eligibility",
+          "Remote, United States; not worldwide"
+        ],
+        [
+          "Experience and skills",
+          "Quantitative BA/BS; 3+ years in an analytical role. SQL, reporting, statistics, experimentation and stakeholder communication; Python is a plus."
+        ],
+        [
+          "Portfolio evidence",
+          "A metric dictionary, a reproducible investigation and a defensible recommendation."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "BI Analyst III · 8267115"
+    },
+    {
+      "type": "p",
+      "text": "Pay: not disclosed. Work authorization/sponsorship: not stated. Deadline: not stated. Last checked: 2 December 2026."
+    },
+    {
+      "type": "p",
+      "text": "Official role and application",
+      "runs": [
+        {
+          "text": "Official role and application",
+          "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Europe · Veeam Software"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Field",
+          "Verified detail"
+        ],
+        [
+          "Exact role / posting ID",
+          "Analytics Engineer, Data Management / 5015280101"
+        ],
+        [
+          "Location and eligibility",
+          "Bucharest listing; fully remote from Romania only"
+        ],
+        [
+          "Experience and skills",
+          "3+ years in analytics/data/BI engineering; advanced SQL, Python, dimensional modeling, production pipelines and fluent English. Related degree or equivalent experience; Azure/Databricks in the stack."
+        ],
+        [
+          "Portfolio evidence",
+          "A tested order model, data reconciliation and an explanation of failed-run recovery."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Analytics Engineer, Data Management · 5015280101"
+    },
+    {
+      "type": "p",
+      "text": "Pay: not disclosed. Work authorization/sponsorship: not stated. Deadline: not stated. Last checked: 2 December 2026."
+    },
+    {
+      "type": "p",
+      "text": "Official role and application",
+      "runs": [
+        {
+          "text": "Official role and application",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Africa / DRC · Takealot Fulfilment Solutions"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Field",
+          "Verified detail"
+        ],
+        [
+          "Exact role / posting ID",
+          "Senior Data Analyst / 7742377"
+        ],
+        [
+          "Location and eligibility",
+          "Cape Town, South Africa; remote arrangement not stated"
+        ],
+        [
+          "Experience and skills",
+          "Related degree/advanced diploma plus 3 years, or relevant higher certificate plus 6 years. SQL, Python, BigQuery/AWS, Looker and ETL; relocation at candidate expense if needed."
+        ],
+        [
+          "Portfolio evidence",
+          "An operational exception report with tested transformations and a clear next action."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Senior Data Analyst · 7742377"
+    },
+    {
+      "type": "p",
+      "text": "Pay: not disclosed. Work authorization/sponsorship: not stated. Deadline: not stated. Last checked: 2 December 2026."
+    },
+    {
+      "type": "p",
+      "text": "Official role and application",
+      "runs": [
+        {
+          "text": "Official role and application",
+          "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Africa / DRC scope: the verified African example is in South Africa. No DRC-based vacancy was verified for this companion, and a Cape Town posting does not establish eligibility from the DRC. The exercise can be practiced locally; permission to work in another country is a separate question."
+    },
+    {
+      "type": "p",
+      "text": "A change since Monday: PENN Interactive’s Business Intelligence Engineer, posting 6247180004, is excluded from the current shortlist. On 2 December, its direct job link redirected to the employer’s general board with an error indicator and its exact official posting feed returned 404. This check does not establish why the listing is unavailable."
+    },
+    {
+      "type": "h2",
+      "text": "1. Define the decision before choosing a chart"
+    },
+    {
+      "type": "p",
+      "text": "Your hypothetical operations manager asks: “Which orders need intervention, and how many due orders arrived on time?” Set the reporting cutoff to 30 November 2026 at 23:59:59 UTC. In this exercise, a promised date expires at the end of that UTC day. Real operations may need local business calendars and different service definitions."
+    },
+    {
+      "type": "p",
+      "text": "The reporting grain is one row per order. Keep raw delivery messages separately: several messages can refer to the same order. Reduce accepted messages to the earliest delivery per order before joining. Otherwise, a many-to-one join can multiply orders and change both counts and rates."
+    },
+    {
+      "type": "p",
+      "text": "Include only noncancelled orders promised on or before 30 November. An undelivered due order stays in the denominator. Exclude cancelled orders and orders that are not yet due. An empty denominator produces an undefined rate, not a perfect score. These are explicit exercise rules, not universal logistics policy."
+    },
+    {
+      "type": "h2",
+      "text": "2. Build a small fixture you can verify by hand"
+    },
+    {
+      "type": "p",
+      "text": "Illustrative input, not employer data. Warehouse labels are fictional. Blank delivery means no accepted delivery at the reporting cutoff; it never means success. The delivery shown for O08 occurs after the cutoff and must not alter the historical snapshot."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Order",
+          "Warehouse",
+          "Promise date, UTC",
+          "Cancelled",
+          "Raw delivery date, UTC"
+        ],
+        [
+          "O01",
+          "WH-A",
+          "2026-11-29",
+          "0",
+          "2026-11-29"
+        ],
+        [
+          "O02",
+          "WH-A",
+          "2026-11-29",
+          "0",
+          "2026-11-30"
+        ],
+        [
+          "O03",
+          "WH-A",
+          "2026-11-30",
+          "0",
+          ""
+        ],
+        [
+          "O04",
+          "WH-A",
+          "2026-11-30",
+          "1",
+          ""
+        ],
+        [
+          "O05",
+          "WH-B",
+          "2026-12-03",
+          "0",
+          ""
+        ],
+        [
+          "O06",
+          "WH-B",
+          "2026-11-30",
+          "0",
+          "2026-11-30"
+        ],
+        [
+          "O07",
+          "WH-B",
+          "2026-11-29",
+          "0",
+          "2026-11-28"
+        ],
+        [
+          "O08",
+          "WH-B",
+          "2026-11-30",
+          "0",
+          "2026-12-01"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Synthetic order input and delivery facts"
+    },
+    {
+      "type": "p",
+      "text": "Keep seven raw delivery messages: E01/O01 on 29 November; E02/O02 on 30 November twice; E03/O06 on 30 November; E04/O07 on 28 November; E05/O08 on 1 December; E99/O99 on 29 November. O99 has no order. The exact duplicate, orphan and after-cutoff event must be counted separately in the quality log. A repeated event ID with different contents should fail the load, rather than silently overwriting evidence."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Measure",
+          "Definition",
+          "Expected result"
+        ],
+        [
+          "Due orders",
+          "Noncancelled; promise date through 30 November",
+          "6"
+        ],
+        [
+          "Delivered due orders",
+          "Due orders with an accepted delivery by cutoff",
+          "4"
+        ],
+        [
+          "On-time due orders",
+          "O01, O06 and O07",
+          "3"
+        ],
+        [
+          "Overdue open orders",
+          "O03 and O08 at cutoff",
+          "2"
+        ],
+        [
+          "On-time rate",
+          "3 on time / 6 due orders",
+          "50.0%"
+        ],
+        [
+          "Quality reconciliation",
+          "7 raw = 4 accepted + 1 duplicate + 1 orphan + 1 after cutoff",
+          "7 messages accounted for"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Expected results from this synthetic fixture only"
+    },
+    {
+      "type": "p",
+      "text": "O02 was delivered late. O04 is cancelled and O05 is not yet due. Dividing the three on-time orders by only the four delivered orders would give 75%, a different metric that hides the two overdue orders. Neither percentage estimates real business performance or an employment outcome."
+    },
+    {
+      "type": "h2",
+      "text": "3. Make the model reproducible"
+    },
+    {
+      "type": "p",
+      "text": "Create orders with order_id, warehouse, promise_date and cancelled, plus delivery_events with event_id, order_id and delivered_at. Use a unique order key; validate dates and cancellation flags; retain UTC timestamps in a consistent sortable format. Preserve the raw input and record the cutoff, source filename and rejection counts."
+    },
+    {
+      "type": "p",
+      "text": "In Python, read CSV with DictReader, validate values explicitly, remove exact duplicate messages and separate unknown order IDs and post-cutoff events. The Python CSV reader returns strings by default, so convert numeric flags deliberately. The official csv and sqlite3 references below support a small local implementation without a cloud service."
+    },
+    {
+      "type": "p",
+      "text": "The query below assumes delivery_events contains accepted messages at or before the cutoff. It uses SQLite for the exercise. Recheck date types, timestamp handling and dialect differences before moving it to another engine. PostgreSQL’s tutorial provides the underlying joins and aggregation concepts."
+    },
+    {
+      "type": "h3",
+      "text": "Metric query for accepted delivery messages"
+    },
+    {
+      "type": "p",
+      "text": "WITH first_delivery AS ( SELECT order_id, MIN(delivered_at) AS delivered_at FROM delivery_events GROUP BY order_id ), due AS ( SELECT o.*, d.delivered_at, CASE WHEN SUBSTR(d.delivered_at,1,10) <= o.promise_date THEN 1 ELSE 0 END AS on_time FROM orders o LEFT JOIN first_delivery d ON o.order_id=d.order_id WHERE o.cancelled=0 AND o.promise_date <= '2026-11-30' ) SELECT COUNT(*) AS due_orders, SUM(CASE WHEN delivered_at IS NOT NULL THEN 1 ELSE 0 END) AS delivered_orders, SUM(on_time) AS on_time_orders, SUM(CASE WHEN delivered_at IS NULL THEN 1 ELSE 0 END) AS overdue_open_orders, ROUND(100.0 * SUM(on_time) / NULLIF(COUNT(*),0),1) AS on_time_pct FROM due;"
+    },
+    {
+      "type": "h2",
+      "text": "4. Prove the report survives awkward inputs"
+    },
+    {
+      "type": "p",
+      "text": "Compare the query result with the hand-counted table. Then replay the same input batch: the metrics should remain unchanged, while the duplicate audit count may increase. Test a conflicting event ID and a duplicate order ID; both should fail with a readable reason. Finally, cancel every order: the due count should be zero and the rate undefined."
+    },
+    {
+      "type": "p",
+      "text": "Export one order snapshot CSV and a quality summary. Build a report with due count, on-time count, on-time rate, overdue count, the cutoff and an exception table. Show order ID, warehouse, promise date and delivery status in that exception table. Provide a readable text explanation and labels; color alone should not distinguish late from on time."
+    },
+    {
+      "type": "p",
+      "text": "Keep the rate tied to its cohort when filters change. Sum numerators and denominators before dividing instead of averaging warehouse percentages. A filter that changes which orders are eligible must be reflected in both parts of the calculation."
+    },
+    {
+      "type": "h2",
+      "text": "5. Package the project for an application"
+    },
+    {
+      "type": "p",
+      "text": "Include a short README, raw synthetic CSVs, transformation code, SQL, checks, a metric dictionary, report screenshots or an accessible export, and a one-page decision memo. A reviewer should be able to see the input, run the transformation and reconcile the output. Record your software versions and a simple run command; keep credentials and employer data out of the repository."
+    },
+    {
+      "type": "p",
+      "text": "For an analyst role, lead with the decision, metric definition and communication. For Veeam’s engineering role, lead with grain, data tests, reconciliation and recovery design; label the local exercise’s limits honestly. It does not demonstrate Azure orchestration, production monitoring or slowly changing dimension implementation by itself. For Takealot, emphasize the overdue-order workflow and explain which additional facts an operator would need before acting."
+    },
+    {
+      "type": "p",
+      "text": "Use a truthful résumé statement: “Built a personal SQL/Python delivery-analysis project using synthetic records; defined due-order cohorts, reconciled duplicate and orphan events, and produced an exception report.” Add only measurements you actually observed. Do not turn the illustrative 50% rate into a claimed business improvement."
+    },
+    {
+      "type": "p",
+      "text": "Prepare to answer: Why this denominator? What happens when a delivery arrives tomorrow? How do you prevent a join from duplicating an order? What does an undefined rate mean? How would you rebuild the snapshot after a failed run? What changes for partial deliveries, returns or cancellation history? Those answers show the boundary between a learning project and a production system."
+    },
+    {
+      "type": "h2",
+      "text": "Official resources, costs and entry requirements"
+    },
+    {
+      "type": "p",
+      "text": "The resources below are self-paced and list no cohort admission deadline or geographic admissions restriction on the reviewed pages. That is not a guarantee of product availability in every country. The exercise uses local files; after downloading the tools and documentation, the core analysis does not require a cloud account."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Official resource",
+          "Cost and prerequisites",
+          "Use it for"
+        ],
+        [
+          "PostgreSQL tutorial",
+          "Free documentation; general computer knowledge, no prior programming required. Local PostgreSQL installation is needed to practice in that engine.",
+          "Table grain, joins, aggregations and window concepts."
+        ],
+        [
+          "Python tutorial; csv and sqlite3 references · csv · sqlite3",
+          "Free documentation. The tutorial expects basic programming knowledge. The runnable exercise needs Python 3.9+ with sqlite3 enabled; some Python distributions omit that optional module.",
+          "Validation, repeatable loading and CSV export."
+        ],
+        [
+          "Microsoft Learn: Power BI · FAQ · Desktop",
+          "Self-paced learning is free; a profile is optional for reading. Begin with data preparation and modeling. Power BI Desktop is a free Windows download; service sharing and certification exams have separate terms and costs.",
+          "Create a model, an exception table and a KPI report."
+        ],
+        [
+          "Tableau training videos",
+          "The listed videos are free; software access, other courses and certification are separate. Start with the introductory connection and dashboard videos.",
+          "A reporting alternative; do not buy a tool simply to complete this exercise."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Official resources, costs and entry requirements"
+    },
+    {
+      "type": "h2",
+      "text": "A focused sequence for your next application"
+    },
+    {
+      "type": "p",
+      "text": "First confirm location, experience and work-authorization fit on the employer page. Save the exact posting ID and application URL. Then choose one gap the project can demonstrate, rather than trying to reproduce an entire enterprise stack."
+    },
+    {
+      "type": "p",
+      "text": "Next finish the hand-counted fixture, quality checks and report. Ask someone to explain your metric from the README without help; unclear definitions need editing. Finish with a résumé bullet and a short interview explanation matched to the role. Apply through the official employer system and record what you submitted."
+    },
+    {
+      "type": "p",
+      "text": "If you are new to programming, complete introductory material before attempting the ingestion script. Experienced candidates can extend the exercise with cancellation history, incremental loading or monitored cloud jobs, explicitly separating implemented work from proposed improvements. No fixed completion time, interview rate or hiring benefit is promised."
+    },
+    {
+      "type": "h2",
+      "text": "Evidence and limits"
+    },
+    {
+      "type": "p",
+      "text": "Current openings were checked against official employer pages and public Greenhouse posting records on 2 December 2026. Only the three listed role IDs are current examples in this article; the other Monday roles were not reverified for this companion. Employer requirements are observed posting facts. The project, data, acceptance checks and suggested résumé language are original illustrative teaching material. No representative hiring statistic, salary estimate, forecast or employment outcome is inferred. Learning resources retain their providers’ terms."
+    },
+    {
+      "type": "h2",
+      "text": "Sources and verification"
+    },
+    {
+      "type": "p",
+      "text": "Official sources checked 2 December 2026. Job records include title, ID, location, skills, pay disclosure, authorization/sponsorship, deadline and direct application URL; availability is a point-in-time check."
+    },
+    {
+      "type": "ol",
+      "items": [
+        {
+          "text": "Credible: BI Analyst III / 8267115",
+          "runs": [
+            {
+              "text": "Credible: BI Analyst III / 8267115",
+              "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+            }
+          ]
+        },
+        {
+          "text": "Veeam: Analytics Engineer, Data Management / 5015280101",
+          "runs": [
+            {
+              "text": "Veeam: Analytics Engineer, Data Management / 5015280101",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+            }
+          ]
+        },
+        {
+          "text": "Takealot Fulfilment Solutions: Senior Data Analyst / 7742377",
+          "runs": [
+            {
+              "text": "Takealot Fulfilment Solutions: Senior Data Analyst / 7742377",
+              "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+            }
+          ]
+        },
+        {
+          "text": "PENN: 6247180004 / availability recheck",
+          "runs": [
+            {
+              "text": "PENN: 6247180004 / availability recheck",
+              "href": "https://job-boards.greenhouse.io/penninteractive/jobs/6247180004"
+            }
+          ]
+        },
+        {
+          "text": "PostgreSQL tutorial",
+          "runs": [
+            {
+              "text": "PostgreSQL tutorial",
+              "href": "https://www.postgresql.org/docs/current/tutorial.html"
+            }
+          ]
+        },
+        {
+          "text": "Python tutorial",
+          "runs": [
+            {
+              "text": "Python tutorial",
+              "href": "https://docs.python.org/3/tutorial/"
+            }
+          ]
+        },
+        {
+          "text": "Python csv",
+          "runs": [
+            {
+              "text": "Python csv",
+              "href": "https://docs.python.org/3/library/csv.html"
+            }
+          ]
+        },
+        {
+          "text": "Python sqlite3",
+          "runs": [
+            {
+              "text": "Python sqlite3",
+              "href": "https://docs.python.org/3/library/sqlite3.html"
+            }
+          ]
+        },
+        {
+          "text": "Microsoft Learn: Power BI",
+          "runs": [
+            {
+              "text": "Microsoft Learn: Power BI",
+              "href": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+            }
+          ]
+        },
+        {
+          "text": "Microsoft Learn FAQ",
+          "runs": [
+            {
+              "text": "Microsoft Learn FAQ",
+              "href": "https://learn.microsoft.com/en-us/training/support/faq"
+            }
+          ]
+        },
+        {
+          "text": "Power BI Desktop",
+          "runs": [
+            {
+              "text": "Power BI Desktop",
+              "href": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop"
+            }
+          ]
+        },
+        {
+          "text": "Tableau free training videos",
+          "runs": [
+            {
+              "text": "Tableau free training videos",
+              "href": "https://www.tableau.com/learn/training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "YNK Tech Intelligence · Talent Opportunity Radar · 2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "title": "Un proyecto de portfolio para tus candidaturas de datos y BI",
+  "summary": "Convierte una pregunta sobre entregas en un modelo SQL probado, un panel útil y un relato de candidatura honesto, con ofertas actuales en Estados Unidos, Europa y África.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "YNK TECH INTELLIGENCE · TALENT OPPORTUNITY RADAR"
+    },
+    {
+      "type": "p",
+      "text": "Miércoles, 2 de diciembre de 2026. Ofertas y recursos comprobados el 2 de diciembre de 2026, zona America/Chicago."
+    },
+    {
+      "type": "p",
+      "text": "Un portfolio permite ver tu razonamiento antes de la entrevista. Para puestos de datos y BI, muestra cómo conviertes registros ambiguos en una métrica definida, compruebas su fiabilidad y explicas la decisión que apoya. Una captura de pantalla cuidada no responde por sí sola a esas preguntas."
+    },
+    {
+      "type": "p",
+      "text": "Este complemento práctico del radar del 30 de noviembre desarrolla un pequeño proyecto de entregas. Se conecta con tres puestos de aquella selección, comprobados de nuevo aquí. Es un ejercicio de aprendizaje de YNK, no una evaluación empresarial, un sustituto de la experiencia exigida ni una promesa de entrevista. Todos los registros y resultados del ejemplo son sintéticos."
+    },
+    {
+      "type": "h2",
+      "text": "Tres ofertas actuales y las pruebas que conviene preparar"
+    },
+    {
+      "type": "p",
+      "text": "Estas tres ofertas son ejemplos seleccionados, no una encuesta representativa de contratación. Su disponibilidad puede cambiar. Las descripciones revisadas no publican remuneración; no se infieren moneda ni salario. No se indica política de autorización de trabajo o patrocinio para estos tres puestos. Una pregunta de formulario no equivale a ofrecer patrocinio. No se indica plazo; comprobación del 2 de diciembre de 2026."
+    },
+    {
+      "type": "h3",
+      "text": "Estados Unidos · Credible"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Campo",
+          "Detalle verificado"
+        ],
+        [
+          "Título exacto / ID",
+          "BI Analyst III / 8267115"
+        ],
+        [
+          "Ubicación y elegibilidad",
+          "Remoto, Estados Unidos; no desde cualquier país"
+        ],
+        [
+          "Experiencia y competencias",
+          "Grado cuantitativo y 3+ años en funciones analíticas. SQL, informes, estadística, experimentación y comunicación; Python es una ventaja."
+        ],
+        [
+          "Pruebas del portfolio",
+          "Diccionario de métricas, investigación reproducible y recomendación defendible."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "BI Analyst III · 8267115"
+    },
+    {
+      "type": "p",
+      "text": "Remuneración: no publicada. Autorización de trabajo/patrocinio: no indicado. Plazo: no indicado. Comprobado el 2 de diciembre de 2026."
+    },
+    {
+      "type": "p",
+      "text": "Oferta oficial y solicitud",
+      "runs": [
+        {
+          "text": "Oferta oficial y solicitud",
+          "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "Europa · Veeam Software"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Campo",
+          "Detalle verificado"
+        ],
+        [
+          "Título exacto / ID",
+          "Analytics Engineer, Data Management / 5015280101"
+        ],
+        [
+          "Ubicación y elegibilidad",
+          "Oferta de Bucarest; completamente remoto solo desde Rumanía"
+        ],
+        [
+          "Experiencia y competencias",
+          "3+ años en ingeniería analítica/de datos/BI; SQL avanzado, Python, modelado dimensional, pipelines en producción e inglés fluido. Grado pertinente o experiencia equivalente; Azure/Databricks en la plataforma."
+        ],
+        [
+          "Pruebas del portfolio",
+          "Modelo de pedidos probado, conciliación y explicación de recuperación tras fallos."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Analytics Engineer, Data Management · 5015280101"
+    },
+    {
+      "type": "p",
+      "text": "Remuneración: no publicada. Autorización de trabajo/patrocinio: no indicado. Plazo: no indicado. Comprobado el 2 de diciembre de 2026."
+    },
+    {
+      "type": "p",
+      "text": "Oferta oficial y solicitud",
+      "runs": [
+        {
+          "text": "Oferta oficial y solicitud",
+          "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+        }
+      ]
+    },
+    {
+      "type": "h3",
+      "text": "África / RDC · Takealot Fulfilment Solutions"
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Campo",
+          "Detalle verificado"
+        ],
+        [
+          "Título exacto / ID",
+          "Senior Data Analyst / 7742377"
+        ],
+        [
+          "Ubicación y elegibilidad",
+          "Ciudad del Cabo, Sudáfrica; modalidad remota no indicada"
+        ],
+        [
+          "Experiencia y competencias",
+          "Grado/advanced diploma pertinente y 3 años, o higher certificate pertinente y 6 años. SQL, Python, BigQuery/AWS, Looker y ETL; traslado a cargo del candidato si hace falta."
+        ],
+        [
+          "Pruebas del portfolio",
+          "Informe de excepciones operativas con transformaciones probadas y una acción clara."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Senior Data Analyst · 7742377"
+    },
+    {
+      "type": "p",
+      "text": "Remuneración: no publicada. Autorización de trabajo/patrocinio: no indicado. Plazo: no indicado. Comprobado el 2 de diciembre de 2026."
+    },
+    {
+      "type": "p",
+      "text": "Oferta oficial y solicitud",
+      "runs": [
+        {
+          "text": "Oferta oficial y solicitud",
+          "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Alcance África / RDC: el ejemplo africano verificado está en Sudáfrica. No se verificó una vacante ubicada en la RDC para este complemento; una oferta de Ciudad del Cabo no establece elegibilidad desde la RDC. El ejercicio puede practicarse localmente; el permiso para trabajar en otro país es una cuestión distinta."
+    },
+    {
+      "type": "p",
+      "text": "Cambio desde el lunes: se excluye Business Intelligence Engineer de PENN Interactive, ID 6247180004. El 2 de diciembre, su enlace directo redirigía al listado general del empleador con un indicador de error, y el feed oficial de esa oferta devolvía 404. La comprobación no establece el motivo de su indisponibilidad."
+    },
+    {
+      "type": "h2",
+      "text": "1. Define la decisión antes de elegir un gráfico"
+    },
+    {
+      "type": "p",
+      "text": "Un responsable operativo hipotético pregunta: «¿Qué pedidos necesitan intervención y cuántos pedidos vencidos llegaron a tiempo?» Fija el corte en el 30 de noviembre de 2026 a las 23:59:59 UTC. En este ejercicio, cada fecha prometida vence al final de ese día UTC. Las operaciones reales pueden exigir calendarios locales y otras definiciones de servicio."
+    },
+    {
+      "type": "p",
+      "text": "El grano del informe es una fila por pedido. Conserva los mensajes brutos de entrega aparte: varios pueden corresponder al mismo pedido. Reduce los mensajes aceptados a la primera entrega por pedido antes de unir. De lo contrario, una unión puede multiplicar pedidos y alterar recuentos y tasas."
+    },
+    {
+      "type": "p",
+      "text": "Incluye solo pedidos no cancelados con fecha prometida hasta el 30 de noviembre. Un pedido vencido sin entrega permanece en el denominador. Excluye cancelados y pedidos que aún no vencen. Un denominador vacío produce una tasa indefinida, no una puntuación perfecta. Son reglas explícitas del ejercicio, no una política logística universal."
+    },
+    {
+      "type": "h2",
+      "text": "2. Construye un conjunto pequeño verificable a mano"
+    },
+    {
+      "type": "p",
+      "text": "Entradas ilustrativas, no datos empresariales. Los almacenes son ficticios. Una entrega vacía significa que no hay entrega aceptada al corte, nunca éxito. La entrega de O08 ocurre después del corte y no debe alterar la instantánea histórica."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Pedido",
+          "Almacén",
+          "Fecha prometida, UTC",
+          "Cancelado",
+          "Fecha bruta de entrega, UTC"
+        ],
+        [
+          "O01",
+          "WH-A",
+          "2026-11-29",
+          "0",
+          "2026-11-29"
+        ],
+        [
+          "O02",
+          "WH-A",
+          "2026-11-29",
+          "0",
+          "2026-11-30"
+        ],
+        [
+          "O03",
+          "WH-A",
+          "2026-11-30",
+          "0",
+          ""
+        ],
+        [
+          "O04",
+          "WH-A",
+          "2026-11-30",
+          "1",
+          ""
+        ],
+        [
+          "O05",
+          "WH-B",
+          "2026-12-03",
+          "0",
+          ""
+        ],
+        [
+          "O06",
+          "WH-B",
+          "2026-11-30",
+          "0",
+          "2026-11-30"
+        ],
+        [
+          "O07",
+          "WH-B",
+          "2026-11-29",
+          "0",
+          "2026-11-28"
+        ],
+        [
+          "O08",
+          "WH-B",
+          "2026-11-30",
+          "0",
+          "2026-12-01"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Pedidos sintéticos y hechos de entrega"
+    },
+    {
+      "type": "p",
+      "text": "Conserva siete mensajes brutos: E01/O01 el 29 de noviembre; E02/O02 el 30 de noviembre dos veces; E03/O06 el 30 de noviembre; E04/O07 el 28 de noviembre; E05/O08 el 1 de diciembre; E99/O99 el 29 de noviembre. O99 no tiene pedido correspondiente. Cuenta por separado duplicado exacto, huérfano y evento posterior al corte. Un ID repetido con contenido diferente debe detener la carga en vez de sobrescribir pruebas silenciosamente."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Métrica",
+          "Definición",
+          "Resultado esperado"
+        ],
+        [
+          "Pedidos vencidos",
+          "No cancelados; fecha prometida hasta el 30 de noviembre",
+          "6"
+        ],
+        [
+          "Pedidos vencidos entregados",
+          "Con entrega aceptada antes del corte",
+          "4"
+        ],
+        [
+          "Pedidos vencidos puntuales",
+          "O01, O06 y O07",
+          "3"
+        ],
+        [
+          "Pedidos vencidos pendientes",
+          "O03 y O08 al corte",
+          "2"
+        ],
+        [
+          "Tasa de puntualidad",
+          "3 puntuales / 6 vencidos",
+          "50,0 %"
+        ],
+        [
+          "Conciliación de calidad",
+          "7 brutos = 4 aceptados + 1 duplicado + 1 huérfano + 1 posterior al corte",
+          "7 mensajes conciliados"
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Resultados esperados solo para este conjunto sintético"
+    },
+    {
+      "type": "p",
+      "text": "O02 llegó tarde. O04 está cancelado y O05 aún no vence. Dividir los tres puntuales entre los cuatro entregados daría 75%, una métrica distinta que oculta los dos pedidos vencidos pendientes. Ningún porcentaje estima rendimiento empresarial real ni resultados de contratación."
+    },
+    {
+      "type": "h2",
+      "text": "3. Haz reproducible el modelo"
+    },
+    {
+      "type": "p",
+      "text": "Crea orders con order_id, warehouse, promise_date y cancelled, y delivery_events con event_id, order_id y delivered_at. Exige una clave de pedido única; valida fechas e indicadores; conserva marcas UTC en un formato uniforme y ordenable. Preserva entradas brutas y registra corte, archivo fuente y recuentos rechazados."
+    },
+    {
+      "type": "p",
+      "text": "En Python, lee CSV con DictReader, valida valores explícitamente, elimina mensajes idénticos y separa pedidos desconocidos y eventos posteriores al corte. El lector CSV devuelve cadenas por defecto: convierte los indicadores numéricos de forma deliberada. Las referencias oficiales csv y sqlite3 permiten una implementación local pequeña sin servicio cloud."
+    },
+    {
+      "type": "p",
+      "text": "La consulta siguiente presupone que delivery_events contiene mensajes aceptados hasta el corte. El ejercicio utiliza SQLite. Revisa tipos de fecha, marcas temporales y diferencias de dialecto antes de migrar. El tutorial de PostgreSQL ofrece los conceptos de uniones y agregaciones."
+    },
+    {
+      "type": "h3",
+      "text": "Consulta de métricas para mensajes aceptados"
+    },
+    {
+      "type": "p",
+      "text": "WITH first_delivery AS ( SELECT order_id, MIN(delivered_at) AS delivered_at FROM delivery_events GROUP BY order_id ), due AS ( SELECT o.*, d.delivered_at, CASE WHEN SUBSTR(d.delivered_at,1,10) <= o.promise_date THEN 1 ELSE 0 END AS on_time FROM orders o LEFT JOIN first_delivery d ON o.order_id=d.order_id WHERE o.cancelled=0 AND o.promise_date <= '2026-11-30' ) SELECT COUNT(*) AS due_orders, SUM(CASE WHEN delivered_at IS NOT NULL THEN 1 ELSE 0 END) AS delivered_orders, SUM(on_time) AS on_time_orders, SUM(CASE WHEN delivered_at IS NULL THEN 1 ELSE 0 END) AS overdue_open_orders, ROUND(100.0 * SUM(on_time) / NULLIF(COUNT(*),0),1) AS on_time_pct FROM due;"
+    },
+    {
+      "type": "h2",
+      "text": "4. Comprueba los casos difíciles"
+    },
+    {
+      "type": "p",
+      "text": "Compara la consulta con el recuento manual. Reprocesa después el mismo lote: las métricas deben permanecer iguales, aunque aumente el contador de duplicados. Prueba un ID de evento contradictorio y una clave de pedido duplicada; ambos deben fallar con una explicación clara. Por último, cancela todos los pedidos: cero vencidos y tasa indefinida."
+    },
+    {
+      "type": "p",
+      "text": "Exporta un CSV con la instantánea por pedido y un resumen de calidad. El informe debe mostrar vencidos, puntuales, tasa, pendientes vencidos, corte y tabla de excepciones. Incluye ID, almacén, fecha prometida y estado de entrega. Añade explicación legible y etiquetas; el color solo no debe distinguir retraso y puntualidad."
+    },
+    {
+      "type": "p",
+      "text": "Conserva la cohorte de la tasa cuando cambien los filtros. Suma numeradores y denominadores antes de dividir, en vez de promediar porcentajes por almacén. Un filtro que cambie la elegibilidad debe reflejarse en ambas partes del cálculo."
+    },
+    {
+      "type": "h2",
+      "text": "5. Presenta el proyecto en tu candidatura"
+    },
+    {
+      "type": "p",
+      "text": "Incluye README breve, CSV sintéticos originales, código de transformación, SQL, comprobaciones, diccionario de métricas, capturas o exportación accesible del informe y una nota de decisión de una página. El lector debe poder ver la entrada, ejecutar la transformación y conciliar la salida. Registra versiones y un comando sencillo; excluye credenciales y datos empresariales del repositorio."
+    },
+    {
+      "type": "p",
+      "text": "Para analista, empieza por decisión, definición y comunicación. Para ingeniería en Veeam, destaca grano, pruebas, conciliación y recuperación, explicando los límites del ejercicio local. Por sí solo no demuestra orquestación Azure, supervisión en producción ni implementación de dimensiones de cambio lento. Para Takealot, resalta el flujo de pedidos atrasados y qué información adicional necesita un operador antes de actuar."
+    },
+    {
+      "type": "p",
+      "text": "Frase honesta para el CV: «Desarrollé un proyecto personal SQL/Python de análisis de entregas con registros sintéticos; definí cohortes de pedidos vencidos, concilié eventos duplicados y huérfanos y produje un informe de excepciones». Añade únicamente mediciones que hayas observado. No conviertas la tasa ilustrativa del 50% en una supuesta mejora empresarial."
+    },
+    {
+      "type": "p",
+      "text": "Prepárate para explicar: ¿por qué ese denominador?, ¿qué cambia si la entrega llega mañana?, ¿cómo evitas duplicar pedidos con una unión?, ¿qué significa tasa indefinida?, ¿cómo reconstruyes la instantánea tras un fallo?, ¿qué cambia con entregas parciales, devoluciones o historial de cancelación? Las respuestas muestran el límite entre ejercicio y sistema de producción."
+    },
+    {
+      "type": "h2",
+      "text": "Recursos oficiales, costes y requisitos"
+    },
+    {
+      "type": "p",
+      "text": "Estos recursos autónomos no indican plazo de admisión por cohorte ni restricción geográfica de acceso en las páginas revisadas. Eso no garantiza disponibilidad de productos en todos los países. El ejercicio utiliza archivos locales; tras descargar herramientas y documentación, el análisis principal no necesita cuenta cloud."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Recurso oficial",
+          "Coste y requisitos",
+          "Uso"
+        ],
+        [
+          "Tutorial de PostgreSQL",
+          "Documentación gratuita; conocimientos informáticos generales, sin programación previa. Instalación local para practicar con PostgreSQL.",
+          "Grano, uniones, agregaciones y conceptos de ventanas."
+        ],
+        [
+          "Tutorial de Python; referencias csv y sqlite3 · csv · sqlite3",
+          "Documentación gratuita. El tutorial presupone programación básica. El ejercicio ejecutable necesita Python 3.9+ con sqlite3; algunas distribuciones omiten ese módulo opcional.",
+          "Validación, carga repetible y exportación CSV."
+        ],
+        [
+          "Microsoft Learn: Power BI · FAQ · Desktop",
+          "Aprendizaje autónomo gratuito; perfil opcional para leer. Empieza por preparación y modelado. Power BI Desktop es una descarga gratuita para Windows; compartir en el servicio y los exámenes tienen condiciones y costes separados.",
+          "Modelo, tabla de excepciones e informe de indicadores."
+        ],
+        [
+          "Vídeos de formación de Tableau",
+          "Los vídeos indicados son gratuitos; software, otros cursos y certificación aparte. Empieza por conexión y creación de paneles.",
+          "Alternativa de informes; no compres una herramienta solo para completar el ejercicio."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Recursos oficiales, costes y requisitos"
+    },
+    {
+      "type": "h2",
+      "text": "Una secuencia centrada en tu próxima candidatura"
+    },
+    {
+      "type": "p",
+      "text": "Comprueba primero ubicación, experiencia y autorización de trabajo en la página del empleador. Guarda ID y URL exactos. Después elige una carencia que el proyecto pueda demostrar, en vez de intentar reproducir toda una plataforma empresarial."
+    },
+    {
+      "type": "p",
+      "text": "Termina el conjunto contado a mano, las comprobaciones y el informe. Pide a alguien que explique tu métrica usando solo el README; edita las definiciones ambiguas. Finaliza una frase para el CV y una explicación breve adaptada al puesto. Solicita empleo por el sistema oficial y registra lo enviado."
+    },
+    {
+      "type": "p",
+      "text": "Si empiezas en programación, completa material introductorio antes del script. Los candidatos experimentados pueden añadir historial de cancelación, carga incremental o trabajos cloud supervisados, separando lo implementado de las mejoras propuestas. No se promete tiempo fijo de aprendizaje, tasa de entrevistas ni ventaja de contratación."
+    },
+    {
+      "type": "h2",
+      "text": "Pruebas y límites"
+    },
+    {
+      "type": "p",
+      "text": "Ofertas comprobadas en páginas oficiales y feeds públicos Greenhouse el 2 de diciembre de 2026. Solo los tres ID enumerados son ejemplos actuales aquí; las demás ofertas del lunes no se verificaron de nuevo para este complemento. Los requisitos son hechos observados en anuncios. Proyecto, datos, comprobaciones y texto sugerido del CV son material didáctico original e ilustrativo. No se infieren estadísticas representativas, estimaciones salariales, pronósticos ni resultados de empleo. Los recursos conservan las condiciones de sus proveedores."
+    },
+    {
+      "type": "h2",
+      "text": "Fuentes y verificación"
+    },
+    {
+      "type": "p",
+      "text": "Fuentes oficiales consultadas el 2 de diciembre de 2026. Las fichas incluyen título, ID, ubicación, competencias, remuneración, autorización/patrocinio, plazo y URL directa; la disponibilidad corresponde al momento de comprobación."
+    },
+    {
+      "type": "ol",
+      "items": [
+        {
+          "text": "Credible: BI Analyst III / 8267115",
+          "runs": [
+            {
+              "text": "Credible: BI Analyst III / 8267115",
+              "href": "https://job-boards.greenhouse.io/credible/jobs/8267115"
+            }
+          ]
+        },
+        {
+          "text": "Veeam: Analytics Engineer, Data Management / 5015280101",
+          "runs": [
+            {
+              "text": "Veeam: Analytics Engineer, Data Management / 5015280101",
+              "href": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101"
+            }
+          ]
+        },
+        {
+          "text": "Takealot Fulfilment Solutions: Senior Data Analyst / 7742377",
+          "runs": [
+            {
+              "text": "Takealot Fulfilment Solutions: Senior Data Analyst / 7742377",
+              "href": "https://job-boards.greenhouse.io/takealotcom/jobs/7742377"
+            }
+          ]
+        },
+        {
+          "text": "PENN: 6247180004 / availability recheck",
+          "runs": [
+            {
+              "text": "PENN: 6247180004 / availability recheck",
+              "href": "https://job-boards.greenhouse.io/penninteractive/jobs/6247180004"
+            }
+          ]
+        },
+        {
+          "text": "PostgreSQL tutorial",
+          "runs": [
+            {
+              "text": "PostgreSQL tutorial",
+              "href": "https://www.postgresql.org/docs/current/tutorial.html"
+            }
+          ]
+        },
+        {
+          "text": "Python tutorial",
+          "runs": [
+            {
+              "text": "Python tutorial",
+              "href": "https://docs.python.org/3/tutorial/"
+            }
+          ]
+        },
+        {
+          "text": "Python csv",
+          "runs": [
+            {
+              "text": "Python csv",
+              "href": "https://docs.python.org/3/library/csv.html"
+            }
+          ]
+        },
+        {
+          "text": "Python sqlite3",
+          "runs": [
+            {
+              "text": "Python sqlite3",
+              "href": "https://docs.python.org/3/library/sqlite3.html"
+            }
+          ]
+        },
+        {
+          "text": "Microsoft Learn: Power BI",
+          "runs": [
+            {
+              "text": "Microsoft Learn: Power BI",
+              "href": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+            }
+          ]
+        },
+        {
+          "text": "Microsoft Learn FAQ",
+          "runs": [
+            {
+              "text": "Microsoft Learn FAQ",
+              "href": "https://learn.microsoft.com/en-us/training/support/faq"
+            }
+          ]
+        },
+        {
+          "text": "Power BI Desktop",
+          "runs": [
+            {
+              "text": "Power BI Desktop",
+              "href": "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop"
+            }
+          ]
+        },
+        {
+          "text": "Tableau free training videos",
+          "runs": [
+            {
+              "text": "Tableau free training videos",
+              "href": "https://www.tableau.com/learn/training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "YNK Tech Intelligence · Talent Opportunity Radar · 2026-12-02"
+    }
+  ]
+}

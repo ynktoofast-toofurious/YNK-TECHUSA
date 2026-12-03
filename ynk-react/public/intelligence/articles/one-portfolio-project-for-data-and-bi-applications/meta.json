@@ -1,0 +1,31 @@
+{
+  "article_id": "YNK-20261202-77K2E1",
+  "slug": "one-portfolio-project-for-data-and-bi-applications",
+  "status": "published",
+  "type": "analysis",
+  "classification": [
+    "career"
+  ],
+  "date": "2026-12-02",
+  "tags": [],
+  "languages": [
+    "en",
+    "fr",
+    "es"
+  ],
+  "hero_asset_id": null,
+  "source_references": [
+    "https://job-boards.greenhouse.io/credible/jobs/8267115",
+    "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5015280101",
+    "https://job-boards.greenhouse.io/takealotcom/jobs/7742377",
+    "https://job-boards.greenhouse.io/penninteractive/jobs/6247180004",
+    "https://www.postgresql.org/docs/current/tutorial.html",
+    "https://docs.python.org/3/tutorial/",
+    "https://docs.python.org/3/library/csv.html",
+    "https://docs.python.org/3/library/sqlite3.html",
+    "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+    "https://learn.microsoft.com/en-us/training/support/faq",
+    "https://learn.microsoft.com/en-us/power-bi/fundamentals/desktop-get-the-desktop",
+    "https://www.tableau.com/learn/training"
+  ]
+}
