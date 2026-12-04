@@ -12,7 +12,7 @@
     },
     {
       "type": "p",
-      "text": "Openings checked 29 November 2026, Central Time. Availability can change before you apply."
+      "text": "Openings checked 30 November 2026, Central Time. Availability can change before you apply."
     },
     {
       "type": "h2",
@@ -76,7 +76,7 @@
       "type": "img",
       "src": "images/ynk-20261130-tywrwe-68de06ad0dcb.png",
       "alt": "Horizontal bars: SQL 9 of 9; Python 9 of 9; remote listings with stated location 6 of 9; numeric pay disclosed 5 of 9.",
-      "caption": "Chart: YNK Tech. Counts from nine employer postings checked on 29 November. Skill mentions include required and preferred wording; categories overlap. These are sample counts, not labor-market shares."
+      "caption": "Chart: YNK Tech. Counts from nine employer postings checked on 30 November. Skill mentions include required and preferred wording; categories overlap. These are sample counts, not labor-market shares."
     },
     {
       "type": "table",
@@ -182,6 +182,32 @@
       ]
     },
     {
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "2. PENN Interactive: Business Intelligence Engineer"
     },
@@ -247,6 +273,32 @@
         },
         {
           "text": " · Posting ID: 6247180004"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
         }
       ]
     },
@@ -320,6 +372,32 @@
       ]
     },
     {
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "4. Veeam: Data & Analytics Engineering Intern - Summer 2027"
     },
@@ -385,6 +463,32 @@
         },
         {
           "text": " · Posting ID: 4996533101"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Work authorization / sponsorship: U.S. work authorization required; no sponsorship now or in the future.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " U.S. work authorization required; no sponsorship now or in the future."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
         }
       ]
     },
@@ -466,6 +570,32 @@
       ]
     },
     {
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
+        }
+      ]
+    },
+    {
       "type": "h3",
       "text": "6. Veeva Systems: Analytics Engineer - OpenData EMEA (Remote)"
     },
@@ -531,6 +661,32 @@
         },
         {
           "text": " · Posting ID: a04eda9e-a675-4af8-a4ff-ffc177f99876"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
         }
       ]
     },
@@ -604,12 +760,38 @@
       ]
     },
     {
-      "type": "h2",
-      "text": "South Africa"
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
     },
     {
       "type": "p",
-      "text": "Both roles are tied to Cape Town. Neither reviewed description specifies a remote arrangement, and neither establishes a visa-sponsorship policy. These South African postings do not establish eligibility for a candidate based in the DRC."
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
+        }
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Africa / DRC: South Africa openings"
+    },
+    {
+      "type": "p",
+      "text": "Both roles are tied to Cape Town. Neither reviewed description specifies a remote arrangement, and neither establishes a visa-sponsorship policy. These South African postings do not establish eligibility for a candidate based in the DRC. No DRC-based opening was verified for this edition. This is a limit of this shortlist, not evidence that no employers are hiring in the DRC."
     },
     {
       "type": "h3",
@@ -677,6 +859,32 @@
         },
         {
           "text": " · Posting ID: 7742377"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
         }
       ]
     },
@@ -750,6 +958,32 @@
       ]
     },
     {
+      "type": "p",
+      "text": "Work authorization / sponsorship: Not stated. A question about sponsorship is not a sponsorship commitment.",
+      "runs": [
+        {
+          "text": "Work authorization / sponsorship:",
+          "bold": true
+        },
+        {
+          "text": " Not stated. A question about sponsorship is not a sponsorship commitment."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deadline / last checked: Deadline not stated; checked 30 November 2026, Central Time.",
+      "runs": [
+        {
+          "text": "Deadline / last checked:",
+          "bold": true
+        },
+        {
+          "text": " Deadline not stated; checked 30 November 2026, Central Time."
+        }
+      ]
+    },
+    {
       "type": "h2",
       "text": "Read the compensation definition before comparing numbers"
     },
@@ -794,7 +1028,7 @@
     },
     {
       "type": "p",
-      "text": "Choose a resource that closes a specific gap in a target posting. Build a small piece of evidence as you learn. The exercises below are YNK suggestions, not employer-issued assessments or guarantees of an interview."
+      "text": "Choose a resource that closes a specific gap in a target posting. Build a small piece of evidence as you learn. The exercises below are YNK suggestions, not employer-issued assessments or guarantees of an interview. These are self-paced learning resources, not recruitment programs. The reviewed pages give no application deadline or geographic admissions rule; account and product availability may depend on country. PostgreSQL assumes general computer knowledge; Power BI and Tableau offer beginner material, while the Python tutorial assumes prior programming knowledge. Free learning does not include a paid certification exam or a software subscription and does not guarantee hiring."
     },
     {
       "type": "table",
@@ -860,7 +1094,7 @@
     },
     {
       "type": "p",
-      "text": "YNK reviewed public employer job pages and their public posting feeds on 29 November 2026. Nine unique role IDs were retained after checking that the employer posting or application page was available; public posting-feed responses were also retained for verification. Seven roles use Greenhouse and two use Lever. Search and employer selection were purposive, not random, and listings were not required to have been newly posted this week. Six employer groups means Credible, PENN, Veeam, Veeva, Airalo and Takealot; the two Takealot divisions are grouped. Counts describe the selection only. SQL/Python flags record explicit mentions, including preferred wording. Numeric disclosure counts a role once even when it has several regional bands. Compensation is employer-reported, not a guaranteed offer. Sponsorship is unstated except for the Veeam internship’s explicit exclusion. No hiring-growth estimate, application-success forecast or causal employment claim is made."
+      "text": "YNK reviewed public employer job pages and their public posting feeds on 30 November 2026. Nine unique role IDs were retained after checking that the employer posting or application page was available; public posting-feed responses were also retained for verification. Seven roles use Greenhouse and two use Lever. Search and employer selection were purposive, not random, and listings were not required to have been newly posted this week. Six employer groups means Credible, PENN, Veeam, Veeva, Airalo and Takealot; the two Takealot divisions are grouped. Counts describe the selection only. SQL/Python flags record explicit mentions, including preferred wording. Numeric disclosure counts a role once even when it has several regional bands. Compensation is employer-reported, not a guaranteed offer. Sponsorship is unstated except for the Veeam internship’s explicit exclusion. No hiring-growth estimate, application-success forecast or causal employment claim is made."
     },
     {
       "type": "h2",
@@ -868,7 +1102,7 @@
     },
     {
       "type": "p",
-      "text": "Employer postings and official learning resources below were accessed on 29 November 2026. Original role titles and IDs are retained so readers can find the exact vacancy."
+      "text": "Employer postings and official learning resources below were accessed on 30 November 2026. Original role titles and IDs are retained so readers can find the exact vacancy."
     },
     {
       "type": "ol",
@@ -1064,7 +1298,7 @@
             },
             {
               "text": "Google Cloud · BigQuery sandbox guide",
-              "href": "https://cloud.google.com/bigquery/docs/quickstarts/quickstart-web-ui"
+              "href": "https://docs.cloud.google.com/bigquery/docs/sandbox"
             }
           ]
         },
