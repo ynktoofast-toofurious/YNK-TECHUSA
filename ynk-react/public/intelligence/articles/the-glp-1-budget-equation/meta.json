@@ -15,5 +15,11 @@
     "es"
   ],
   "hero_asset_id": null,
-  "source_references": []
+  "source_references": [
+    "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+    "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470",
+    "https://www.cvshealth.com/content/dam/enterprise/cvs-enterprise/pdfs/2026/GLP1_Whitepaper.pdf",
+    "https://www.nber.org/papers/w34678",
+    "https://www.nejm.org/doi/full/10.1056/NEJMoa2307563"
+  ]
 }
