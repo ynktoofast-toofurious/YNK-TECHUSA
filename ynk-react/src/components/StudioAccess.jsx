@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { useIdentity } from '../context/IdentityContext'
 import { intakeEnabled } from '../utils/intake'
@@ -10,6 +10,7 @@ export default function StudioAccess({ children }) {
   const { t } = useLanguage()
   const c = t('project.studio')
   const { session, restoring, signOut, signingOut, error, storageWarning } = useIdentity()
+  const videoRef = useRef(null)
   const [videoError, setVideoError] = useState(false)
   const [videoPaused, setVideoPaused] = useState(true)
   const toggleVideo = (video) => {
@@ -27,34 +28,45 @@ export default function StudioAccess({ children }) {
   return (
     <div className="is-access">
       <section className="is-demo" aria-labelledby="studio-demo-title">
-        <video
-          className="is-demo-screen"
-          src={DEMO_URL}
-          autoPlay
-          loop
-          playsInline
-          muted
-          preload="metadata"
-          disablePictureInPicture
-          role="button"
-          tabIndex={0}
-          aria-label={videoPaused ? c.access.videoPlay : c.access.videoPause}
-          aria-describedby="studio-demo-description"
-          onClick={(event) => toggleVideo(event.currentTarget)}
-          onKeyDown={(event) => {
-            if (event.key !== ' ' && event.key !== 'Enter') return
-            event.preventDefault()
-            toggleVideo(event.currentTarget)
-          }}
-          onPlay={() => setVideoPaused(false)}
-          onPause={() => setVideoPaused(true)}
-          onError={(event) => {
-            console.error('Studio demo video playback error:', event.currentTarget.error?.code)
-            setVideoError(true)
-          }}
-        >
-          {c.access.videoUnavailable} <a href={DEMO_URL}>{c.access.videoDownload}</a>
-        </video>
+        <div className="is-demo-player">
+          <video
+            ref={videoRef}
+            className="is-demo-screen"
+            src={DEMO_URL}
+            autoPlay
+            loop
+            playsInline
+            muted
+            preload="metadata"
+            disablePictureInPicture
+            role="button"
+            tabIndex={0}
+            aria-label={videoPaused ? c.access.videoPlay : c.access.videoPause}
+            aria-describedby="studio-demo-description"
+            onClick={(event) => toggleVideo(event.currentTarget)}
+            onKeyDown={(event) => {
+              if (event.key !== ' ' && event.key !== 'Enter') return
+              event.preventDefault()
+              toggleVideo(event.currentTarget)
+            }}
+            onPlay={() => {
+              setVideoPaused(false)
+              setVideoError(false)
+            }}
+            onPause={() => setVideoPaused(true)}
+            onError={(event) => {
+              console.error('Studio demo video playback error:', event.currentTarget.error?.code)
+              setVideoError(true)
+            }}
+          >
+            {c.access.videoUnavailable} <a href={DEMO_URL}>{c.access.videoDownload}</a>
+          </video>
+          {videoPaused && (
+            <button type="button" className="is-demo-play" onClick={() => toggleVideo(videoRef.current)}>
+              {c.access.videoPlay}
+            </button>
+          )}
+        </div>
         <h2 id="studio-demo-title">{c.access.videoTitle}</h2>
         <p id="studio-demo-description">{c.access.videoText}</p>
         {videoError && <p role="alert">{c.access.videoUnavailable} <a className="hub-link" href={DEMO_URL}>{c.access.videoDownload}</a></p>}

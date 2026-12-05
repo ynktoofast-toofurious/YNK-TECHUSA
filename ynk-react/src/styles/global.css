@@ -3227,15 +3227,39 @@ img {
     text-align: center;
 }
 
+.is-demo-player {
+    position: relative;
+    min-width: 0;
+}
+
 .is-demo-screen {
     display: block;
     width: 100%;
     aspect-ratio: 10 / 9;
     object-fit: contain;
-    margin: 0 auto 24px;
+    margin: 0 auto;
     border-radius: 16px;
     background: linear-gradient(135deg, rgba(41, 181, 232, 0.16), rgba(41, 181, 232, 0.02));
     cursor: pointer;
+}
+
+.is-demo-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    padding: 12px 18px;
+    border: 1px solid var(--color-accent);
+    border-radius: 999px;
+    background: #0b1120;
+    color: #fff;
+    cursor: pointer;
+}
+
+.is-demo-play:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
 }
 
 .is-demo-screen:focus-visible {
@@ -3339,6 +3363,7 @@ img {
 }
 
 @media (max-width: 700px) {
+    .is-demo,
     .is-shield {
         grid-template-columns: minmax(0, 1fr);
         gap: 24px;

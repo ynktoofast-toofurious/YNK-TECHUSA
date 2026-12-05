@@ -34,7 +34,7 @@ const projectCopy = {
         tag: 'Idea Studio',
         access: {
           videoTitle: 'See how Idea Studio works',
-          videoText: 'A closer look at Idea Studio. This silent demo plays automatically and loops. Click or tap the video, or press Space when focused, to pause or resume.',
+          videoText: 'A closer look at Idea Studio. This silent demo loops and may play automatically. Use the play button to start it, or click or tap the video, or press Space when focused, to pause or resume.',
           videoPlay: 'Play the Idea Studio demo',
           videoPause: 'Pause the Idea Studio demo',
           videoUnavailable: 'This video could not be played in your browser.',
@@ -276,7 +276,7 @@ const projectCopy = {
         tag: 'Studio d’idées',
         access: {
           videoTitle: 'Découvrez le fonctionnement du Studio',
-          videoText: 'Découvrez le Studio de plus près. Cette démonstration sans son démarre automatiquement et tourne en boucle. Cliquez sur la vidéo ou appuyez sur Espace lorsqu’elle est sélectionnée pour mettre en pause ou reprendre.',
+          videoText: 'Découvrez le Studio de plus près. Cette démonstration sans son tourne en boucle et peut démarrer automatiquement. Utilisez le bouton de lecture pour la lancer, ou cliquez sur la vidéo, touchez-la ou appuyez sur Espace lorsqu’elle est sélectionnée pour mettre en pause ou reprendre.',
           videoPlay: 'Lire la démonstration du Studio',
           videoPause: 'Mettre la démonstration du Studio en pause',
           videoUnavailable: 'Cette vidéo ne peut pas être lue dans votre navigateur.',
@@ -518,7 +518,7 @@ const projectCopy = {
         tag: 'Estudio de ideas',
         access: {
           videoTitle: 'Descubra cómo funciona el Estudio',
-          videoText: 'Vea el Estudio más de cerca. Esta demostración sin sonido se reproduce automáticamente y en bucle. Haga clic o toque el vídeo, o pulse Espacio al seleccionarlo, para pausar o continuar.',
+          videoText: 'Vea el Estudio más de cerca. Esta demostración sin sonido se reproduce en bucle y puede comenzar automáticamente. Use el botón de reproducción para iniciarla, o haga clic o toque el vídeo, o pulse Espacio al seleccionarlo, para pausar o continuar.',
           videoPlay: 'Reproducir la demostración del Estudio',
           videoPause: 'Pausar la demostración del Estudio',
           videoUnavailable: 'No se pudo reproducir este vídeo en su navegador.',
