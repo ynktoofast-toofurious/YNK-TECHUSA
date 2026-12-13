@@ -56,12 +56,8 @@
       "type": "img",
       "src": "images/ynk-20261117-5cvgot-c19bcb5d1041.png",
       "alt": "Jours de GLP-1 délivrés pour 1 000 bénéficiaires",
-      "caption": "Deux dates mensuelles. Source : JAMA Health Forum. [2] Graphique original : YNK Tech ; produit à partir des données citées.",
-      "href": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470"
-    },
-    {
-      "type": "p",
-      "text": "Voir les données"
+      "href": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470",
+      "caption": "Deux dates mensuelles. Source : JAMA Health Forum. [2] Graphique original : YNK Tech ; produit à partir des données citées."
     },
     {
       "type": "table",
@@ -109,8 +105,8 @@
       "type": "img",
       "src": "images/ynk-20261117-5cvgot-3f35d45826f8.png",
       "alt": "Entreprises couvrant les GLP-1 pour la perte de poids",
-      "caption": "KFF, 2026. Taille de l’entreprise exprimée en salariés. [1] Graphique original : YNK Tech ; produit à partir des données citées.",
-      "href": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/"
+      "href": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+      "caption": "KFF, 2026. Taille de l’entreprise exprimée en salariés. [1] Graphique original : YNK Tech ; produit à partir des données citées."
     },
     {
       "type": "table",

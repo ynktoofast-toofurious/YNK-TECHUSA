@@ -15,5 +15,14 @@
     "es"
   ],
   "hero_asset_id": null,
-  "source_references": []
+  "source_references": [
+    "https://www.govinfo.gov/content/pkg/FR-2026-11-06/html/2026-22739.htm",
+    "https://www.cms.gov/newsroom/fact-sheets/calendar-year-2027-hospital-outpatient-prospective-payment-system-opps-ambulatory-surgical-center-0",
+    "https://www.cms.gov/files/document/2027-fr-opps-claims-accounting.pdf",
+    "https://www.cms.gov/files/zip/2027-fr-opps-facility-specific-impacts.zip",
+    "https://www.medicare.gov/coverage/prescription-drugs-outpatient",
+    "https://www.medicare.gov/basics/costs/medicare-costs",
+    "https://www.aha.org/press-releases/2026-11-04-aha-statement-cy-2027-opps-final-rule",
+    "https://www.cms.gov/newsroom/press-releases/medicare-outpatient-final-rule-expands-surgical-options-lowers-out-pocket-costs-340b-drugs"
+  ]
 }

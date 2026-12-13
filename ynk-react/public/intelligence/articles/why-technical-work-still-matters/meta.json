@@ -15,5 +15,9 @@
     "es"
   ],
   "hero_asset_id": null,
-  "source_references": []
+  "source_references": [
+    "https://www.ilo.org/publications/generative-ai-and-jobs-2025-update",
+    "https://www.ilo.org/publications/disruption-without-dividend-how-digital-divide-and-task-differences-split",
+    "https://www.oecd.org/en/publications/skills-in-the-ai-age_972bd15e-en/full-report/component-4.html"
+  ]
 }

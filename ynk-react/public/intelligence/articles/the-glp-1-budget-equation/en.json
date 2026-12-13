@@ -56,12 +56,8 @@
       "type": "img",
       "src": "images/ynk-20261117-5cvgot-60e5093d2300.png",
       "alt": "GLP-1 days supplied per 1,000 enrollees",
-      "caption": "Two monthly endpoints. Source: JAMA Health Forum. [2] Original chart: YNK Tech; generated from the cited data.",
-      "href": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470"
-    },
-    {
-      "type": "p",
-      "text": "View chart data"
+      "href": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470",
+      "caption": "Two monthly endpoints. Source: JAMA Health Forum. [2] Original chart: YNK Tech; generated from the cited data."
     },
     {
       "type": "table",
@@ -109,8 +105,8 @@
       "type": "img",
       "src": "images/ynk-20261117-5cvgot-a72f74f334a0.png",
       "alt": "Firms covering GLP-1s for weight loss",
-      "caption": "KFF, 2026. Employer size is measured in workers. [1] Original chart: YNK Tech; generated from the cited data.",
-      "href": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/"
+      "href": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+      "caption": "KFF, 2026. Employer size is measured in workers. [1] Original chart: YNK Tech; generated from the cited data."
     },
     {
       "type": "table",

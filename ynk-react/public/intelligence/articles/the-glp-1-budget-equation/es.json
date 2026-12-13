@@ -56,12 +56,8 @@
       "type": "img",
       "src": "images/ynk-20261117-5cvgot-93113118da6c.png",
       "alt": "Días de GLP-1 dispensados por cada 1.000 afiliados",
-      "caption": "Dos meses concretos. Fuente: JAMA Health Forum. [2] Gráfico original: YNK Tech; generado con los datos citados.",
-      "href": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470"
-    },
-    {
-      "type": "p",
-      "text": "Ver los datos"
+      "href": "https://jamanetwork.com/journals/jama-health-forum/fullarticle/2850470",
+      "caption": "Dos meses concretos. Fuente: JAMA Health Forum. [2] Gráfico original: YNK Tech; generado con los datos citados."
     },
     {
       "type": "table",
@@ -109,8 +105,8 @@
       "type": "img",
       "src": "images/ynk-20261117-5cvgot-1b2079e36bd2.png",
       "alt": "Empresas que cubren GLP-1 para perder peso",
-      "caption": "KFF, 2026. Tamaño de empresa medido en trabajadores. [1] Gráfico original: YNK Tech; generado con los datos citados.",
-      "href": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/"
+      "href": "https://www.kff.org/health-costs/2026-employer-health-benefits-survey/",
+      "caption": "KFF, 2026. Tamaño de empresa medido en trabajadores. [1] Gráfico original: YNK Tech; generado con los datos citados."
     },
     {
       "type": "table",
