@@ -1,0 +1,165 @@
+{
+  "title": "Is $100K a Good Offer for a BI Analyst in DFW?",
+  "summary": "A $100,000 base offer can be near the top of one BI posting and below the floor of another. Before your January interviews, compare what the employers actually ask you to own, then build a range you can explain in one sentence.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "YNK TECH INTELLIGENCE · TALENT OPPORTUNITY RADAR"
+    },
+    {
+      "type": "h2",
+      "text": "What the $127,750 figure actually measures"
+    },
+    {
+      "type": "p",
+      "text": "On O*NET’s Texas page for Business Intelligence Analysts, the May 2025 Dallas–Fort Worth–Arlington row shows $127,750 as the annual median. Read the note above the table: those wages were collected for Data Scientists. It is useful regional context, not a BI-only estimate, a current offer benchmark, or total compensation."
+    },
+    {
+      "type": "h2",
+      "text": "What employers advertised"
+    },
+    {
+      "type": "p",
+      "text": "Employer pages reviewed December 12, 2026. These are advertised ranges, not actual offers or a representative sample. Some postings may close; use them as dated evidence, not as a list of openings."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Employer and role",
+          "Advertised annual salary, USD",
+          "How comparable is it?"
+        ],
+        [
+          "STV · Business Intelligence Analyst (JR5589)",
+          "$88,777.71–$101,460.24",
+          "Power BI modeling, DAX and ERP reporting. Dallas listed among several hybrid locations; confirm the Dallas band."
+        ],
+        [
+          "Capital One · Senior Data Analyst (R1004352)",
+          "$101,100–$115,400",
+          "Plano-specific annual salary. Related role: dashboards, data quality and governance. Incentives are separate."
+        ],
+        [
+          "ALTEN Technology USA · Data Analyst / Architect",
+          "$140,000–$160,000",
+          "Exclude from the main comparison: architecture responsibilities, 10+ years of relevant experience, remote with DFW preferred."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Examples, not a market estimate"
+    },
+    {
+      "type": "p",
+      "text": "At $100,000, you are $1,460.24 below the top of STV’s advertised range and $1,100 below Capital One’s Plano floor. Neither tells you what a different employer should pay. A job focused on recurring reports and a job that owns the data model, definitions and quality controls call for different comparisons, even if both mention Power BI."
+    },
+    {
+      "type": "h2",
+      "text": "One-page salary comparison worksheet"
+    },
+    {
+      "type": "p",
+      "text": "Copy the grid into a spreadsheet. Look for three to five distinct employer postings, one row per requisition. Match the work, level, employment type and pay geography. If salary is missing or a national band is unclear, write “not disclosed” or “confirm local range,” not zero. Keep your walk-away number private. If you find just one or two credible matches, call them examples, not the market."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Field",
+          "Example A",
+          "Example B",
+          "Example C"
+        ],
+        [
+          "Target role and level",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Work location and in-office days",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Main responsibilities you’ll own",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Source and date checked",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Annual base range (USD)",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Bonus, equity, benefits and commute (separate)",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Keep or exclude, and why",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "One-page salary comparison worksheet"
+    },
+    {
+      "type": "h2",
+      "text": "What to say to a recruiter"
+    },
+    {
+      "type": "quote",
+      "text": "What base salary range is budgeted for this role in DFW, and how are bonuses or equity handled separately? Based on the roles I’ve compared and the scope we discussed, I’m targeting [X–Y] in base, depending on the full package."
+    },
+    {
+      "type": "p",
+      "text": "Already have a $100,000 offer? If the role genuinely matches the scope and location of your stronger comparisons, point to one or two of them and ask whether there’s flexibility on base. If it doesn’t, ask how they leveled the role before countering."
+    },
+    {
+      "type": "h2",
+      "text": "Sources and scope"
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "text": "O*NET Texas wages, with 2025 BLS wage data",
+          "runs": [
+            {
+              "text": "O*NET Texas wages, with 2025 BLS wage data",
+              "href": "https://www.onetonline.org/link/localwages/15-2051.01?st=TX"
+            }
+          ]
+        },
+        {
+          "text": "BLS · Dallas–Fort Worth–Arlington, May 2025",
+          "runs": [
+            {
+              "text": "BLS · Dallas–Fort Worth–Arlington, May 2025",
+              "href": "https://www.bls.gov/regions/southwest/news-release/OccupationalEmploymentandWages_DallasFortWorth.htm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
