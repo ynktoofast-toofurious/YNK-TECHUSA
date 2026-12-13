@@ -1,0 +1,165 @@
+{
+  "title": "¿Es buena una oferta de 100.000 USD para un analista de BI en Dallas–Fort Worth?",
+  "summary": "Un sueldo base de 100.000 USD puede acercarse al máximo de una oferta de BI y quedar por debajo del mínimo de otra. Antes de las entrevistas de enero, compara las responsabilidades reales de los puestos y prepara un rango que puedas justificar en una frase.",
+  "blocks": [
+    {
+      "type": "p",
+      "text": "YNK TECH INTELLIGENCE · TALENT OPPORTUNITY RADAR"
+    },
+    {
+      "type": "h2",
+      "text": "Qué mide la mediana de 127.750 USD"
+    },
+    {
+      "type": "p",
+      "text": "En la página de O*NET sobre salarios de analistas de BI en Texas, la fila de Dallas–Fort Worth–Arlington muestra una mediana anual de 127.750 USD para mayo de 2025. La nota aclara que son salarios de científicos de datos. Sirven de contexto regional, pero no son una estimación exclusiva de BI, una referencia para una oferta actual ni la remuneración total."
+    },
+    {
+      "type": "h2",
+      "text": "Qué publicaron los empleadores"
+    },
+    {
+      "type": "p",
+      "text": "Páginas de los empleadores consultadas el 12 de diciembre de 2026. Son rangos publicados, no ofertas individuales ni una muestra representativa. Es posible que las vacantes se cierren; úsalas como referencias fechadas."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Empleador y puesto",
+          "Sueldo anual publicado (USD)",
+          "Grado de comparabilidad"
+        ],
+        [
+          "STV · Business Intelligence Analyst (JR5589)",
+          "88.777,71–101.460,24 USD",
+          "Modelado en Power BI, DAX e informes de ERP. Dallas figura entre varias sedes híbridas; confirma la banda local."
+        ],
+        [
+          "Capital One · Senior Data Analyst (R1004352)",
+          "101.100–115.400 USD",
+          "Sueldo anual específico de Plano. Puesto afín: paneles, calidad y gobernanza de datos. Incentivos por separado."
+        ],
+        [
+          "ALTEN Technology USA · Data Analyst / Architect",
+          "140.000–160.000 USD",
+          "Exclúyelo de la comparación principal: funciones de arquitectura, al menos diez años de experiencia pertinente y trabajo remoto con preferencia por DFW."
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Ejemplos, no estimación del mercado"
+    },
+    {
+      "type": "p",
+      "text": "Con 100.000 USD, quedarías 1.460,24 USD por debajo del máximo de STV y 1.100 USD por debajo del mínimo de Capital One en Plano. Eso no indica cuánto debe pagar otra empresa. Un puesto dedicado a informes recurrentes se compara de forma distinta a otro que se encarga del modelo de datos, las definiciones y el control de calidad, aunque ambos mencionen Power BI."
+    },
+    {
+      "type": "h2",
+      "text": "Hoja para comparar sueldos"
+    },
+    {
+      "type": "p",
+      "text": "Copia la tabla en una hoja de cálculo. Busca entre tres y cinco anuncios distintos, uno por vacante. Compara funciones, nivel, tipo de empleo y zona salarial. Si falta el sueldo o la banda nacional no es clara, escribe «no publicado» o «confirmar rango local», nunca cero. No reveles el mínimo que aceptarías. Si solo encuentras uno o dos comparables sólidos, preséntalos como ejemplos, no como el mercado."
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "Campo",
+          "Ejemplo A",
+          "Ejemplo B",
+          "Ejemplo C"
+        ],
+        [
+          "Puesto objetivo y nivel",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Lugar de trabajo y días en oficina",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Responsabilidades principales",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Fuente y fecha de consulta",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Rango de sueldo base anual (USD)",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Bonos, acciones, beneficios y traslados (por separado)",
+          "",
+          "",
+          ""
+        ],
+        [
+          "Incluir o descartar, y por qué",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "head": true
+    },
+    {
+      "type": "p",
+      "text": "Hoja para comparar sueldos"
+    },
+    {
+      "type": "h2",
+      "text": "Qué decirle al reclutador"
+    },
+    {
+      "type": "quote",
+      "text": "¿Cuál es el rango de sueldo base previsto para este puesto en Dallas–Fort Worth? ¿Cómo se manejan por separado los bonos o las acciones? Según los puestos que comparé y las responsabilidades que comentamos, busco [X–Y] de sueldo base, según el paquete completo."
+    },
+    {
+      "type": "p",
+      "text": "¿Ya tienes una oferta de 100.000 USD? Si las funciones y la ubicación coinciden con los anuncios más pertinentes, cita uno o dos y pregunta si hay margen para ajustar el sueldo base. Si no coinciden, pregunta cómo definieron el nivel del puesto antes de proponer otra cifra."
+    },
+    {
+      "type": "h2",
+      "text": "Fuentes y alcance"
+    },
+    {
+      "type": "ul",
+      "items": [
+        {
+          "text": "Salarios de Texas en O*NET, con datos de 2025 del BLS",
+          "runs": [
+            {
+              "text": "Salarios de Texas en O*NET, con datos de 2025 del BLS",
+              "href": "https://www.onetonline.org/link/localwages/15-2051.01?st=TX"
+            }
+          ]
+        },
+        {
+          "text": "BLS · Dallas–Fort Worth–Arlington, May 2025",
+          "runs": [
+            {
+              "text": "BLS · Dallas–Fort Worth–Arlington, May 2025",
+              "href": "https://www.bls.gov/regions/southwest/news-release/OccupationalEmploymentandWages_DallasFortWorth.htm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
